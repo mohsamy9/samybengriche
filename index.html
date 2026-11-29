@@ -29,7 +29,6 @@
         "name": "Samy Bengriche",
         "jobTitle": "Consultant IT et IA générative",
         "url": "https://mohsamy9.github.io/samybengriche/",
-        "image": "https://mohsamy9.github.io/samybengriche/img/portrait.webp",
         "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
         "alumniOf": "EPITA",
         "sameAs": ["https://www.linkedin.com/in/samy-bengriche-63324a268/"]
@@ -40,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="img/portrait-640.webp" imagesrcset="img/portrait-640.webp 640w, img/portrait.webp 1200w" imagesizes="(max-width: 900px) 100vw, 520px" />
+    <link rel="preload" as="image" href="img/montagne-1535.webp" imagesrcset="img/montagne-900.webp 900w, img/montagne-1535.webp 1535w" imagesizes="100vw" />
     <script>
         (function () {
             try {
@@ -88,7 +87,14 @@
 
         <!-- HERO -->
         <section class="hero" id="top">
-            <div class="wrap hero-grid">
+            <img class="hero-bg"
+                src="img/montagne-1535.webp"
+                srcset="img/montagne-900.webp 900w, img/montagne-1535.webp 1535w"
+                sizes="100vw"
+                width="1535" height="1151"
+                alt="Samy Bengriche, de dos, bras ouverts au sommet d'un rocher face à une vallée alpine"
+                fetchpriority="high" decoding="async" />
+            <div class="wrap hero-inner">
                 <div class="hero-text">
                     <p class="hero-kicker" data-enter>Consultant IT et IA générative, indépendant, Paris</p>
                     <h1 data-enter>Je fais passer l'IA générative du pilote à l'usage quotidien dans les grandes entreprises</h1>
@@ -99,22 +105,7 @@
                     </p>
                     <div class="hero-actions" data-enter>
                         <a href="#contact" class="btn btn-primary">Planifier un échange</a>
-                        <a href="#accompagnement" class="btn btn-secondary">Voir l'accompagnement</a>
-                    </div>
-                </div>
-
-                <div class="hero-visual" data-enter>
-                    <img
-                        src="img/portrait-640.webp"
-                        srcset="img/portrait-640.webp 640w, img/portrait.webp 1200w"
-                        sizes="(max-width: 900px) 100vw, 520px"
-                        width="1200" height="1500"
-                        alt="Portrait de Samy Bengriche en costume sombre"
-                        fetchpriority="high" decoding="async" />
-                    <div class="hero-badge">
-                        <span class="hero-badge-label">Dernière mission</span>
-                        <span class="hero-badge-figure">Renault</span>
-                        <span class="hero-badge-label">avec Wavestone, 2025 – 2026</span>
+                        <a href="#accompagnement" class="btn btn-ghost-light">Voir l'accompagnement</a>
                     </div>
                 </div>
             </div>
@@ -169,52 +160,47 @@
                 <ol class="steps">
                     <li class="step">
                         <span class="step-num">01</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
                         <h3>Diagnostic et stratégie</h3>
                         <p>Maturité de l'organisation, besoins des directions métier, cas d'usage priorisés selon leur valeur et leur faisabilité.</p>
                         <p class="step-out">Cartographie des cas d'usage, feuille de route</p>
                     </li>
                     <li class="step">
                         <span class="step-num">02</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
                         <h3>Cadrage et gouvernance</h3>
                         <p>Choix des solutions, intégration au système d'information, protection des données, conformité RGPD et AI Act, charte d'usage.</p>
                         <p class="step-out">Note de cadrage, charte, modèle de gouvernance</p>
                     </li>
                     <li class="step">
                         <span class="step-num">03</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>
                         <h3>Pilotes et déploiement</h3>
                         <p>Pilotes sur des populations cibles, retours d'expérience, puis déploiement progressif à l'échelle, avec la DSI.</p>
                         <p class="step-out">Plan de déploiement, bilan des pilotes</p>
                     </li>
                     <li class="step">
                         <span class="step-num">04</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
                         <h3>Formation des équipes</h3>
                         <p>Parcours par population (direction, finance, ingénierie, IT), prompt engineering, guides pratiques, ambassadeurs internes.</p>
                         <p class="step-out">Programme de formation, guides FR et EN</p>
                     </li>
                     <li class="step">
                         <span class="step-num">05</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
                         <h3>Pilotage de l'adoption</h3>
                         <p>Indicateurs d'usage, collecte automatisée des données, tableaux de bord présentés en comité de pilotage.</p>
                         <p class="step-out">KPI d'adoption, reporting de COPIL</p>
                     </li>
                     <li class="step">
                         <span class="step-num">06</span>
+                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
                         <h3>Industrialisation</h3>
                         <p>L'IA intégrée aux processus métier, automatisation des tâches répétitives, transfert de compétences aux équipes internes.</p>
                         <p class="step-out">Processus automatisés, documentation</p>
                     </li>
                 </ol>
-            </div>
-        </section>
-
-        <!-- MONTAGNE (moment photo) -->
-        <section class="mountain" aria-label="Proverbe tibétain">
-            <img src="img/montagne-1535.webp" width="1535" height="1151" alt="Samy Bengriche, de dos, bras ouverts au sommet d'un rocher face à une vallée alpine" loading="lazy" decoding="async" />
-            <div class="wrap mountain-inner">
-                <blockquote>
-                    <p>«&nbsp;Quand tu arrives en haut de la montagne, continue de grimper&nbsp;»</p>
-                    <cite>Proverbe tibétain</cite>
-                </blockquote>
             </div>
         </section>
 
@@ -328,7 +314,7 @@
                     <p>Systèmes, compilation, réseaux et optimisation, souvent en équipe et souvent en tant que coordinateur.</p>
                 </div>
 
-                <div class="projects">
+                <div class="projects" id="projectsList">
                     <article class="project" data-project="42sh">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/42sh.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
@@ -473,7 +459,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="malloc">
+                    <article class="project project-extra" data-project="malloc">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/malloc.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -491,7 +477,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="libbistro">
+                    <article class="project project-extra" data-project="libbistro">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/libbistro.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -509,7 +495,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="librubik">
+                    <article class="project project-extra" data-project="librubik">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/librubik.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -527,7 +513,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="vorace">
+                    <article class="project project-extra" data-project="vorace">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/vorace.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -545,7 +531,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="jws">
+                    <article class="project project-extra" data-project="jws">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/jws.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -563,7 +549,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="myfind">
+                    <article class="project project-extra" data-project="myfind">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/myfind.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -581,7 +567,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="printf">
+                    <article class="project project-extra" data-project="printf">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/printf.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -599,7 +585,7 @@
                             </dl>
                         </div>
                     </article>
-                    <article class="project" data-project="bootcamps">
+                    <article class="project project-extra" data-project="bootcamps">
                         <button type="button" class="project-open" aria-haspopup="dialog">
                             <span class="project-media"><img src="img/projets/bootcamps.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
@@ -618,8 +604,9 @@
                         </div>
                     </article>
                 </div>
-            </div>
-            </div>
+                <div class="projects-more">
+                    <button type="button" class="btn btn-secondary" id="projectsToggle" aria-expanded="false" aria-controls="projectsList">Voir les 8 autres projets</button>
+                </div>
             </div>
         </section>
 
@@ -692,6 +679,7 @@
 
     <footer class="site-footer">
         <div class="wrap footer-inner">
+            <p class="footer-quote">«&nbsp;Quand tu arrives en haut de la montagne, continue de grimper&nbsp;» <span>Proverbe tibétain</span></p>
             <p>© <span id="year">2026</span> Samy Bengriche, consultant indépendant à Paris</p>
             <ul>
                 <li><a href="terms.html">CGU</a></li>
