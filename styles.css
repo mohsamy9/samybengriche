@@ -21,7 +21,7 @@
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --ease: cubic-bezier(.22, 1, .36, 1);
     --wrap: 1152px;
-    --gutter: clamp(16px, 4vw, 32px);
+    --gutter: 16px;
     --header-h: 64px;
 
     color-scheme: light;
@@ -92,6 +92,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 button, input, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; } }
 
 .wrap {
     width: 100%;
@@ -170,6 +173,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .nav .nav-cta {
     margin-left: 12px;
     padding: 8px 16px;
+    border-radius: 10px;
     background: var(--accent);
     color: var(--accent-ink);
 }
@@ -237,7 +241,7 @@ button, input, textarea { font: inherit; color: inherit; }
     .nav a { display: block; padding: 16px 0; border-radius: 0; font-size: 1.25rem; color: var(--ink); }
     .nav a.is-active { background: none; color: var(--accent); }
     .nav .nav-cta-item { border-bottom: 0; margin-top: 24px; }
-    .nav .nav-cta { margin: 0; padding: 12px 0; border-radius: 10px; text-align: center; font-size: 1rem; }
+    .nav .nav-cta { margin: 0; padding: 12px 0; text-align: center; font-size: 1rem; }
     body.menu-open { overflow: hidden; }
 }
 
@@ -311,7 +315,9 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* ---------- Sections ---------- */
 
-.section { padding: clamp(80px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
+.section { padding: 80px 0; border-top: 1px solid var(--line); }
+@media (min-width: 768px) { .section { padding: 96px 0; } }
+@media (min-width: 1024px) { .section { padding: 128px 0; } }
 .section-alt { background: var(--surface); }
 
 .section-head {
@@ -319,8 +325,9 @@ button, input, textarea { font: inherit; color: inherit; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 16px 64px;
     align-items: start;
-    margin-bottom: clamp(40px, 6vw, 64px);
+    margin-bottom: 40px;
 }
+@media (min-width: 768px) { .section-head { margin-bottom: 64px; } }
 .section-head h2,
 .approach h2,
 .contact-intro h2 {
@@ -360,6 +367,29 @@ button, input, textarea { font: inherit; color: inherit; }
     .roadmap li { grid-template-columns: 1fr; grid-template-rows: none; gap: 8px; padding: 24px 0; }
     .roadmap h3 { grid-row: auto; }
 }
+
+/* Signature : tracé de sentier, du diagnostic au sommet */
+.trail { position: relative; height: 120px; margin-bottom: 32px; }
+.trail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail path {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.trail-point {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--ink-2);
+}
+.trail-summit { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .trail { height: 64px; margin-bottom: 24px; } }
 
 /* ---------- Approche ---------- */
 
@@ -410,7 +440,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 .skills-title {
-    margin-top: clamp(64px, 8vw, 96px);
+    margin-top: 64px;
     margin-bottom: 20px;
     font-size: 1.25rem;
     font-weight: 500;
@@ -501,7 +531,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .modal-close { position: absolute; top: 16px; right: 16px; background: var(--surface); color: var(--ink); }
 .modal-close:hover { background: var(--raised); }
 .modal-media { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 10px; }
-.modal-body { padding: clamp(20px, 4vw, 32px); }
+.modal-body { padding: 24px; }
+@media (min-width: 640px) { .modal-body { padding: 32px; } }
 .modal-title { font-size: clamp(1.5rem, 3.2vw, 1.875rem); font-weight: 500; letter-spacing: -.02em; margin-bottom: 20px; }
 .modal-body dl { border-top: 1px solid var(--line-strong); }
 .modal-body dl > div {
@@ -629,7 +660,7 @@ body.modal-open { overflow: hidden; }
 .page-plain { min-height: 100dvh; display: flex; flex-direction: column; }
 .page-plain main { flex: 1; }
 
-.legal { max-width: 760px; padding-block: clamp(48px, 8vw, 96px); }
+.legal { max-width: 760px; padding-block: 64px 96px; }
 .legal h1 { font-size: clamp(2rem, 4.4vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; }
 .legal-update { color: var(--ink-3); font-size: .9375rem; margin-bottom: 40px; }
 .legal h2 { font-size: 1.125rem; font-weight: 500; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -638,7 +669,7 @@ body.modal-open { overflow: hidden; }
 .legal strong { color: var(--ink); font-weight: 500; }
 .legal a { color: var(--ink); }
 
-.notice { padding-block: clamp(80px, 14vw, 160px); max-width: 720px; }
+.notice { padding-block: 96px 128px; max-width: 720px; }
 .notice h1 { font-size: clamp(2rem, 4.4vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 16px; }
 .notice p { color: var(--ink-2); max-width: 52ch; margin-bottom: 32px; }
 .notice a:not(.btn) { color: var(--ink); }

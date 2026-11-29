@@ -120,9 +120,9 @@
     if (!form) return;
 
     const fields = {
-        name: { el: $('#name'), check: (v) => v.trim().length >= 2, msg: 'Indiquez votre nom (2 caractères minimum).' },
-        email: { el: $('#email'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Adresse email invalide.' },
-        message: { el: $('#message'), check: (v) => v.trim().length >= 10, msg: 'Votre message doit contenir au moins 10 caractères.' }
+        name: { el: $('#name'), check: (v) => v.trim().length >= 2, msg: 'Indiquez votre nom (2 caractères minimum)' },
+        email: { el: $('#email'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Adresse email invalide' },
+        message: { el: $('#message'), check: (v) => v.trim().length >= 10, msg: 'Votre message doit contenir au moins 10 caractères' }
     };
     const consent = $('#consent');
     const submitBtn = $('#submitBtn');
@@ -145,7 +145,7 @@
             if (!ok && !firstInvalid) firstInvalid = f.el;
         });
         if (!consent.checked) {
-            setError('consent', null, 'Merci de cocher cette case pour envoyer votre message.');
+            setError('consent', null, 'Cochez cette case pour envoyer votre message');
             if (!firstInvalid) firstInvalid = consent;
         } else {
             setError('consent', null, '');
@@ -183,14 +183,14 @@
             });
             if (!res.ok) {
                 const body = await res.json().catch(() => ({}));
-                throw new Error(body.errors ? body.errors.map((x) => x.message).join(', ') : 'Une erreur est survenue. Veuillez réessayer.');
+                throw new Error(body.errors ? body.errors.map((x) => x.message).join(', ') : 'Une erreur est survenue, veuillez réessayer');
             }
-            status.textContent = 'Message envoyé, merci.';
+            status.textContent = 'Message envoyé, merci';
             status.classList.add('is-ok');
             form.reset();
             window.location.href = 'thank-you.html';
         } catch (err) {
-            status.textContent = (err && err.message) || 'Erreur réseau. Réessayez plus tard ou écrivez-moi directement par email.';
+            status.textContent = (err && err.message) || 'Erreur réseau : réessayez plus tard ou écrivez-moi directement par email';
             status.classList.add('is-error');
             submitBtn.classList.remove('is-loading');
             submitBtn.disabled = false;
