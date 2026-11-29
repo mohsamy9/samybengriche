@@ -52,7 +52,12 @@
     }
 
     if (header) {
-        const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+        const hero = document.querySelector('.hero');
+        const onScroll = () => {
+            const limit = hero ? hero.offsetHeight - header.offsetHeight - 8 : 8;
+            header.classList.toggle('is-scrolled', window.scrollY > limit);
+        };
+        window.addEventListener('resize', onScroll, { passive: true });
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
     }
@@ -76,6 +81,23 @@
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
         sections.forEach((s) => spy.observe(s));
+    }
+
+    /* ---------- Projets : 8 visibles, le reste à la demande ---------- */
+    const projectsToggle = $('#projectsToggle');
+    const projectsList = $('#projectsList');
+    if (projectsToggle && projectsList) {
+        projectsToggle.addEventListener('click', () => {
+            const open = projectsList.classList.toggle('is-expanded');
+            projectsToggle.setAttribute('aria-expanded', String(open));
+            projectsToggle.textContent = open ? 'Afficher moins de projets' : 'Voir les 8 autres projets';
+            if (open) {
+                const first = $('.project-extra .project-open', projectsList);
+                if (first) first.focus({ preventScroll: true });
+            } else {
+                projectsList.scrollIntoView({ block: 'start' });
+            }
+        });
     }
 
     /* ---------- Modale projets ---------- */
