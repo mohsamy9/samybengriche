@@ -5,6 +5,9 @@
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
+    /* ---------- Entrée du hero, une seule fois ---------- */
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
+
     /* ---------- Thème ---------- */
     const themeToggle = $('#themeToggle');
     if (themeToggle) {
@@ -120,9 +123,9 @@
     if (!form) return;
 
     const fields = {
-        name: { el: $('#name'), check: (v) => v.trim().length >= 2, msg: 'Indiquez votre nom (2 caractères minimum)' },
-        email: { el: $('#email'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Adresse email invalide' },
-        message: { el: $('#message'), check: (v) => v.trim().length >= 10, msg: 'Votre message doit contenir au moins 10 caractères' }
+        name: { el: $('#name'), check: (v) => v.trim().length >= 2, msg: 'Indiquez votre nom, au moins 2 caractères' },
+        email: { el: $('#email'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: 'Adresse email invalide : vérifiez le format, par exemple nom@entreprise.fr' },
+        message: { el: $('#message'), check: (v) => v.trim().length >= 10, msg: 'Décrivez votre besoin en au moins 10 caractères' }
     };
     const consent = $('#consent');
     const submitBtn = $('#submitBtn');
@@ -145,7 +148,7 @@
             if (!ok && !firstInvalid) firstInvalid = f.el;
         });
         if (!consent.checked) {
-            setError('consent', null, 'Cochez cette case pour envoyer votre message');
+            setError('consent', null, 'Cochez cette case pour que je puisse vous répondre');
             if (!firstInvalid) firstInvalid = consent;
         } else {
             setError('consent', null, '');
@@ -171,6 +174,8 @@
 
         $('#replyto-hidden').value = fields.email.el.value.trim();
         submitBtn.classList.add('is-loading');
+        const btnLabel = $('.btn-label', submitBtn);
+        if (btnLabel) btnLabel.textContent = 'Envoi…';
         submitBtn.disabled = true;
 
         try {
@@ -193,6 +198,7 @@
             status.textContent = (err && err.message) || 'Erreur réseau : réessayez plus tard ou écrivez-moi directement par email';
             status.classList.add('is-error');
             submitBtn.classList.remove('is-loading');
+            if (btnLabel) btnLabel.textContent = 'Envoyer le message';
             submitBtn.disabled = false;
         }
     });
