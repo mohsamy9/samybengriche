@@ -67,7 +67,7 @@
                     <li><a href="#accompagnement">Accompagnement</a></li>
                     <li><a href="#parcours">Parcours</a></li>
                     <li><a href="#outils">Technologies</a></li>
-                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#projets">Réalisations</a></li>
                     <li class="nav-cta-item"><a href="#contact" class="btn btn-primary btn-sm">Planifier un échange</a></li>
                 </ul>
             </nav>
@@ -97,12 +97,10 @@
                 fetchpriority="high" decoding="async" />
             <div class="wrap hero-inner">
                 <div class="hero-text">
-                    <p class="hero-kicker" data-enter>Consultant IT et IA générative, indépendant, Paris</p>
                     <h1 data-enter>Je fais passer l'IA générative du pilote à l'usage quotidien dans les grandes entreprises</h1>
                     <p class="hero-lede" data-enter>
-                        Avec Wavestone, j'ai piloté le déploiement d'outils d'IA auprès de <strong>15&#8239;000 collaborateurs de Renault</strong>&nbsp;:
-                        cas d'usage, formation des équipes et suivi de l'adoption. J'accompagne aujourd'hui les directions métier et les DSI
-                        sur le même chemin.
+                        Consultant IT et IA générative indépendant à Paris. Avec Wavestone, j'ai piloté le déploiement d'outils d'IA
+                        auprès de <strong>15&#8239;000 collaborateurs de Renault</strong>&nbsp;: cas d'usage, formation des équipes et suivi de l'adoption.
                     </p>
                     <div class="hero-actions" data-enter>
                         <a href="#contact" class="btn btn-primary">Planifier un échange</a>
@@ -138,75 +136,79 @@
                 </div>
 
                 <div class="ai-grid">
-                    <ol class="ai-skills">
-                        <li><h3>Assistants et copilotes</h3><p>Choix, configuration et adoption de Microsoft 365 Copilot, ChatGPT Enterprise, Claude ou Gemini</p></li>
-                        <li><h3>Prompt engineering</h3><p>Guides par métier, bibliothèques de prompts réutilisables, formations en français et en anglais</p></li>
-                        <li><h3>Agents et automatisation</h3><p>Workflows qui enchaînent un modèle et vos outils métier, avec n8n, Make ou LangChain</p></li>
-                        <li><h3>Modèles ouverts et souveraineté</h3><p>Mistral, Llama ou un déploiement local pour les données sensibles</p></li>
-                        <li><h3>Gouvernance et conformité</h3><p>Charte d'usage, protection des données, RGPD et AI Act</p></li>
-                        <li><h3>Mesure de la valeur</h3><p>Indicateurs d'adoption et de gain de temps, présentés aux décideurs</p></li>
-                    </ol>
+                    <div class="ai-skills">
+                        <div><h3>Assistants et copilotes</h3><p>Choix, configuration et adoption de Microsoft 365 Copilot, ChatGPT Enterprise, Claude ou Gemini.</p></div>
+                        <div><h3>Prompt engineering</h3><p>Guides par métier construits avec la méthode CODRAFT, bibliothèques de prompts, formations en français et en anglais.</p></div>
+                        <div><h3>Agents et automatisation</h3><p>Des workflows qui relient un modèle à vos outils métier, avec n8n, Make ou LangChain.</p></div>
+                        <div><h3>Modèles ouverts et souveraineté</h3><p>Mistral, Llama ou un déploiement local quand les données sont sensibles.</p></div>
+                        <div><h3>Gouvernance et conformité</h3><p>Charte d'usage, protection des données, RGPD et AI Act.</p></div>
+                        <div><h3>Mesure de la valeur</h3><p>Indicateurs d'adoption et de temps gagné, présentés aux décideurs.</p></div>
+                    </div>
 
-                    <figure class="prompt" aria-label="Exemple tiré d'un guide de prompts">
-                        <div class="prompt-bar">
-                            <span class="prompt-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="prompt-file">Guide de prompts</span>
+                    <figure class="codraft" id="codraft">
+                        <figcaption class="codraft-head">
+                            <span class="codraft-title">La méthode CODRAFT</span>
+                            <span class="codraft-sub">Sept blocs pour écrire un prompt fiable et réutilisable</span>
+                        </figcaption>
+
+                        <div class="codraft-controls">
+                            <div class="seg" role="tablist" aria-label="Exemple par métier">
+                                <button type="button" role="tab" id="tab-finance" aria-selected="true" aria-controls="codraft-panel" data-tab="finance">Finance</button>
+                                <button type="button" role="tab" id="tab-rh" aria-selected="false" aria-controls="codraft-panel" data-tab="rh" tabindex="-1">RH</button>
+                                <button type="button" role="tab" id="tab-it" aria-selected="false" aria-controls="codraft-panel" data-tab="it" tabindex="-1">IT</button>
+                            </div>
+                            <button type="button" class="view-toggle" id="codraftView" aria-pressed="false">Voir le prompt assemblé</button>
                         </div>
-                        <div class="prompt-tabs" role="tablist" aria-label="Métier">
-                            <button type="button" role="tab" aria-selected="true" aria-controls="prompt-panel" data-tab="finance">Finance</button>
-                            <button type="button" role="tab" aria-selected="false" aria-controls="prompt-panel" data-tab="rh" tabindex="-1">RH</button>
-                            <button type="button" role="tab" aria-selected="false" aria-controls="prompt-panel" data-tab="it" tabindex="-1">IT</button>
-                        </div>
-                        <div class="prompt-body" id="prompt-panel" role="tabpanel" aria-live="polite">
-                            <dl class="prompt-parts">
-                                <div><dt>Rôle</dt><dd data-part="role">Tu es contrôleur de gestion dans un groupe industriel.</dd></div>
-                                <div><dt>Contexte</dt><dd data-part="context">Voici le reporting mensuel des coûts de production, par site.</dd></div>
-                                <div><dt>Tâche</dt><dd data-part="task">Repère les trois écarts les plus importants au budget et propose une explication pour chacun.</dd></div>
-                                <div><dt>Format</dt><dd data-part="format">Un tableau, puis cinq lignes de synthèse pour le comité de direction.</dd></div>
-                            </dl>
-                            <p class="prompt-note">Chaque guide structure les demandes en quatre blocs, pour des réponses fiables et réutilisables</p>
+
+                        <div class="codraft-panel" id="codraft-panel" role="tabpanel" aria-labelledby="tab-finance">
+                            <ol class="codraft-blocks">
+                                <li data-k="context"><span class="cd-letter" aria-hidden="true">C</span><span class="cd-label">Contexte</span><span class="cd-text"></span></li>
+                                <li data-k="objective"><span class="cd-letter" aria-hidden="true">O</span><span class="cd-label">Objectif</span><span class="cd-text"></span></li>
+                                <li data-k="destination"><span class="cd-letter" aria-hidden="true">D</span><span class="cd-label">Destination</span><span class="cd-text"></span></li>
+                                <li data-k="role"><span class="cd-letter" aria-hidden="true">R</span><span class="cd-label">Rôle</span><span class="cd-text"></span></li>
+                                <li data-k="action"><span class="cd-letter" aria-hidden="true">A</span><span class="cd-label">Action</span><span class="cd-text"></span></li>
+                                <li data-k="format"><span class="cd-letter" aria-hidden="true">F</span><span class="cd-label">Format</span><span class="cd-text"></span></li>
+                                <li data-k="tone"><span class="cd-letter" aria-hidden="true">T</span><span class="cd-label">Tonalité</span><span class="cd-text"></span></li>
+                            </ol>
+                            <div class="codraft-assembled" hidden>
+                                <p class="cd-prompt"></p>
+                            </div>
                         </div>
                     </figure>
                 </div>
 
-                <div class="ai-eco">
-                    <h3 class="ai-eco-title">L'écosystème que je connais et compare pour vous</h3>
-                    <div class="ai-groups">
-                    <div class="ai-group">
-                        <h3>Assistants et copilotes</h3>
-                        <ul translate="no">
-                            <li><img src="img/ia/openai.svg" alt="" width="28" height="28" /><span class="ai-name">ChatGPT Enterprise</span><span class="ai-kind">OpenAI</span></li>
-                            <li><span class="mono" aria-hidden="true">M</span><span class="ai-name">Microsoft 365 Copilot</span><span class="ai-kind">Microsoft</span></li>
-                            <li><img src="img/ia/claude.svg" alt="" width="28" height="28" /><span class="ai-name">Claude</span><span class="ai-kind">Anthropic</span></li>
-                            <li><img src="img/ia/googlegemini.svg" alt="" width="28" height="28" /><span class="ai-name">Gemini</span><span class="ai-kind">Google</span></li>
-                            <li><span class="mono" aria-hidden="true">L</span><span class="ai-name">Le Chat</span><span class="ai-kind">Mistral AI</span></li>
-                            <li><img src="img/ia/perplexity.svg" alt="" width="28" height="28" /><span class="ai-name">Perplexity</span><span class="ai-kind">Recherche</span></li>
-                            <li><img src="img/ia/githubcopilot.svg" alt="" width="28" height="28" /><span class="ai-name">GitHub Copilot</span><span class="ai-kind">Développement</span></li>
-                        </ul>
+                <div class="eco">
+                    <div class="eco-head">
+                        <h3>L'écosystème que je connais et compare pour vous</h3>
+                        <div class="eco-filter" role="group" aria-label="Filtrer les outils">
+                            <button type="button" aria-pressed="true" data-filter="all">Tous <span>19</span></button>
+                            <button type="button" aria-pressed="false" data-filter="assistant">Assistants <span>7</span></button>
+                            <button type="button" aria-pressed="false" data-filter="model">Modèles <span>6</span></button>
+                            <button type="button" aria-pressed="false" data-filter="auto">Automatisation <span>6</span></button>
+                        </div>
                     </div>
-                    <div class="ai-group">
-                        <h3>Modèles et plateformes</h3>
-                        <ul translate="no">
-                            <li><img src="img/ia/openai.svg" alt="" width="28" height="28" /><span class="ai-name">API OpenAI</span><span class="ai-kind">GPT</span></li>
-                            <li><img src="img/ia/anthropic.svg" alt="" width="28" height="28" /><span class="ai-name">API Anthropic</span><span class="ai-kind">Claude</span></li>
-                            <li><span class="mono" aria-hidden="true">M</span><span class="ai-name">Mistral AI</span><span class="ai-kind">Modèles français</span></li>
-                            <li><img src="img/ia/meta.svg" alt="" width="28" height="28" /><span class="ai-name">Llama</span><span class="ai-kind">Meta, open source</span></li>
-                            <li><img src="img/ia/huggingface.svg" alt="" width="28" height="28" /><span class="ai-name">Hugging Face</span><span class="ai-kind">Modèles ouverts</span></li>
-                            <li><img src="img/ia/ollama.svg" alt="" width="28" height="28" /><span class="ai-name">Ollama</span><span class="ai-kind">Exécution locale</span></li>
-                        </ul>
-                    </div>
-                    <div class="ai-group">
-                        <h3>Agents et automatisation</h3>
-                        <ul translate="no">
-                            <li><img src="img/ia/langchain.svg" alt="" width="28" height="28" /><span class="ai-name">LangChain</span><span class="ai-kind">Agents et RAG</span></li>
-                            <li><img src="img/ia/n8n.svg" alt="" width="28" height="28" /><span class="ai-name">n8n</span><span class="ai-kind">Workflows</span></li>
-                            <li><img src="img/ia/make.svg" alt="" width="28" height="28" /><span class="ai-name">Make</span><span class="ai-kind">Workflows</span></li>
-                            <li><img src="img/ia/zapier.svg" alt="" width="28" height="28" /><span class="ai-name">Zapier</span><span class="ai-kind">Workflows</span></li>
-                            <li><span class="mono" aria-hidden="true">P</span><span class="ai-name">Power Automate</span><span class="ai-kind">Microsoft</span></li>
-                            <li><img src="img/ia/deepl.svg" alt="" width="28" height="28" /><span class="ai-name">DeepL</span><span class="ai-kind">Traduction</span></li>
-                        </ul>
-                    </div>
-                    </div>
+                    <ul class="eco-wall" translate="no">
+                        <li data-cat="assistant"><span class="eco-icon"><img src="img/ia/openai.svg" alt="" width="24" height="24" /></span><span class="eco-name">ChatGPT Enterprise</span><span class="eco-meta">OpenAI</span></li>
+                        <li data-cat="assistant"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="eco-name">Microsoft 365 Copilot</span><span class="eco-meta">Microsoft</span></li>
+                        <li data-cat="assistant"><span class="eco-icon"><img src="img/ia/claude.svg" alt="" width="24" height="24" /></span><span class="eco-name">Claude</span><span class="eco-meta">Anthropic</span></li>
+                        <li data-cat="assistant"><span class="eco-icon"><img src="img/ia/googlegemini.svg" alt="" width="24" height="24" /></span><span class="eco-name">Gemini</span><span class="eco-meta">Google</span></li>
+                        <li data-cat="assistant"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="eco-name">Le Chat</span><span class="eco-meta">Mistral AI</span></li>
+                        <li data-cat="assistant"><span class="eco-icon"><img src="img/ia/perplexity.svg" alt="" width="24" height="24" /></span><span class="eco-name">Perplexity</span><span class="eco-meta">Recherche</span></li>
+                        <li data-cat="assistant"><span class="eco-icon"><img src="img/ia/githubcopilot.svg" alt="" width="24" height="24" /></span><span class="eco-name">GitHub Copilot</span><span class="eco-meta">Développement</span></li>
+                        <li data-cat="model"><span class="eco-icon"><img src="img/ia/openai.svg" alt="" width="24" height="24" /></span><span class="eco-name">API OpenAI</span><span class="eco-meta">Modèles GPT</span></li>
+                        <li data-cat="model"><span class="eco-icon"><img src="img/ia/anthropic.svg" alt="" width="24" height="24" /></span><span class="eco-name">API Anthropic</span><span class="eco-meta">Modèles Claude</span></li>
+                        <li data-cat="model"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span class="eco-name">Mistral AI</span><span class="eco-meta">Modèles français</span></li>
+                        <li data-cat="model"><span class="eco-icon"><img src="img/ia/meta.svg" alt="" width="24" height="24" /></span><span class="eco-name">Llama</span><span class="eco-meta">Meta, open source</span></li>
+                        <li data-cat="model"><span class="eco-icon"><img src="img/ia/huggingface.svg" alt="" width="24" height="24" /></span><span class="eco-name">Hugging Face</span><span class="eco-meta">Modèles ouverts</span></li>
+                        <li data-cat="model"><span class="eco-icon"><img src="img/ia/ollama.svg" alt="" width="24" height="24" /></span><span class="eco-name">Ollama</span><span class="eco-meta">Exécution locale</span></li>
+                        <li data-cat="auto"><span class="eco-icon"><img src="img/ia/langchain.svg" alt="" width="24" height="24" /></span><span class="eco-name">LangChain</span><span class="eco-meta">Agents et RAG</span></li>
+                        <li data-cat="auto"><span class="eco-icon"><img src="img/ia/n8n.svg" alt="" width="24" height="24" /></span><span class="eco-name">n8n</span><span class="eco-meta">Workflows</span></li>
+                        <li data-cat="auto"><span class="eco-icon"><img src="img/ia/make.svg" alt="" width="24" height="24" /></span><span class="eco-name">Make</span><span class="eco-meta">Workflows</span></li>
+                        <li data-cat="auto"><span class="eco-icon"><img src="img/ia/zapier.svg" alt="" width="24" height="24" /></span><span class="eco-name">Zapier</span><span class="eco-meta">Workflows</span></li>
+                        <li data-cat="auto"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/></svg></span><span class="eco-name">Power Automate</span><span class="eco-meta">Microsoft</span></li>
+                        <li data-cat="auto"><span class="eco-icon"><img src="img/ia/deepl.svg" alt="" width="24" height="24" /></span><span class="eco-name">DeepL</span><span class="eco-meta">Traduction</span></li>
+                        <li class="eco-watch" data-cat="all"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="eco-name">Veille continue</span><span class="eco-meta">Nouveaux modèles et outils</span></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -246,42 +248,36 @@
                 <ol class="steps">
                     <li class="step">
                         <span class="step-num">01</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
                         <h3>Diagnostic et stratégie</h3>
                         <p>Maturité de l'organisation, besoins des directions métier, cas d'usage priorisés selon leur valeur et leur faisabilité.</p>
                         <p class="step-out">Cartographie des cas d'usage, feuille de route</p>
                     </li>
                     <li class="step">
                         <span class="step-num">02</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
                         <h3>Cadrage et gouvernance</h3>
                         <p>Choix des solutions, intégration au système d'information, protection des données, conformité RGPD et AI Act, charte d'usage.</p>
                         <p class="step-out">Note de cadrage, charte, modèle de gouvernance</p>
                     </li>
                     <li class="step">
                         <span class="step-num">03</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>
                         <h3>Pilotes et déploiement</h3>
                         <p>Pilotes sur des populations cibles, retours d'expérience, puis déploiement progressif à l'échelle, avec la DSI.</p>
                         <p class="step-out">Plan de déploiement, bilan des pilotes</p>
                     </li>
                     <li class="step">
                         <span class="step-num">04</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
                         <h3>Formation des équipes</h3>
                         <p>Parcours par population (direction, finance, ingénierie, IT), prompt engineering, guides pratiques, ambassadeurs internes.</p>
                         <p class="step-out">Programme de formation, guides FR et EN</p>
                     </li>
                     <li class="step">
                         <span class="step-num">05</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
                         <h3>Pilotage de l'adoption</h3>
                         <p>Indicateurs d'usage, collecte automatisée des données, tableaux de bord présentés en comité de pilotage.</p>
                         <p class="step-out">KPI d'adoption, reporting de COPIL</p>
                     </li>
                     <li class="step">
                         <span class="step-num">06</span>
-                        <svg class="step-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
                         <h3>Industrialisation</h3>
                         <p>L'IA intégrée aux processus métier, automatisation des tâches répétitives, transfert de compétences aux équipes internes.</p>
                         <p class="step-out">Processus automatisés, documentation</p>
@@ -394,8 +390,8 @@
         <section class="section" id="projets" aria-labelledby="projets-title">
             <div class="wrap">
                 <div class="section-head">
-                    <h2 id="projets-title">Seize projets d'ingénierie à l'EPITA</h2>
-                    <p>Systèmes, compilation, réseaux et optimisation, souvent en équipe et souvent en tant que coordinateur.</p>
+                    <h2 id="projets-title">Réalisations informatiques</h2>
+                    <p>Seize projets techniques, souvent menés en équipe et souvent comme coordinateur&nbsp;: systèmes, compilation, réseaux et optimisation.</p>
                 </div>
 
                 <div class="projects" id="projectsList">

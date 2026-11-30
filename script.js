@@ -62,76 +62,170 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
-    /* ---------- Lien actif ---------- */
-    const navLinks = $$('.nav a[href^="#"]');
+    /* ---------- Lien actif et pastille qui suit le défilement ---------- */
+    const navLinks = $$('.nav a[href^="#"]:not(.btn)');
     const sections = navLinks
         .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
         .filter(Boolean);
+    const navList = $('.nav ul');
+    let pill = null;
+    if (navList) {
+        pill = document.createElement('span');
+        pill.className = 'nav-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        navList.prepend(pill);
+    }
+    let current = null;
 
-    if ('IntersectionObserver' in window && sections.length) {
-        const spy = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                navLinks.forEach((a) => {
-                    const active = a.getAttribute('href') === '#' + entry.target.id;
-                    a.classList.toggle('is-active', active);
-                    if (active) a.setAttribute('aria-current', 'true');
-                    else a.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        sections.forEach((s) => spy.observe(s));
+    const movePill = (link) => {
+        if (!pill) return;
+        if (!link) { pill.classList.remove('is-on'); return; }
+        const listBox = navList.getBoundingClientRect();
+        const box = link.getBoundingClientRect();
+        pill.style.width = box.width + 'px';
+        pill.style.transform = 'translateX(' + (box.left - listBox.left) + 'px)';
+        pill.classList.add('is-on');
+    };
+
+    const setActive = (link) => {
+        if (link === current) return;
+        current = link;
+        navLinks.forEach((a) => {
+            const on = a === link;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+        movePill(link);
+    };
+
+    const spy = () => {
+        const line = window.innerHeight * 0.4;
+        let found = null;
+        sections.forEach((sec, i) => {
+            const r = sec.getBoundingClientRect();
+            if (r.top <= line && r.bottom > line) found = navLinks[i];
+        });
+        setActive(found);
+    };
+
+    if (sections.length) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => { spy(); ticking = false; });
+        }, { passive: true });
+        window.addEventListener('resize', () => { movePill(current); spy(); }, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill(current));
+        spy();
     }
 
-    /* ---------- Guide de prompts : onglets par métier ---------- */
-    const prompt = $('.prompt');
-    if (prompt) {
+    /* ---------- Méthode CODRAFT : exemples par métier ---------- */
+    const codraft = $('#codraft');
+    if (codraft) {
         const examples = {
             finance: {
-                role: 'Tu es contrôleur de gestion dans un groupe industriel.',
-                context: 'Voici le reporting mensuel des coûts de production, par site.',
-                task: 'Repère les trois écarts les plus importants au budget et propose une explication pour chacun.',
-                format: 'Un tableau, puis cinq lignes de synthèse pour le comité de direction.'
+                context: 'Le groupe clôture ses comptes du mois. Le reporting des coûts de production par site est joint.',
+                objective: 'Identifier les trois écarts au budget les plus importants et leurs causes probables.',
+                destination: 'Le comité de direction, qui lira la synthèse en deux minutes avant sa réunion.',
+                role: 'Tu es contrôleur de gestion senior dans un groupe industriel.',
+                action: 'Analyse les écarts site par site, classe-les par impact, puis propose une explication pour chacun.',
+                format: 'Un tableau des trois écarts, suivi de cinq lignes de synthèse.',
+                tone: 'Factuel et concis, sans jargon comptable.'
             },
             rh: {
+                context: 'Trois candidats ont passé un premier entretien pour un poste de chef de projet IT. La fiche de poste et les notes sont jointes.',
+                objective: 'Préparer la décision sur les candidats à revoir en second entretien.',
+                destination: 'La responsable du recrutement et le manager du poste.',
                 role: 'Tu es chargé de recrutement pour une direction technique.',
-                context: 'Voici la fiche de poste et les notes de trois entretiens.',
-                task: 'Compare les candidats sur les compétences attendues, sans juger aucun critère personnel.',
-                format: 'Une grille de comparaison, puis les questions à poser au second entretien.'
+                action: 'Compare les candidats sur les compétences de la fiche de poste uniquement, sans aucun critère personnel.',
+                format: 'Une grille de comparaison, puis trois questions à poser à chaque candidat retenu.',
+                tone: 'Neutre et bienveillant.'
             },
             it: {
-                role: 'Tu es ingénieur support niveau 2.',
-                context: "Voici les tickets d'incident de la semaine, exportés de l'outil de suivi.",
-                task: 'Regroupe-les par cause probable et identifie ce qui pourrait être automatisé.',
-                format: 'Une liste par cause, avec le nombre de tickets et une action recommandée.'
+                context: "L'export des 240 tickets d'incident de la semaine, issus de l'outil de suivi, est joint.",
+                objective: 'Repérer les causes récurrentes et ce qui peut être automatisé.',
+                destination: 'Le responsable du support, qui arbitre le plan d’action du mois.',
+                role: 'Tu es ingénieur support de niveau 2.',
+                action: 'Regroupe les tickets par cause probable, compte-les et propose une action pour chaque groupe.',
+                format: 'Une liste par cause, avec le nombre de tickets et l’action recommandée.',
+                tone: 'Technique et direct.'
             }
         };
-        const tabs = $$('[role="tab"]', prompt);
+        const order = ['context', 'objective', 'destination', 'role', 'action', 'format', 'tone'];
+        const letters = { context: 'C', objective: 'O', destination: 'D', role: 'R', action: 'A', format: 'F', tone: 'T' };
+        const labels = { context: 'Contexte', objective: 'Objectif', destination: 'Destination', role: 'Rôle', action: 'Action', format: 'Format', tone: 'Tonalité' };
+        const panel = $('#codraft-panel', codraft);
+        const blocks = $('.codraft-blocks', codraft);
+        const assembled = $('.codraft-assembled', codraft);
+        const promptEl = $('.cd-prompt', codraft);
+        const viewBtn = $('#codraftView', codraft);
+        const tabs = $$('[role="tab"]', codraft);
+
+        const render = (key) => {
+            const data = examples[key];
+            order.forEach((k) => {
+                const el = $('[data-k="' + k + '"] .cd-text', blocks);
+                if (el) el.textContent = data[k];
+            });
+            promptEl.textContent = '';
+            order.forEach((k, i) => {
+                const seg = document.createElement('span');
+                seg.className = 'cd-seg';
+                seg.title = labels[k];
+                seg.textContent = data[k];
+                const sup = document.createElement('sup');
+                sup.textContent = letters[k];
+                sup.setAttribute('aria-hidden', 'true');
+                seg.appendChild(sup);
+                promptEl.appendChild(seg);
+                if (i < order.length - 1) promptEl.appendChild(document.createTextNode(' '));
+            });
+        };
+
         const select = (tab, focus) => {
-            const data = examples[tab.dataset.tab];
-            if (!data) return;
             tabs.forEach((t) => {
                 const on = t === tab;
                 t.setAttribute('aria-selected', String(on));
                 t.tabIndex = on ? 0 : -1;
             });
+            panel.setAttribute('aria-labelledby', tab.id);
             if (focus) tab.focus();
-            prompt.classList.add('is-switching');
-            setTimeout(() => {
-                Object.entries(data).forEach(([k, v]) => {
-                    const el = $('[data-part="' + k + '"]', prompt);
-                    if (el) el.textContent = v;
-                });
-                prompt.classList.remove('is-switching');
-            }, 180);
+            codraft.classList.add('is-switching');
+            setTimeout(() => { render(tab.dataset.tab); codraft.classList.remove('is-switching'); }, 160);
         };
+
         tabs.forEach((t, i) => {
             t.addEventListener('click', () => select(t, false));
             t.addEventListener('keydown', (e) => {
                 if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
                 e.preventDefault();
-                const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-                select(next, true);
+                select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+            });
+        });
+
+        viewBtn.addEventListener('click', () => {
+            const on = viewBtn.getAttribute('aria-pressed') !== 'true';
+            viewBtn.setAttribute('aria-pressed', String(on));
+            viewBtn.textContent = on ? 'Voir les sept blocs' : 'Voir le prompt assemblé';
+            blocks.hidden = on;
+            assembled.hidden = !on;
+        });
+
+        render('finance');
+    }
+
+    /* ---------- Écosystème IA : filtre par famille ---------- */
+    const ecoFilter = $('.eco-filter');
+    if (ecoFilter) {
+        const buttons = $$('button', ecoFilter);
+        const tiles = $$('.eco-wall li');
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const f = btn.dataset.filter;
+                buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+                tiles.forEach((li) => li.classList.toggle('is-dim', f !== 'all' && li.dataset.cat !== f && li.dataset.cat !== 'all'));
             });
         });
     }
