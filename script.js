@@ -83,6 +83,59 @@
         sections.forEach((s) => spy.observe(s));
     }
 
+    /* ---------- Guide de prompts : onglets par métier ---------- */
+    const prompt = $('.prompt');
+    if (prompt) {
+        const examples = {
+            finance: {
+                role: 'Tu es contrôleur de gestion dans un groupe industriel.',
+                context: 'Voici le reporting mensuel des coûts de production, par site.',
+                task: 'Repère les trois écarts les plus importants au budget et propose une explication pour chacun.',
+                format: 'Un tableau, puis cinq lignes de synthèse pour le comité de direction.'
+            },
+            rh: {
+                role: 'Tu es chargé de recrutement pour une direction technique.',
+                context: 'Voici la fiche de poste et les notes de trois entretiens.',
+                task: 'Compare les candidats sur les compétences attendues, sans juger aucun critère personnel.',
+                format: 'Une grille de comparaison, puis les questions à poser au second entretien.'
+            },
+            it: {
+                role: 'Tu es ingénieur support niveau 2.',
+                context: "Voici les tickets d'incident de la semaine, exportés de l'outil de suivi.",
+                task: 'Regroupe-les par cause probable et identifie ce qui pourrait être automatisé.',
+                format: 'Une liste par cause, avec le nombre de tickets et une action recommandée.'
+            }
+        };
+        const tabs = $$('[role="tab"]', prompt);
+        const select = (tab, focus) => {
+            const data = examples[tab.dataset.tab];
+            if (!data) return;
+            tabs.forEach((t) => {
+                const on = t === tab;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+            });
+            if (focus) tab.focus();
+            prompt.classList.add('is-switching');
+            setTimeout(() => {
+                Object.entries(data).forEach(([k, v]) => {
+                    const el = $('[data-part="' + k + '"]', prompt);
+                    if (el) el.textContent = v;
+                });
+                prompt.classList.remove('is-switching');
+            }, 180);
+        };
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(t, false));
+            t.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                select(next, true);
+            });
+        });
+    }
+
     /* ---------- Projets : 8 visibles, le reste à la demande ---------- */
     const projectsToggle = $('#projectsToggle');
     const projectsList = $('#projectsList');
