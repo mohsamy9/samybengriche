@@ -63,9 +63,10 @@
 
             <nav class="nav" id="nav" aria-label="Navigation principale">
                 <ul>
+                    <li><a href="#ia">IA générative</a></li>
                     <li><a href="#accompagnement">Accompagnement</a></li>
                     <li><a href="#parcours">Parcours</a></li>
-                    <li><a href="#outils">Compétences</a></li>
+                    <li><a href="#outils">Technologies</a></li>
                     <li><a href="#projets">Projets</a></li>
                     <li class="nav-cta-item"><a href="#contact" class="btn btn-primary btn-sm">Planifier un échange</a></li>
                 </ul>
@@ -105,7 +106,7 @@
                     </p>
                     <div class="hero-actions" data-enter>
                         <a href="#contact" class="btn btn-primary">Planifier un échange</a>
-                        <a href="#accompagnement" class="btn btn-ghost-light">Voir l'accompagnement</a>
+                        <a href="#ia" class="btn btn-ghost-light">Découvrir mon expertise IA</a>
                     </div>
                 </div>
             </div>
@@ -122,6 +123,91 @@
                     <li class="logo-word">Groupe IONIS</li>
                     <li class="logo-word">EPITA</li>
                 </ul>
+            </div>
+        </section>
+
+        <!-- IA GENERATIVE -->
+        <section class="section section-ai" id="ia" aria-labelledby="ia-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="ia-title">L'IA générative en entreprise, c'est mon métier</h2>
+                    <p>
+                        Je ne vends aucun outil. Je compare les assistants, les modèles et les plateformes du marché,
+                        je choisis avec vous ce qui sert vos équipes, puis je le déploie, le sécurise et mesure son usage.
+                    </p>
+                </div>
+
+                <div class="ai-grid">
+                    <ol class="ai-skills">
+                        <li><h3>Assistants et copilotes</h3><p>Choix, configuration et adoption de Microsoft 365 Copilot, ChatGPT Enterprise, Claude ou Gemini</p></li>
+                        <li><h3>Prompt engineering</h3><p>Guides par métier, bibliothèques de prompts réutilisables, formations en français et en anglais</p></li>
+                        <li><h3>Agents et automatisation</h3><p>Workflows qui enchaînent un modèle et vos outils métier, avec n8n, Make ou LangChain</p></li>
+                        <li><h3>Modèles ouverts et souveraineté</h3><p>Mistral, Llama ou un déploiement local pour les données sensibles</p></li>
+                        <li><h3>Gouvernance et conformité</h3><p>Charte d'usage, protection des données, RGPD et AI Act</p></li>
+                        <li><h3>Mesure de la valeur</h3><p>Indicateurs d'adoption et de gain de temps, présentés aux décideurs</p></li>
+                    </ol>
+
+                    <figure class="prompt" aria-label="Exemple tiré d'un guide de prompts">
+                        <div class="prompt-bar">
+                            <span class="prompt-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="prompt-file">Guide de prompts</span>
+                        </div>
+                        <div class="prompt-tabs" role="tablist" aria-label="Métier">
+                            <button type="button" role="tab" aria-selected="true" aria-controls="prompt-panel" data-tab="finance">Finance</button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="prompt-panel" data-tab="rh" tabindex="-1">RH</button>
+                            <button type="button" role="tab" aria-selected="false" aria-controls="prompt-panel" data-tab="it" tabindex="-1">IT</button>
+                        </div>
+                        <div class="prompt-body" id="prompt-panel" role="tabpanel" aria-live="polite">
+                            <dl class="prompt-parts">
+                                <div><dt>Rôle</dt><dd data-part="role">Tu es contrôleur de gestion dans un groupe industriel.</dd></div>
+                                <div><dt>Contexte</dt><dd data-part="context">Voici le reporting mensuel des coûts de production, par site.</dd></div>
+                                <div><dt>Tâche</dt><dd data-part="task">Repère les trois écarts les plus importants au budget et propose une explication pour chacun.</dd></div>
+                                <div><dt>Format</dt><dd data-part="format">Un tableau, puis cinq lignes de synthèse pour le comité de direction.</dd></div>
+                            </dl>
+                            <p class="prompt-note">Chaque guide structure les demandes en quatre blocs, pour des réponses fiables et réutilisables</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <div class="ai-eco">
+                    <h3 class="ai-eco-title">L'écosystème que je connais et compare pour vous</h3>
+                    <div class="ai-groups">
+                    <div class="ai-group">
+                        <h3>Assistants et copilotes</h3>
+                        <ul translate="no">
+                            <li><img src="img/ia/openai.svg" alt="" width="28" height="28" /><span class="ai-name">ChatGPT Enterprise</span><span class="ai-kind">OpenAI</span></li>
+                            <li><span class="mono" aria-hidden="true">M</span><span class="ai-name">Microsoft 365 Copilot</span><span class="ai-kind">Microsoft</span></li>
+                            <li><img src="img/ia/claude.svg" alt="" width="28" height="28" /><span class="ai-name">Claude</span><span class="ai-kind">Anthropic</span></li>
+                            <li><img src="img/ia/googlegemini.svg" alt="" width="28" height="28" /><span class="ai-name">Gemini</span><span class="ai-kind">Google</span></li>
+                            <li><span class="mono" aria-hidden="true">L</span><span class="ai-name">Le Chat</span><span class="ai-kind">Mistral AI</span></li>
+                            <li><img src="img/ia/perplexity.svg" alt="" width="28" height="28" /><span class="ai-name">Perplexity</span><span class="ai-kind">Recherche</span></li>
+                            <li><img src="img/ia/githubcopilot.svg" alt="" width="28" height="28" /><span class="ai-name">GitHub Copilot</span><span class="ai-kind">Développement</span></li>
+                        </ul>
+                    </div>
+                    <div class="ai-group">
+                        <h3>Modèles et plateformes</h3>
+                        <ul translate="no">
+                            <li><img src="img/ia/openai.svg" alt="" width="28" height="28" /><span class="ai-name">API OpenAI</span><span class="ai-kind">GPT</span></li>
+                            <li><img src="img/ia/anthropic.svg" alt="" width="28" height="28" /><span class="ai-name">API Anthropic</span><span class="ai-kind">Claude</span></li>
+                            <li><span class="mono" aria-hidden="true">M</span><span class="ai-name">Mistral AI</span><span class="ai-kind">Modèles français</span></li>
+                            <li><img src="img/ia/meta.svg" alt="" width="28" height="28" /><span class="ai-name">Llama</span><span class="ai-kind">Meta, open source</span></li>
+                            <li><img src="img/ia/huggingface.svg" alt="" width="28" height="28" /><span class="ai-name">Hugging Face</span><span class="ai-kind">Modèles ouverts</span></li>
+                            <li><img src="img/ia/ollama.svg" alt="" width="28" height="28" /><span class="ai-name">Ollama</span><span class="ai-kind">Exécution locale</span></li>
+                        </ul>
+                    </div>
+                    <div class="ai-group">
+                        <h3>Agents et automatisation</h3>
+                        <ul translate="no">
+                            <li><img src="img/ia/langchain.svg" alt="" width="28" height="28" /><span class="ai-name">LangChain</span><span class="ai-kind">Agents et RAG</span></li>
+                            <li><img src="img/ia/n8n.svg" alt="" width="28" height="28" /><span class="ai-name">n8n</span><span class="ai-kind">Workflows</span></li>
+                            <li><img src="img/ia/make.svg" alt="" width="28" height="28" /><span class="ai-name">Make</span><span class="ai-kind">Workflows</span></li>
+                            <li><img src="img/ia/zapier.svg" alt="" width="28" height="28" /><span class="ai-name">Zapier</span><span class="ai-kind">Workflows</span></li>
+                            <li><span class="mono" aria-hidden="true">P</span><span class="ai-name">Power Automate</span><span class="ai-kind">Microsoft</span></li>
+                            <li><img src="img/ia/deepl.svg" alt="" width="28" height="28" /><span class="ai-name">DeepL</span><span class="ai-kind">Traduction</span></li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -276,31 +362,29 @@
         <section class="section section-surface" id="outils" aria-labelledby="outils-title">
             <div class="wrap">
                 <div class="section-head">
-                    <h2 id="outils-title">Les outils que j'utilise au quotidien</h2>
-                    <p>De la conduite du changement au script qui automatise un reporting, je couvre les deux côtés d'un déploiement.</p>
+                    <h2 id="outils-title">Le socle technique derrière chaque déploiement</h2>
+                    <p>Ingénieur de formation, je parle le langage de la DSI&nbsp;: du script qui automatise un reporting à l'architecture réseau.</p>
                 </div>
+            </div>
 
-                <ul class="tools" aria-label="Outils" translate="no">
-                    <li><img src="img/outils/python.svg" alt="" width="28" height="28" />Python</li>
-                    <li><img src="img/outils/salesforce.svg" alt="" width="28" height="28" />Salesforce</li>
-                    <li><img src="img/outils/postgresql.svg" alt="" width="28" height="28" />PostgreSQL</li>
-                    <li><img src="img/outils/mongodb.svg" alt="" width="28" height="28" />MongoDB</li>
-                    <li><img src="img/outils/docker.svg" alt="" width="28" height="28" />Docker</li>
-                    <li><img src="img/outils/amazonwebservices.svg" alt="" width="28" height="28" />AWS</li>
-                    <li><img src="img/outils/git.svg" alt="" width="28" height="28" />Git</li>
-                    <li><img src="img/outils/linux.svg" alt="" width="28" height="28" />Linux</li>
-                    <li><img src="img/outils/gnubash.svg" alt="" width="28" height="28" />Bash</li>
-                    <li><img src="img/outils/cplusplus.svg" alt="" width="28" height="28" />C / C++</li>
-                    <li><img src="img/outils/cisco.svg" alt="" width="28" height="28" />Cisco</li>
-                    <li><img src="img/outils/wireshark.svg" alt="" width="28" height="28" />Wireshark</li>
-                </ul>
+            <div class="marquee" translate="no" aria-label="Technologies">
+                    <div class="marquee-row">
+                        <ul class="marquee-track"><li><img src="img/outils/python.svg" alt="" width="24" height="24" loading="lazy" />Python</li><li><img src="img/outils/openjdk.svg" alt="" width="24" height="24" loading="lazy" />Java</li><li><img src="img/outils/c.svg" alt="" width="24" height="24" loading="lazy" />C</li><li><img src="img/outils/cplusplus.svg" alt="" width="24" height="24" loading="lazy" />C++</li><li><img src="img/outils/javascript.svg" alt="" width="24" height="24" loading="lazy" />JavaScript</li><li><img src="img/outils/html5.svg" alt="" width="24" height="24" loading="lazy" />HTML</li><li><img src="img/outils/css3.svg" alt="" width="24" height="24" loading="lazy" />CSS</li><li><span class="mono" aria-hidden="true">S</span>SQL</li><li><img src="img/outils/postgresql.svg" alt="" width="24" height="24" loading="lazy" />PostgreSQL</li><li><img src="img/outils/mongodb.svg" alt="" width="24" height="24" loading="lazy" />MongoDB</li><li><span class="mono" aria-hidden="true">E</span>Excel et VBA</li><li><span class="mono" aria-hidden="true">P</span>Power BI</li><li><span class="mono" aria-hidden="true">V</span>Viva Insights</li><li><img src="img/outils/salesforce.svg" alt="" width="24" height="24" loading="lazy" />Salesforce</li></ul>
+                        <ul class="marquee-track" aria-hidden="true"><li><img src="img/outils/python.svg" alt="" width="24" height="24" loading="lazy" />Python</li><li><img src="img/outils/openjdk.svg" alt="" width="24" height="24" loading="lazy" />Java</li><li><img src="img/outils/c.svg" alt="" width="24" height="24" loading="lazy" />C</li><li><img src="img/outils/cplusplus.svg" alt="" width="24" height="24" loading="lazy" />C++</li><li><img src="img/outils/javascript.svg" alt="" width="24" height="24" loading="lazy" />JavaScript</li><li><img src="img/outils/html5.svg" alt="" width="24" height="24" loading="lazy" />HTML</li><li><img src="img/outils/css3.svg" alt="" width="24" height="24" loading="lazy" />CSS</li><li><span class="mono" aria-hidden="true">S</span>SQL</li><li><img src="img/outils/postgresql.svg" alt="" width="24" height="24" loading="lazy" />PostgreSQL</li><li><img src="img/outils/mongodb.svg" alt="" width="24" height="24" loading="lazy" />MongoDB</li><li><span class="mono" aria-hidden="true">E</span>Excel et VBA</li><li><span class="mono" aria-hidden="true">P</span>Power BI</li><li><span class="mono" aria-hidden="true">V</span>Viva Insights</li><li><img src="img/outils/salesforce.svg" alt="" width="24" height="24" loading="lazy" />Salesforce</li></ul>
+                    </div>
+                    <div class="marquee-row is-reverse">
+                        <ul class="marquee-track"><li><span class="mono" aria-hidden="true">M</span>Microsoft 365</li><li><span class="mono" aria-hidden="true">A</span>Azure</li><li><img src="img/outils/amazonwebservices.svg" alt="" width="24" height="24" loading="lazy" />AWS</li><li><img src="img/outils/docker.svg" alt="" width="24" height="24" loading="lazy" />Docker</li><li><img src="img/outils/linux.svg" alt="" width="24" height="24" loading="lazy" />Linux</li><li><img src="img/outils/git.svg" alt="" width="24" height="24" loading="lazy" />Git</li><li><img src="img/outils/github.svg" alt="" width="24" height="24" loading="lazy" />GitHub</li><li><img src="img/outils/gnubash.svg" alt="" width="24" height="24" loading="lazy" />Bash</li><li><img src="img/outils/llvm.svg" alt="" width="24" height="24" loading="lazy" />LLVM</li><li><img src="img/outils/cisco.svg" alt="" width="24" height="24" loading="lazy" />Cisco</li><li><img src="img/outils/wireshark.svg" alt="" width="24" height="24" loading="lazy" />Wireshark</li><li><span class="mono" aria-hidden="true">G</span>GNS3</li></ul>
+                        <ul class="marquee-track" aria-hidden="true"><li><span class="mono" aria-hidden="true">M</span>Microsoft 365</li><li><span class="mono" aria-hidden="true">A</span>Azure</li><li><img src="img/outils/amazonwebservices.svg" alt="" width="24" height="24" loading="lazy" />AWS</li><li><img src="img/outils/docker.svg" alt="" width="24" height="24" loading="lazy" />Docker</li><li><img src="img/outils/linux.svg" alt="" width="24" height="24" loading="lazy" />Linux</li><li><img src="img/outils/git.svg" alt="" width="24" height="24" loading="lazy" />Git</li><li><img src="img/outils/github.svg" alt="" width="24" height="24" loading="lazy" />GitHub</li><li><img src="img/outils/gnubash.svg" alt="" width="24" height="24" loading="lazy" />Bash</li><li><img src="img/outils/llvm.svg" alt="" width="24" height="24" loading="lazy" />LLVM</li><li><img src="img/outils/cisco.svg" alt="" width="24" height="24" loading="lazy" />Cisco</li><li><img src="img/outils/wireshark.svg" alt="" width="24" height="24" loading="lazy" />Wireshark</li><li><span class="mono" aria-hidden="true">G</span>GNS3</li></ul>
+                    </div>
+            </div>
 
+            <div class="wrap">
                 <dl class="skills">
-                    <div><dt>IA générative</dt><dd>Stratégie d'adoption, cas d'usage, prompt engineering, formation, outils d'IA d'entreprise</dd></div>
                     <div><dt>Conduite du changement</dt><dd>Gouvernance, communication, réseaux d'ambassadeurs, comités de pilotage</dd></div>
                     <div><dt>Data et pilotage</dt><dd>Power BI, Excel et VBA, SQL, Viva Insights, définition d'indicateurs</dd></div>
                     <div><dt>Environnement Microsoft</dt><dd>Microsoft 365, Azure, Viva Insights</dd></div>
                     <div><dt>Réseaux et sécurité</dt><dd>TCP/IP, OSPF, MPLS, VPN, pare-feu, GNS3</dd></div>
+                    <div><dt>Développement</dt><dd>Python, Java, C et C++, JavaScript, SQL</dd></div>
                     <div><dt>Langues</dt><dd>Français natif, anglais C1, espagnol B2</dd></div>
                 </dl>
             </div>
