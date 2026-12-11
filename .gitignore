@@ -5,3 +5,5 @@ next-env.d.ts
 *.tsbuildinfo
 .hallmark/
 site/node_modules/
+.vercel
+.env*
