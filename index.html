@@ -19,8 +19,8 @@
     <meta name="twitter:title" content="Samy Bengriche, consultant IA générative pour les grandes entreprises" />
     <meta name="twitter:description" content="Du pilote à l'usage quotidien : déploiement de l'IA générative, formation des équipes et pilotage de l'adoption." />
     <meta name="twitter:image" content="https://mohsamy9.github.io/samybengriche/img/og-image.jpg" />
-    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14171f" media="(prefers-color-scheme: dark)" />
 
     <script type="application/ld+json">
     {
@@ -38,7 +38,7 @@
     <link rel="icon" href="img/TCOM_Logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&amp;display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="img/montagne-1535.webp" imagesrcset="img/montagne-900.webp 900w, img/montagne-1535.webp 1535w" imagesizes="100vw" />
     <script>
         (function () {
@@ -55,28 +55,14 @@
     <a class="skip-link" href="#main">Aller au contenu</a>
 
     <header class="site-header" id="header">
-        <div class="wrap header-inner">
-            <a href="#top" class="brand" aria-label="Samy Bengriche, retour en haut">
-                
-                <span class="brand-name" translate="no">Samy Bengriche</span>
-            </a>
-
-            <nav class="nav" id="nav" aria-label="Navigation principale">
-                <ul>
-                    <li><a href="#ia">IA générative</a></li>
-                    <li><a href="#accompagnement">Accompagnement</a></li>
-                    <li><a href="#parcours">Parcours</a></li>
-                    <li><a href="#outils">Technologies</a></li>
-                    <li><a href="#projets">Réalisations</a></li>
-                    <li class="nav-cta-item"><a href="#contact" class="btn btn-primary btn-sm">Planifier un échange</a></li>
-                </ul>
-            </nav>
-
+        <div class="container masthead">
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème">
+                <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+            </button>
+            <a href="#top" class="brand" aria-label="Samy Bengriche, retour en haut"><span class="brand-name" translate="no">Samy Bengriche</span></a>
             <div class="header-actions">
-                <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème">
-                    <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                    <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-                </button>
+                <a href="#contact" class="btn btn-secondary btn-sm nav-cta">Planifier un échange</a>
                 <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
                     <span></span><span></span>
                 </button>
@@ -84,58 +70,48 @@
         </div>
     </header>
 
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+        <div class="container">
+            <ul>
+                <li><a href="#ia">IA générative</a></li>
+                <li><a href="#accompagnement">Accompagnement</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#outils">Technologies</a></li>
+                <li><a href="#projets">Réalisations</a></li>
+                <li class="nav-cta-item"><a href="#contact" class="btn btn-primary">Planifier un échange</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <main id="main">
 
         <!-- HERO -->
         <section class="hero" id="top">
-            <img class="hero-bg"
-                src="img/montagne-1535.webp"
-                srcset="img/montagne-900.webp 900w, img/montagne-1535.webp 1535w"
-                sizes="100vw"
-                width="1535" height="1151"
-                alt="Samy Bengriche, de dos, bras ouverts au sommet d'un rocher face à une vallée alpine"
-                fetchpriority="high" decoding="async" />
-            <div class="wrap hero-inner">
-                <div class="hero-text">
-                    <h1 data-enter>Je fais passer l'IA générative du pilote à l'usage quotidien dans les grandes entreprises</h1>
-                    <p class="hero-lede" data-enter>
-                        Consultant IT et IA générative indépendant à Paris. Avec Wavestone, j'ai piloté le déploiement d'outils d'IA
-                        auprès de <strong>15&#8239;000 collaborateurs de Renault</strong>&nbsp;: cas d'usage, formation des équipes et suivi de l'adoption.
-                    </p>
-                    <div class="hero-actions" data-enter>
-                        <a href="#contact" class="btn btn-primary">Planifier un échange</a>
-                        <a href="#accompagnement" class="btn btn-ghost-light">Voir la démarche</a>
+            <div class="container">
+                <div class="hero-frame">
+                    <figure class="hero-photo" data-slot="hero" data-alt="Samy Bengriche, de dos, bras ouverts au sommet d'un rocher face à une vallée alpine">
+                        <img src="img/montagne-1535.webp"
+                            srcset="img/montagne-900.webp 900w, img/montagne-1535.webp 1535w"
+                            sizes="(min-width: 90rem) 1312px, 100vw"
+                            width="1535" height="1151"
+                            alt="Samy Bengriche, de dos, bras ouverts au sommet d'un rocher face à une vallée alpine"
+                            fetchpriority="high" decoding="async" />
+                    </figure>
+                    <div class="hero-plate">
+                        <h1>Je fais passer l’IA générative du pilote à l’usage quotidien dans les grandes entreprises</h1>
+                        <p class="hero-lede">
+                            Consultant IT et IA générative indépendant à Paris. Avec Wavestone, j’ai piloté le déploiement d’outils d’IA
+                            auprès de <strong>15&#8239;000 collaborateurs de Renault</strong>&nbsp;: cas d’usage, formation des équipes et suivi de l’adoption.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#contact" class="btn btn-primary">Planifier un échange</a>
+                            <a href="#accompagnement" class="btn btn-ghost-light">Voir la démarche</a>
+                        </div>
                     </div>
+                    <p class="hero-sign"><span class="hero-sign-figure">89&#8239;%</span><span class="hero-sign-label">d’adoption sur le déploiement Renault</span></p>
                 </div>
-
-                <figure class="ascent" data-enter aria-labelledby="ascent-title">
-                    <figcaption class="ascent-head">
-                        <span id="ascent-title">Adoption de l'IA générative</span>
-                        <span class="ascent-meta">Renault, avec Wavestone</span>
-                    </figcaption>
-                    <div class="ascent-figure">
-                        <span class="ascent-value">89&#8239;%</span>
-                        <span class="ascent-label">d'adoption sur 15&#8239;000 collaborateurs</span>
-                    </div>
-                    <svg class="ascent-chart" viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="ascent-grid" d="M120 0V112M240 0V112" />
-                        <path class="ascent-summit" d="M0 18H360" />
-                        <path class="ascent-area" d="M0 104C24 103 44 100 64 97S100 93 120 88C142 82 156 70 176 60S210 47 240 42C266 37 290 29 316 23S348 19 360 18V112H0Z" />
-                        <path class="ascent-line" d="M0 104C24 103 44 100 64 97S100 93 120 88C142 82 156 70 176 60S210 47 240 42C266 37 290 29 316 23S348 19 360 18" />
-                    </svg>
-                    <ol class="ascent-phases">
-                        <li>Pilote</li>
-                        <li>Déploiement</li>
-                        <li>Usage quotidien</li>
-                    </ol>
-                </figure>
-            </div>
-        </section>
-
-        <!-- REFERENCES -->
-        <section class="logos" aria-label="Références">
-            <div class="wrap logos-inner">
-                <p>Où j'ai travaillé et étudié</p>
+                <div class="logos" role="group" aria-label="Références">
+<div class="logos-inner">
                 <ul translate="no">
                     <li class="logo-word">Renault</li>
                     <li class="logo-word">wavestone</li>
@@ -143,19 +119,24 @@
                     <li class="logo-word">Groupe IONIS</li>
                     <li class="logo-word">EPITA</li>
                 </ul>
+                <p>Où j’ai travaillé et étudié</p>
+            </div>
+                </div>
             </div>
         </section>
 
         <!-- IA GENERATIVE -->
         <section class="section section-ai" id="ia" aria-labelledby="ia-title">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2 id="ia-title">L'IA générative en entreprise, c'est mon métier</h2>
+            <div class="container stack">
+                <div class="section-head stack-pane">
+                    <h2 id="ia-title">L’IA générative en entreprise, c’est mon métier</h2>
                     <p>
                         Je ne vends aucun outil. Je compare les assistants, les modèles et les plateformes du marché,
                         je choisis avec vous ce qui sert vos équipes, puis je le déploie, le sécurise et mesure son usage.
                     </p>
                 </div>
+
+                <div class="stack-body">
 
                 <div class="ai-grid">
                     <div class="ai-skills">
@@ -163,8 +144,8 @@
                         <div><h3>Prompt engineering</h3><p>Guides par métier construits avec la méthode CODRAFT, bibliothèques de prompts, formations en français et en anglais.</p></div>
                         <div><h3>Agents et automatisation</h3><p>Des workflows qui relient un modèle à vos outils métier, avec n8n, Make ou LangChain.</p></div>
                         <div><h3>Modèles ouverts et souveraineté</h3><p>Mistral, Llama ou un déploiement local quand les données sont sensibles.</p></div>
-                        <div><h3>Gouvernance et conformité</h3><p>Charte d'usage, protection des données, RGPD et AI Act.</p></div>
-                        <div><h3>Mesure de la valeur</h3><p>Indicateurs d'adoption et de temps gagné, présentés aux décideurs.</p></div>
+                        <div><h3>Gouvernance et conformité</h3><p>Charte d’usage, protection des données, RGPD et AI Act.</p></div>
+                        <div><h3>Mesure de la valeur</h3><p>Indicateurs d’adoption et de temps gagné, présentés aux décideurs.</p></div>
                     </div>
 
                     <figure class="codraft" id="codraft">
@@ -201,7 +182,7 @@
 
                 <div class="eco">
                     <div class="eco-head">
-                        <h3>L'écosystème que je connais et compare pour vous</h3>
+                        <h3>L’écosystème que je connais et compare pour vous</h3>
                         <div class="eco-filter" role="group" aria-label="Filtrer les outils">
                             <button type="button" aria-pressed="true" data-filter="all">Tous <span>19</span></button>
                             <button type="button" aria-pressed="false" data-filter="assistant">Assistants <span>7</span></button>
@@ -232,20 +213,21 @@
                         <li class="eco-watch" data-cat="all"><span class="eco-icon eco-icon-line"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="eco-name">Veille continue</span><span class="eco-meta">Nouveaux modèles et outils</span></li>
                     </ul>
                 </div>
+                </div>
             </div>
         </section>
 
         <!-- CHIFFRES (moment typographique) -->
         <section class="band band-dark figures" aria-labelledby="figures-title">
-            <div class="wrap">
-                <h2 id="figures-title" class="figures-title">Ce que donne un déploiement mené jusqu'au bout</h2>
+            <div class="container">
+                <h2 id="figures-title" class="figures-title">Ce que donne un déploiement mené jusqu’au bout</h2>
                 <dl class="figures-grid">
                     <div class="figure figure-main">
-                        <dt>collaborateurs Renault accompagnés dans l'adoption d'outils d'IA</dt>
+                        <dt>collaborateurs Renault accompagnés dans l’adoption d’outils d’IA</dt>
                         <dd data-count="15000">15&#8239;000</dd>
                     </div>
                     <div class="figure">
-                        <dt>taux d'adoption atteint</dt>
+                        <dt>taux d’adoption atteint</dt>
                         <dd data-count="89" data-suffix="&#8239;%">89&#8239;%</dd>
                     </div>
                     <div class="figure">
@@ -258,32 +240,34 @@
 
         <!-- ACCOMPAGNEMENT -->
         <section class="section" id="accompagnement" aria-labelledby="accompagnement-title">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2 id="accompagnement-title">Six étapes, de la stratégie à l'usage quotidien</h2>
+            <div class="container stack">
+                <div class="section-head stack-pane">
+                    <h2 id="accompagnement-title">Six étapes, de la stratégie à l’usage quotidien</h2>
                     <p>
-                        Le déploiement de l'IA générative est autant un projet de transformation qu'un projet technique.
-                        J'interviens sur tout le parcours ou sur les étapes où vos équipes ont besoin de renfort.
+                        Le déploiement de l’IA générative est autant un projet de transformation qu’un projet technique.
+                        J’interviens sur tout le parcours ou sur les étapes où vos équipes ont besoin de renfort.
                     </p>
                 </div>
+
+                <div class="stack-body">
 
                 <ol class="steps">
                     <li class="step">
                         <span class="step-num">01</span>
                         <h3>Diagnostic et stratégie</h3>
-                        <p>Maturité de l'organisation, besoins des directions métier, cas d'usage priorisés selon leur valeur et leur faisabilité.</p>
-                        <p class="step-out">Cartographie des cas d'usage, feuille de route</p>
+                        <p>Maturité de l’organisation, besoins des directions métier, cas d’usage priorisés selon leur valeur et leur faisabilité.</p>
+                        <p class="step-out">Cartographie des cas d’usage, feuille de route</p>
                     </li>
                     <li class="step">
                         <span class="step-num">02</span>
                         <h3>Cadrage et gouvernance</h3>
-                        <p>Choix des solutions, intégration au système d'information, protection des données, conformité RGPD et AI Act, charte d'usage.</p>
+                        <p>Choix des solutions, intégration au système d’information, protection des données, conformité RGPD et AI Act, charte d’usage.</p>
                         <p class="step-out">Note de cadrage, charte, modèle de gouvernance</p>
                     </li>
                     <li class="step">
                         <span class="step-num">03</span>
                         <h3>Pilotes et déploiement</h3>
-                        <p>Pilotes sur des populations cibles, retours d'expérience, puis déploiement progressif à l'échelle, avec la DSI.</p>
+                        <p>Pilotes sur des populations cibles, retours d’expérience, puis déploiement progressif à l’échelle, avec la DSI.</p>
                         <p class="step-out">Plan de déploiement, bilan des pilotes</p>
                     </li>
                     <li class="step">
@@ -294,49 +278,52 @@
                     </li>
                     <li class="step">
                         <span class="step-num">05</span>
-                        <h3>Pilotage de l'adoption</h3>
-                        <p>Indicateurs d'usage, collecte automatisée des données, tableaux de bord présentés en comité de pilotage.</p>
-                        <p class="step-out">KPI d'adoption, reporting de COPIL</p>
+                        <h3>Pilotage de l’adoption</h3>
+                        <p>Indicateurs d’usage, collecte automatisée des données, tableaux de bord présentés en comité de pilotage.</p>
+                        <p class="step-out">KPI d’adoption, reporting de COPIL</p>
                     </li>
                     <li class="step">
                         <span class="step-num">06</span>
                         <h3>Industrialisation</h3>
-                        <p>L'IA intégrée aux processus métier, automatisation des tâches répétitives, transfert de compétences aux équipes internes.</p>
+                        <p>L’IA intégrée aux processus métier, automatisation des tâches répétitives, transfert de compétences aux équipes internes.</p>
                         <p class="step-out">Processus automatisés, documentation</p>
                     </li>
                 </ol>
+                </div>
             </div>
         </section>
 
         <!-- PARCOURS -->
         <section class="section" id="parcours" aria-labelledby="parcours-title">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2 id="parcours-title">Un parcours d'ingénieur, puis de consultant</h2>
+            <div class="container stack">
+                <div class="section-head stack-pane">
+                    <h2 id="parcours-title">Un parcours d’ingénieur, puis de consultant</h2>
                     <p>
                         Une formation en réseaux et sécurité, une première expérience produit chez un éditeur SaaS, puis le conseil
-                        en IA chez Wavestone avant de m'installer à mon compte.
+                        en IA chez Wavestone avant de m’installer à mon compte.
                     </p>
                 </div>
 
+                <div class="stack-body">
+
                 <ol class="timeline">
                     <li class="job">
-                        <p class="job-date">2026 – aujourd'hui</p>
+                        <p class="job-date">Depuis 2026</p>
                         <div class="job-body">
                             <h3>Consultant IT et IA générative</h3>
-                            <p class="job-org">Indépendant · Paris et à distance</p>
-                            <p>Accompagnement d'entreprises dans le déploiement de l'IA générative&nbsp;: stratégie et cas d'usage, gouvernance, formation des équipes, pilotage de l'adoption et automatisation des processus.</p>
+                            <p class="job-org">Indépendant, Paris et à distance</p>
+                            <p>Accompagnement d’entreprises dans le déploiement de l’IA générative&nbsp;: stratégie et cas d’usage, gouvernance, formation des équipes, pilotage de l’adoption et automatisation des processus.</p>
                         </div>
                     </li>
                     <li class="job">
-                        <p class="job-date">2025 – 2026</p>
+                        <p class="job-date">2025 à 2026</p>
                         <div class="job-body">
                             <h3>Consultant IA</h3>
-                            <p class="job-org">Wavestone · en mission chez Renault</p>
+                            <p class="job-org">Wavestone, en mission chez Renault</p>
                             <ul>
-                                <li>Pilotage du déploiement d'outils d'IA d'entreprise auprès de 15&#8239;000 utilisateurs de Renault, avec un taux d'adoption de 89&#8239;%</li>
-                                <li>Plus de 50 sessions de formation à l'IA générative pour la finance, l'ingénierie, l'IT et le management, souvent devant plus de 100 participants, parfois en anglais</li>
-                                <li>Guides internes de prompt engineering et suivi de l'adoption par tableaux de bord</li>
+                                <li>Pilotage du déploiement d’outils d’IA d’entreprise auprès de 15&#8239;000 utilisateurs de Renault, avec un taux d’adoption de 89&#8239;%</li>
+                                <li>Plus de 50 sessions de formation à l’IA générative pour la finance, l’ingénierie, l’IT et le management, souvent devant plus de 100 participants, parfois en anglais</li>
+                                <li>Guides internes de prompt engineering et suivi de l’adoption par tableaux de bord</li>
                                 <li>Pipelines de traitement automatisés en VBA et reporting mensuel Viva Insights présenté en comité de pilotage</li>
                             </ul>
                         </div>
@@ -345,7 +332,7 @@
                         <p class="job-date">2025</p>
                         <div class="job-body">
                             <h3>Ingénieur logiciel, product management</h3>
-                            <p class="job-org">Saas.group · Crosstalent</p>
+                            <p class="job-org">Saas.group, Crosstalent</p>
                             <ul>
                                 <li>Nouvelle org Salesforce de démonstration, devenue la référence officielle pour les présentations commerciales et les intégrations client</li>
                                 <li>Automatisation des processus RH avec Flow Builder&nbsp;: onboarding, gestion des statuts, attribution des accès</li>
@@ -354,52 +341,56 @@
                         </div>
                     </li>
                     <li class="job">
-                        <p class="job-date">2022 – 2024</p>
+                        <p class="job-date">2022 à 2024</p>
                         <div class="job-body">
                             <h3>Technicien support informatique</h3>
                             <p class="job-org">Groupe IONIS</p>
                             <ul>
                                 <li>Support informatique des équipes et des étudiants, gestion et maintenance du parc</li>
-                                <li>Configuration de l'infrastructure réseau locale&nbsp;: Wi-Fi, postes de travail, contrôle d'accès</li>
+                                <li>Configuration de l’infrastructure réseau locale&nbsp;: Wi-Fi, postes de travail, contrôle d’accès</li>
                             </ul>
                         </div>
                     </li>
                     <li class="job">
                         <p class="job-date">Formation</p>
                         <div class="job-body">
-                            <h3>Diplôme d'ingénieur</h3>
-                            <p class="job-org">EPITA · majeure réseaux, sécurité et télécommunications</p>
+                            <h3>Diplôme d’ingénieur</h3>
+                            <p class="job-org">EPITA, majeure réseaux, sécurité et télécommunications</p>
                             <p>Certifications Cisco CCNA 1, 2 et 3</p>
                         </div>
                     </li>
                 </ol>
+                </div>
             </div>
         </section>
 
         <!-- OUTILS ET COMPETENCES -->
         <section class="section section-surface" id="outils" aria-labelledby="outils-title">
-            <div class="wrap">
-                <div class="section-head">
+            <div class="container stack">
+                <div class="section-head stack-pane">
                     <h2 id="outils-title">Le socle technique derrière chaque déploiement</h2>
-                    <p>Ingénieur de formation, je parle le langage de la DSI&nbsp;: du script qui automatise un reporting à l'architecture réseau.</p>
+                    <p>Ingénieur de formation, je parle le langage de la DSI&nbsp;: du script qui automatise un reporting à l’architecture réseau.</p>
                 </div>
+
+                <div class="stack-body">
 
                 <ul class="tools" translate="no" aria-label="Technologies"><li><img src="img/outils/python.svg" alt="" width="24" height="24" loading="lazy" />Python</li><li><img src="img/outils/openjdk.svg" alt="" width="24" height="24" loading="lazy" />Java</li><li><img src="img/outils/c.svg" alt="" width="24" height="24" loading="lazy" />C</li><li><img src="img/outils/cplusplus.svg" alt="" width="24" height="24" loading="lazy" />C++</li><li><img src="img/outils/javascript.svg" alt="" width="24" height="24" loading="lazy" />JavaScript</li><li><img src="img/outils/html5.svg" alt="" width="24" height="24" loading="lazy" />HTML</li><li><img src="img/outils/css3.svg" alt="" width="24" height="24" loading="lazy" />CSS</li><li><span class="mono" aria-hidden="true">S</span>SQL</li><li><img src="img/outils/postgresql.svg" alt="" width="24" height="24" loading="lazy" />PostgreSQL</li><li><img src="img/outils/mongodb.svg" alt="" width="24" height="24" loading="lazy" />MongoDB</li><li><span class="mono" aria-hidden="true">E</span>Excel et VBA</li><li><span class="mono" aria-hidden="true">P</span>Power BI</li><li><span class="mono" aria-hidden="true">V</span>Viva Insights</li><li><img src="img/outils/salesforce.svg" alt="" width="24" height="24" loading="lazy" />Salesforce</li><li><span class="mono" aria-hidden="true">M</span>Microsoft 365</li><li><span class="mono" aria-hidden="true">A</span>Azure</li><li><img src="img/outils/amazonwebservices.svg" alt="" width="24" height="24" loading="lazy" />AWS</li><li><img src="img/outils/docker.svg" alt="" width="24" height="24" loading="lazy" />Docker</li><li><img src="img/outils/linux.svg" alt="" width="24" height="24" loading="lazy" />Linux</li><li><img src="img/outils/git.svg" alt="" width="24" height="24" loading="lazy" />Git</li><li><img src="img/outils/github.svg" alt="" width="24" height="24" loading="lazy" />GitHub</li><li><img src="img/outils/gnubash.svg" alt="" width="24" height="24" loading="lazy" />Bash</li><li><img src="img/outils/llvm.svg" alt="" width="24" height="24" loading="lazy" />LLVM</li><li><img src="img/outils/cisco.svg" alt="" width="24" height="24" loading="lazy" />Cisco</li><li><img src="img/outils/wireshark.svg" alt="" width="24" height="24" loading="lazy" />Wireshark</li><li><span class="mono" aria-hidden="true">G</span>GNS3</li></ul>
 
                 <dl class="skills">
-                    <div><dt>Conduite du changement</dt><dd>Gouvernance, communication, réseaux d'ambassadeurs, comités de pilotage</dd></div>
-                    <div><dt>Data et pilotage</dt><dd>Power BI, Excel et VBA, SQL, Viva Insights, définition d'indicateurs</dd></div>
+                    <div><dt>Conduite du changement</dt><dd>Gouvernance, communication, réseaux d’ambassadeurs, comités de pilotage</dd></div>
+                    <div><dt>Data et pilotage</dt><dd>Power BI, Excel et VBA, SQL, Viva Insights, définition d’indicateurs</dd></div>
                     <div><dt>Environnement Microsoft</dt><dd>Microsoft 365, Azure, Viva Insights</dd></div>
                     <div><dt>Réseaux et sécurité</dt><dd>TCP/IP, OSPF, MPLS, VPN, pare-feu, GNS3</dd></div>
                     <div><dt>Développement</dt><dd>Python, Java, C et C++, JavaScript, SQL</dd></div>
                     <div><dt>Langues</dt><dd>Français natif, anglais C1, espagnol B2</dd></div>
                 </dl>
+                </div>
             </div>
         </section>
 
         <!-- PROJETS -->
         <section class="section" id="projets" aria-labelledby="projets-title">
-            <div class="wrap">
+            <div class="container">
                 <div class="section-head">
                     <h2 id="projets-title">Réalisations informatiques</h2>
                     <p>Seize projets techniques, souvent menés en équipe et souvent comme coordinateur&nbsp;: systèmes, compilation, réseaux et optimisation.</p>
@@ -418,9 +409,9 @@
                         <p class="project-tags">C, POSIX, Tests</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Développer un shell conforme à la norme POSIX, accompagné d&#x27;une suite de tests complète</dd></div>
+                                <div><dt>Objectif</dt><dd>Développer un shell conforme à la norme POSIX, accompagné d’une suite de tests complète</dd></div>
                                 <div><dt>Rôle</dt><dd>Coordinateur</dd></div>
-                                <div><dt>Réalisation</dt><dd>Coordination d&#x27;une équipe de quatre : répartition des tâches, planification et suivi de l&#x27;avancement. Implémentation du parsing, de l&#x27;exécution des commandes, des redirections et des pipelines.</dd></div>
+                                <div><dt>Réalisation</dt><dd>Coordination d’une équipe de quatre : répartition des tâches, planification et suivi de l’avancement. Implémentation du parsing, de l’exécution des commandes, des redirections et des pipelines.</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -465,16 +456,16 @@
                             <span class="project-media"><img src="img/projets/zoglu.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
                                 <span class="project-title">Zoglu</span>
-                                <span class="project-summary">Refonte de l&#x27;infrastructure réseau d&#x27;une entreprise</span>
+                                <span class="project-summary">Refonte de l’infrastructure réseau d’une entreprise</span>
                                 <span class="project-more-link">Voir le projet</span>
                             </span>
                         </button>
                         <p class="project-tags">Architecture réseau, Gestion de projet</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Organiser la refonte du système réseau d&#x27;une entreprise</dd></div>
+                                <div><dt>Objectif</dt><dd>Organiser la refonte du système réseau d’une entreprise</dd></div>
                                 <div><dt>Rôle</dt><dd>Chef de projet</dd></div>
-                                <div><dt>Réalisation</dt><dd>Analyse de l&#x27;existant, conception de la nouvelle architecture et pilotage du projet de refonte de l&#x27;infrastructure</dd></div>
+                                <div><dt>Réalisation</dt><dd>Analyse de l’existant, conception de la nouvelle architecture et pilotage du projet de refonte de l’infrastructure</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -483,16 +474,16 @@
                             <span class="project-media"><img src="img/projets/pms.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
                                 <span class="project-title">PMS</span>
-                                <span class="project-summary">Analyse des ressources financières et matérielles d&#x27;un port</span>
+                                <span class="project-summary">Analyse des ressources financières et matérielles d’un port</span>
                                 <span class="project-more-link">Voir le projet</span>
                             </span>
                         </button>
                         <p class="project-tags">Analyse, Optimisation, Stratégie</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Analyser les ressources financières et matérielles d&#x27;un port pour en optimiser l&#x27;exploitation</dd></div>
+                                <div><dt>Objectif</dt><dd>Analyser les ressources financières et matérielles d’un port pour en optimiser l’exploitation</dd></div>
                                 <div><dt>Rôle</dt><dd>Analyste</dd></div>
-                                <div><dt>Réalisation</dt><dd>Étude approfondie des opérations portuaires, de la stratégie au schéma directeur numérique, et recommandations d&#x27;optimisation</dd></div>
+                                <div><dt>Réalisation</dt><dd>Étude approfondie des opérations portuaires, de la stratégie au schéma directeur numérique, et recommandations d’optimisation</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -528,7 +519,7 @@
                             <dl>
                                 <div><dt>Objectif</dt><dd>Développer un IDE avec coloration syntaxique et complétion de code</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur full stack</dd></div>
-                                <div><dt>Réalisation</dt><dd>Contribution au back-end en Java et à l&#x27;interface web en JavaScript</dd></div>
+                                <div><dt>Réalisation</dt><dd>Contribution au back-end en Java et à l’interface web en JavaScript</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -537,16 +528,16 @@
                             <span class="project-media"><img src="img/projets/chess.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
                                 <span class="project-title">Chess Engine</span>
-                                <span class="project-summary">Moteur d&#x27;échecs avec simulation des coups</span>
+                                <span class="project-summary">Moteur d’échecs avec simulation des coups</span>
                                 <span class="project-more-link">Voir le projet</span>
                             </span>
                         </button>
                         <p class="project-tags">C++, Python</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Construire un moteur de jeu d&#x27;échecs capable de simuler les coups</dd></div>
+                                <div><dt>Objectif</dt><dd>Construire un moteur de jeu d’échecs capable de simuler les coups</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur principal</dd></div>
-                                <div><dt>Réalisation</dt><dd>Conception et implémentation d&#x27;un moteur complet : représentation de l&#x27;échiquier, génération des coups légaux et adversaire automatique</dd></div>
+                                <div><dt>Réalisation</dt><dd>Conception et implémentation d’un moteur complet : représentation de l’échiquier, génération des coups légaux et adversaire automatique</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -580,9 +571,9 @@
                         <p class="project-tags">C++, Templates</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Créer une bibliothèque de calcul sur des entiers de taille arbitraire, dans n&#x27;importe quelle base</dd></div>
+                                <div><dt>Objectif</dt><dd>Créer une bibliothèque de calcul sur des entiers de taille arbitraire, dans n’importe quelle base</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur</dd></div>
-                                <div><dt>Réalisation</dt><dd>Bibliothèque générique en C++ s&#x27;appuyant sur les templates</dd></div>
+                                <div><dt>Réalisation</dt><dd>Bibliothèque générique en C++ s’appuyant sur les templates</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -591,14 +582,14 @@
                             <span class="project-media"><img src="img/projets/librubik.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
                                 <span class="project-title">Librubik</span>
-                                <span class="project-summary">Manipulation du Rubik&#x27;s Cube</span>
+                                <span class="project-summary">Manipulation du Rubik’s Cube</span>
                                 <span class="project-more-link">Voir le projet</span>
                             </span>
                         </button>
                         <p class="project-tags">C++</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Créer une bibliothèque de manipulation du Rubik&#x27;s Cube en C++</dd></div>
+                                <div><dt>Objectif</dt><dd>Créer une bibliothèque de manipulation du Rubik’s Cube en C++</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur</dd></div>
                                 <div><dt>Réalisation</dt><dd>Représentation du cube, rotations et algorithmes de manipulation</dd></div>
                             </dl>
@@ -616,9 +607,9 @@
                         <p class="project-tags">JavaScript, Web scraping</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Développer un outil d&#x27;extraction de données sur un site e-commerce</dd></div>
+                                <div><dt>Objectif</dt><dd>Développer un outil d’extraction de données sur un site e-commerce</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur</dd></div>
-                                <div><dt>Réalisation</dt><dd>Conception d&#x27;un scraper capable de collecter et structurer des données produit</dd></div>
+                                <div><dt>Réalisation</dt><dd>Conception d’un scraper capable de collecter et structurer des données produit</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -627,14 +618,14 @@
                             <span class="project-media"><img src="img/projets/jws.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></span>
                             <span class="project-body">
                                 <span class="project-title">Java Web Services</span>
-                                <span class="project-summary">Back-end d&#x27;un jeu Bomberman</span>
+                                <span class="project-summary">Back-end d’un jeu Bomberman</span>
                                 <span class="project-more-link">Voir le projet</span>
                             </span>
                         </button>
                         <p class="project-tags">Java, API</p>
                         <div class="project-more" hidden>
                             <dl>
-                                <div><dt>Objectif</dt><dd>Développer le back-end d&#x27;un jeu de type Bomberman</dd></div>
+                                <div><dt>Objectif</dt><dd>Développer le back-end d’un jeu de type Bomberman</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur back-end</dd></div>
                                 <div><dt>Réalisation</dt><dd>Conception des services web et de la logique de jeu côté serveur</dd></div>
                             </dl>
@@ -654,7 +645,7 @@
                             <dl>
                                 <div><dt>Objectif</dt><dd>Implémenter la commande find en C, avec ses principales options</dd></div>
                                 <div><dt>Rôle</dt><dd>Développeur</dd></div>
-                                <div><dt>Réalisation</dt><dd>Parcours récursif de l&#x27;arborescence, évaluation d&#x27;expressions et gestion des options</dd></div>
+                                <div><dt>Réalisation</dt><dd>Parcours récursif de l’arborescence, évaluation d’expressions et gestion des options</dd></div>
                             </dl>
                         </div>
                     </article>
@@ -703,7 +694,7 @@
 
         <!-- CONTACT -->
         <section class="band band-dark contact" id="contact" aria-labelledby="contact-title">
-            <div class="wrap contact-grid">
+            <div class="container contact-grid">
                 <div class="contact-intro">
                     <h2 id="contact-title">Parlons de votre projet IA</h2>
                     <p>
@@ -746,7 +737,7 @@
                     <div class="field">
                         <label class="check">
                             <input type="checkbox" id="consent" name="consent" required />
-                            <span>J'accepte que ces informations soient utilisées pour me recontacter. <a href="privacy.html">Politique de confidentialité</a></span>
+                            <span>J’accepte que ces informations soient utilisées pour me recontacter. <a href="privacy.html">Politique de confidentialité</a></span>
                         </label>
                         <span class="field-error" id="error-consent"></span>
                     </div>
@@ -769,7 +760,7 @@
     </main>
 
     <footer class="site-footer">
-        <div class="wrap footer-inner">
+        <div class="container footer-inner">
             <p class="footer-quote">«&nbsp;Quand tu arrives en haut de la montagne, continue de grimper&nbsp;» <span>Proverbe tibétain</span></p>
             <p>© <span id="year">2026</span> Samy Bengriche, consultant indépendant à Paris</p>
             <ul>
@@ -785,7 +776,7 @@
             <button type="button" class="icon-btn modal-close" aria-label="Fermer">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
-            <img class="modal-media" id="modalImage" src="" alt="" width="800" height="500" />
+            <img class="modal-media" id="modalImage" src="img/projets/42sh.webp" alt="" width="800" height="500" />
             <div class="modal-body">
                 <h3 class="modal-title" id="modalTitle"></h3>
                 <div id="modalContent"></div>

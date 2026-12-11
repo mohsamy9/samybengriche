@@ -5,10 +5,6 @@
     const $ = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ---------- Entrée du hero : un fondu court, une seule fois ---------- */
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
 
     /* ---------- Thème ---------- */
     const themeToggle = $('#themeToggle');
@@ -264,45 +260,6 @@
     } else {
         // Navigateurs sans <dialog> : afficher le détail directement dans la carte
         $$('.project-more').forEach((el) => { el.hidden = false; el.classList.add('project-more-inline'); });
-    }
-
-    /* ---------- Apparitions discrètes au défilement ---------- */
-    const revealGroups = [
-        ['.section-head', false],
-        ['.ai-skills > div', true],
-        ['.codraft', false],
-        ['.eco-head', false],
-        ['.figures-grid .figure', true],
-        ['.step', true],
-        ['.job', false],
-        ['.skills > div', true],
-        ['#projectsList .project', true],
-        ['.contact-intro', false],
-        ['.form', false]
-    ];
-    const revealTargets = [];
-    revealGroups.forEach(([sel, stagger]) => {
-        $$(sel).forEach((el, i) => {
-            el.setAttribute('data-reveal', '');
-            el.style.setProperty('--i', stagger ? (i % 6) : 0);
-            revealTargets.push(el);
-        });
-    });
-
-    if ('IntersectionObserver' in window && !reduceMotion) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-in');
-                io.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-        revealTargets.forEach((el) => io.observe(el));
-        if (projectsToggle) projectsToggle.addEventListener('click', () => {
-            $$('.project-extra').forEach((el) => el.classList.add('is-in'));
-        });
-    } else {
-        revealTargets.forEach((el) => el.classList.add('is-in'));
     }
 
     /* ---------- Année ---------- */
