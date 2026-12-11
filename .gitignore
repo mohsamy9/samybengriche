@@ -1,4 +1,7 @@
-site/node_modules/
-site/hairline/*.png
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
 .hallmark/
-dist/
+site/node_modules/
