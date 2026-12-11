@@ -1,0 +1,597 @@
+{
+ "projects": [
+  {
+   "id": "42sh",
+   "title": "42sh",
+   "summary": "Shell compatible POSIX développé en équipe de quatre",
+   "img": "img/projets/42sh.webp",
+   "tags": "C, POSIX, Tests",
+   "details": [
+    [
+     "Objectif",
+     "Développer un shell conforme à la norme POSIX, accompagné d’une suite de tests complète"
+    ],
+    [
+     "Rôle",
+     "Coordinateur"
+    ],
+    [
+     "Réalisation",
+     "Coordination d’une équipe de quatre : répartition des tâches, planification et suivi de l’avancement. Implémentation du parsing, de l’exécution des commandes, des redirections et des pipelines."
+    ]
+   ]
+  },
+  {
+   "id": "tiger",
+   "title": "Tiger Compiler",
+   "summary": "Compilateur complet du langage Tiger",
+   "img": "img/projets/tiger.webp",
+   "tags": "C++, Flex, Bison, LLVM",
+   "details": [
+    [
+     "Objectif",
+     "Concevoir et implémenter un compilateur pour le langage Tiger"
+    ],
+    [
+     "Rôle",
+     "Chef de groupe"
+    ],
+    [
+     "Réalisation",
+     "Pilotage du groupe sur un projet exigeant en théorie des langages : analyse lexicale et syntaxique, analyse sémantique, représentation intermédiaire et génération de code via LLVM"
+    ]
+   ]
+  },
+  {
+   "id": "ero",
+   "title": "ERO",
+   "summary": "Optimisation des tournées de déneigement à Montréal",
+   "img": "img/projets/ero.webp",
+   "tags": "Python, Graphes, Optimisation",
+   "details": [
+    [
+     "Objectif",
+     "Proposer une solution informatique pour optimiser le déneigement de la ville de Montréal"
+    ],
+    [
+     "Rôle",
+     "Chef de projet"
+    ],
+    [
+     "Réalisation",
+     "Modélisation du réseau routier sous forme de graphe, recherche de parcours optimaux et estimation des coûts associés. Pilotage de la recherche et du développement."
+    ]
+   ]
+  },
+  {
+   "id": "zoglu",
+   "title": "Zoglu",
+   "summary": "Refonte de l’infrastructure réseau d’une entreprise",
+   "img": "img/projets/zoglu.webp",
+   "tags": "Architecture réseau, Gestion de projet",
+   "details": [
+    [
+     "Objectif",
+     "Organiser la refonte du système réseau d’une entreprise"
+    ],
+    [
+     "Rôle",
+     "Chef de projet"
+    ],
+    [
+     "Réalisation",
+     "Analyse de l’existant, conception de la nouvelle architecture et pilotage du projet de refonte de l’infrastructure"
+    ]
+   ]
+  },
+  {
+   "id": "pms",
+   "title": "PMS",
+   "summary": "Analyse des ressources financières et matérielles d’un port",
+   "img": "img/projets/pms.webp",
+   "tags": "Analyse, Optimisation, Stratégie",
+   "details": [
+    [
+     "Objectif",
+     "Analyser les ressources financières et matérielles d’un port pour en optimiser l’exploitation"
+    ],
+    [
+     "Rôle",
+     "Analyste"
+    ],
+    [
+     "Réalisation",
+     "Étude approfondie des opérations portuaires, de la stratégie au schéma directeur numérique, et recommandations d’optimisation"
+    ]
+   ]
+  },
+  {
+   "id": "httpd",
+   "title": "HTTPd",
+   "summary": "Serveur HTTP gérant des clients concurrents",
+   "img": "img/projets/httpd.webp",
+   "tags": "C, Sockets, Réseau",
+   "details": [
+    [
+     "Objectif",
+     "Développer un serveur HTTP en C"
+    ],
+    [
+     "Rôle",
+     "Développeur principal"
+    ],
+    [
+     "Réalisation",
+     "Programmation réseau bas niveau, gestion de connexions simultanées et conformité au protocole HTTP"
+    ]
+   ]
+  },
+  {
+   "id": "ping",
+   "title": "Ping",
+   "summary": "Environnement de développement intégré",
+   "img": "img/projets/ping.webp",
+   "tags": "Java, JavaScript, HTML / CSS",
+   "details": [
+    [
+     "Objectif",
+     "Développer un IDE avec coloration syntaxique et complétion de code"
+    ],
+    [
+     "Rôle",
+     "Développeur full stack"
+    ],
+    [
+     "Réalisation",
+     "Contribution au back-end en Java et à l’interface web en JavaScript"
+    ]
+   ]
+  },
+  {
+   "id": "chess",
+   "title": "Chess Engine",
+   "summary": "Moteur d’échecs avec simulation des coups",
+   "img": "img/projets/chess.webp",
+   "tags": "C++, Python",
+   "details": [
+    [
+     "Objectif",
+     "Construire un moteur de jeu d’échecs capable de simuler les coups"
+    ],
+    [
+     "Rôle",
+     "Développeur principal"
+    ],
+    [
+     "Réalisation",
+     "Conception et implémentation d’un moteur complet : représentation de l’échiquier, génération des coups légaux et adversaire automatique"
+    ]
+   ]
+  },
+  {
+   "id": "malloc",
+   "title": "Malloc",
+   "summary": "Allocateur mémoire sur mesure",
+   "img": "img/projets/malloc.webp",
+   "tags": "C, Mémoire",
+   "details": [
+    [
+     "Objectif",
+     "Réimplémenter un allocateur mémoire en C"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Réécriture de malloc, free, calloc et realloc avec un système de gestion mémoire personnalisé"
+    ]
+   ]
+  },
+  {
+   "id": "libbistro",
+   "title": "Libbistro",
+   "summary": "Arithmétique en précision arbitraire, dans toute base",
+   "img": "img/projets/libbistro.webp",
+   "tags": "C++, Templates",
+   "details": [
+    [
+     "Objectif",
+     "Créer une bibliothèque de calcul sur des entiers de taille arbitraire, dans n’importe quelle base"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Bibliothèque générique en C++ s’appuyant sur les templates"
+    ]
+   ]
+  },
+  {
+   "id": "librubik",
+   "title": "Librubik",
+   "summary": "Manipulation du Rubik’s Cube",
+   "img": "img/projets/librubik.webp",
+   "tags": "C++",
+   "details": [
+    [
+     "Objectif",
+     "Créer une bibliothèque de manipulation du Rubik’s Cube en C++"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Représentation du cube, rotations et algorithmes de manipulation"
+    ]
+   ]
+  },
+  {
+   "id": "vorace",
+   "title": "Vorace",
+   "summary": "Extraction de données e-commerce",
+   "img": "img/projets/vorace.webp",
+   "tags": "JavaScript, Web scraping",
+   "details": [
+    [
+     "Objectif",
+     "Développer un outil d’extraction de données sur un site e-commerce"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Conception d’un scraper capable de collecter et structurer des données produit"
+    ]
+   ]
+  },
+  {
+   "id": "jws",
+   "title": "Java Web Services",
+   "summary": "Back-end d’un jeu Bomberman",
+   "img": "img/projets/jws.webp",
+   "tags": "Java, API",
+   "details": [
+    [
+     "Objectif",
+     "Développer le back-end d’un jeu de type Bomberman"
+    ],
+    [
+     "Rôle",
+     "Développeur back-end"
+    ],
+    [
+     "Réalisation",
+     "Conception des services web et de la logique de jeu côté serveur"
+    ]
+   ]
+  },
+  {
+   "id": "myfind",
+   "title": "Myfind",
+   "summary": "Réimplémentation de la commande find",
+   "img": "img/projets/myfind.webp",
+   "tags": "C, Unix",
+   "details": [
+    [
+     "Objectif",
+     "Implémenter la commande find en C, avec ses principales options"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Parcours récursif de l’arborescence, évaluation d’expressions et gestion des options"
+    ]
+   ]
+  },
+  {
+   "id": "printf",
+   "title": "My_printf",
+   "summary": "Réimplémentation de la fonction printf",
+   "img": "img/projets/printf.webp",
+   "tags": "C, Fonctions variadiques",
+   "details": [
+    [
+     "Objectif",
+     "Réimplémenter la fonction printf de la bibliothèque standard C"
+    ],
+    [
+     "Rôle",
+     "Développeur"
+    ],
+    [
+     "Réalisation",
+     "Gestion des arguments variadiques, analyse de la chaîne de format et prise en charge des principaux spécificateurs de conversion"
+    ]
+   ]
+  },
+  {
+   "id": "bootcamps",
+   "title": "Bootcamps",
+   "summary": "Formation intensive en programmation",
+   "img": "img/projets/bootcamps.webp",
+   "tags": "JavaScript, SQL, Java, C / C++",
+   "details": [
+    [
+     "Objectif",
+     "Apprendre en immersion plusieurs langages et technologies"
+    ],
+    [
+     "Rôle",
+     "Participant"
+    ],
+    [
+     "Réalisation",
+     "Série de bootcamps intensifs couvrant la programmation système, objet, web et les bases de données"
+    ]
+   ]
+  }
+ ],
+ "eco": [
+  {
+   "cat": "assistant",
+   "name": "ChatGPT Enterprise",
+   "meta": "OpenAI",
+   "icon": "img/ia/openai.svg"
+  },
+  {
+   "cat": "assistant",
+   "name": "Microsoft 365 Copilot",
+   "meta": "Microsoft",
+   "icon": null
+  },
+  {
+   "cat": "assistant",
+   "name": "Claude",
+   "meta": "Anthropic",
+   "icon": "img/ia/claude.svg"
+  },
+  {
+   "cat": "assistant",
+   "name": "Gemini",
+   "meta": "Google",
+   "icon": "img/ia/googlegemini.svg"
+  },
+  {
+   "cat": "assistant",
+   "name": "Le Chat",
+   "meta": "Mistral AI",
+   "icon": null
+  },
+  {
+   "cat": "assistant",
+   "name": "Perplexity",
+   "meta": "Recherche",
+   "icon": "img/ia/perplexity.svg"
+  },
+  {
+   "cat": "assistant",
+   "name": "GitHub Copilot",
+   "meta": "Développement",
+   "icon": "img/ia/githubcopilot.svg"
+  },
+  {
+   "cat": "model",
+   "name": "API OpenAI",
+   "meta": "Modèles GPT",
+   "icon": "img/ia/openai.svg"
+  },
+  {
+   "cat": "model",
+   "name": "API Anthropic",
+   "meta": "Modèles Claude",
+   "icon": "img/ia/anthropic.svg"
+  },
+  {
+   "cat": "model",
+   "name": "Mistral AI",
+   "meta": "Modèles français",
+   "icon": null
+  },
+  {
+   "cat": "model",
+   "name": "Llama",
+   "meta": "Meta, open source",
+   "icon": "img/ia/meta.svg"
+  },
+  {
+   "cat": "model",
+   "name": "Hugging Face",
+   "meta": "Modèles ouverts",
+   "icon": "img/ia/huggingface.svg"
+  },
+  {
+   "cat": "model",
+   "name": "Ollama",
+   "meta": "Exécution locale",
+   "icon": "img/ia/ollama.svg"
+  },
+  {
+   "cat": "auto",
+   "name": "LangChain",
+   "meta": "Agents et RAG",
+   "icon": "img/ia/langchain.svg"
+  },
+  {
+   "cat": "auto",
+   "name": "n8n",
+   "meta": "Workflows",
+   "icon": "img/ia/n8n.svg"
+  },
+  {
+   "cat": "auto",
+   "name": "Make",
+   "meta": "Workflows",
+   "icon": "img/ia/make.svg"
+  },
+  {
+   "cat": "auto",
+   "name": "Zapier",
+   "meta": "Workflows",
+   "icon": "img/ia/zapier.svg"
+  },
+  {
+   "cat": "auto",
+   "name": "Power Automate",
+   "meta": "Microsoft",
+   "icon": null
+  },
+  {
+   "cat": "auto",
+   "name": "DeepL",
+   "meta": "Traduction",
+   "icon": "img/ia/deepl.svg"
+  },
+  {
+   "cat": "all",
+   "name": "Veille continue",
+   "meta": "Nouveaux modèles et outils",
+   "icon": null
+  }
+ ],
+ "tools": [
+  {
+   "name": "Python",
+   "icon": "img/outils/python.svg"
+  },
+  {
+   "name": "Java",
+   "icon": "img/outils/openjdk.svg"
+  },
+  {
+   "name": "C",
+   "icon": "img/outils/c.svg"
+  },
+  {
+   "name": "C++",
+   "icon": "img/outils/cplusplus.svg"
+  },
+  {
+   "name": "JavaScript",
+   "icon": "img/outils/javascript.svg"
+  },
+  {
+   "name": "HTML",
+   "icon": "img/outils/html5.svg"
+  },
+  {
+   "name": "CSS",
+   "icon": "img/outils/css3.svg"
+  },
+  {
+   "name": "SQL",
+   "icon": null
+  },
+  {
+   "name": "PostgreSQL",
+   "icon": "img/outils/postgresql.svg"
+  },
+  {
+   "name": "MongoDB",
+   "icon": "img/outils/mongodb.svg"
+  },
+  {
+   "name": "Excel et VBA",
+   "icon": null
+  },
+  {
+   "name": "Power BI",
+   "icon": null
+  },
+  {
+   "name": "Viva Insights",
+   "icon": null
+  },
+  {
+   "name": "Salesforce",
+   "icon": "img/outils/salesforce.svg"
+  },
+  {
+   "name": "Microsoft 365",
+   "icon": null
+  },
+  {
+   "name": "Azure",
+   "icon": null
+  },
+  {
+   "name": "AWS",
+   "icon": "img/outils/amazonwebservices.svg"
+  },
+  {
+   "name": "Docker",
+   "icon": "img/outils/docker.svg"
+  },
+  {
+   "name": "Linux",
+   "icon": "img/outils/linux.svg"
+  },
+  {
+   "name": "Git",
+   "icon": "img/outils/git.svg"
+  },
+  {
+   "name": "GitHub",
+   "icon": "img/outils/github.svg"
+  },
+  {
+   "name": "Bash",
+   "icon": "img/outils/gnubash.svg"
+  },
+  {
+   "name": "LLVM",
+   "icon": "img/outils/llvm.svg"
+  },
+  {
+   "name": "Cisco",
+   "icon": "img/outils/cisco.svg"
+  },
+  {
+   "name": "Wireshark",
+   "icon": "img/outils/wireshark.svg"
+  },
+  {
+   "name": "GNS3",
+   "icon": null
+  }
+ ],
+ "codraft": {
+  "finance": {
+   "context": "Le groupe clôture ses comptes du mois. Le reporting des coûts de production par site est joint.",
+   "objective": "Identifier les trois écarts au budget les plus importants et leurs causes probables.",
+   "destination": "Le comité de direction, qui lira la synthèse en deux minutes avant sa réunion.",
+   "role": "Tu es contrôleur de gestion senior dans un groupe industriel.",
+   "action": "Analyse les écarts site par site, classe-les par impact, puis propose une explication pour chacun.",
+   "format": "Un tableau des trois écarts, suivi de cinq lignes de synthèse.",
+   "tone": "Factuel et concis, sans jargon comptable."
+  },
+  "rh": {
+   "context": "Trois candidats ont passé un premier entretien pour un poste de chef de projet IT. La fiche de poste et les notes sont jointes.",
+   "objective": "Préparer la décision sur les candidats à revoir en second entretien.",
+   "destination": "La responsable du recrutement et le manager du poste.",
+   "role": "Tu es chargé de recrutement pour une direction technique.",
+   "action": "Compare les candidats sur les compétences de la fiche de poste uniquement, sans aucun critère personnel.",
+   "format": "Une grille de comparaison, puis trois questions à poser à chaque candidat retenu.",
+   "tone": "Neutre et bienveillant."
+  },
+  "it": {
+   "context": "L'export des 240 tickets d'incident de la semaine, issus de l'outil de suivi, est joint.",
+   "objective": "Repérer les causes récurrentes et ce qui peut être automatisé.",
+   "destination": "Le responsable du support, qui arbitre le plan d’action du mois.",
+   "role": "Tu es ingénieur support de niveau 2.",
+   "action": "Regroupe les tickets par cause probable, compte-les et propose une action pour chaque groupe.",
+   "format": "Une liste par cause, avec le nombre de tickets et l’action recommandée.",
+   "tone": "Technique et direct."
+  }
+ }
+}
