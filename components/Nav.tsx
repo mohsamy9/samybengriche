@@ -4,11 +4,11 @@ import Image from 'next/image';
 
 const LINKS = [
   ['#profil', 'Profil'],
-  ['#rocs', 'ROCS STUDIO'],
   ['#ia', 'IA chez Renault'],
+  ['#parcours', 'Parcours'],
+  ['#rocs', 'ROCS STUDIO'],
   ['#realisations', 'Réalisations'],
   ['#projets', 'Projets'],
-  ['#parcours', 'Parcours'],
 ];
 
 export default function Nav() {

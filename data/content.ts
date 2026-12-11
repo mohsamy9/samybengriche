@@ -162,29 +162,36 @@ export const ROCS = {
 
 export const CHKOBA = {
   url: 'https://chkoba-online.vercel.app/',
+  kicker: 'Jeu multijoueur en ligne',
   title: 'Chkoba en ligne',
   text: 'La chkoba, jeu de cartes traditionnel, jouable entre amis depuis le navigateur : on crée une partie, on partage un numéro à cinq chiffres, et la partie commence.',
   points: [
-    'Parties en 1 contre 1 ou 2 contre 2, en 11 ou 21 points, avec mode spectateur quand la table est complète',
-    'Moteur de règles complet : prises par valeur ou par somme, prise obligatoire, chkoba, décompte de la manche (karta, dinari, haya, bermila)',
-    'Chat avec messages rapides et salon vocal intégré (LiveKit), comme autour d’une vraie table',
-    'Front-end en JavaScript sans framework, API serverless sur Vercel pour les salles et la synchronisation',
+    ['Parties en 1 contre 1 ou 2 contre 2', 'en 11 ou 21 points, avec mode spectateur quand la table est complète.'],
+    ['Moteur de règles complet', 'prises par valeur ou par somme, prise obligatoire, chkoba, et décompte de la manche (karta, dinari, haya, bermila).'],
+    ['Dimension sociale', 'chat avec messages rapides et salon vocal intégré (LiveKit) pour jouer comme autour d’une vraie table.'],
+    ['Architecture légère', 'front-end en JavaScript sans framework, API serverless sur Vercel pour la gestion des salles et la synchronisation des joueurs.'],
   ],
-  tags: ['JavaScript', 'Serverless', 'Vercel', 'LiveKit', 'Temps réel'],
+  tags: ['JavaScript', 'Serverless', 'Vercel', 'LiveKit', 'Temps réel', 'UX'],
 };
 
 export const GUILLEMIN = {
-  title: 'La voix d’Henri Guillemin',
-  text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences de l’historien Henri Guillemin (1903 à 1992), pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait est l’incipit de Voyage au bout de la nuit, entièrement généré par le modèle.',
+  kicker: 'Deep learning et synthèse vocale',
+  title: 'Text-to-speech Henri Guillemin',
+  text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences d’Henri Guillemin, pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait audio est l’incipit de Voyage au bout de la nuit, entièrement généré par le modèle.',
   audio: '/audio/guillemin-tts.mp3',
   pipeline: [
     ['Archives audio', '10 h et plus de conférences'],
-    ['Séparation de sources', 'la voix isolée du bruit et de la salle'],
+    ['Séparation voix et bruit', 'isolement de la voix'],
     ['Whisper', 'transcription horodatée'],
     ['Fine-tuning XTTS v2', 'entraînement sur GPU'],
     ['Inférence', 'du texte à la voix'],
   ],
-  tags: ['Python', 'PyTorch', 'XTTS v2', 'Whisper', 'GPU'],
+  points: [
+    ['Préparation des données', 'enregistrements anciens nettoyés par séparation de sources pour isoler la voix du bruit et de la salle, puis transcrits avec Whisper pour obtenir des paires audio et texte alignées.'],
+    ['Entraînement', 'fine-tuning de XTTS v2 (Coqui) sur GPU, à partir du corpus constitué, pour capter le timbre et le phrasé oratoire de l’historien.'],
+    ['Résultat', 'une voix capable de lire un texte littéraire long qu’il n’a jamais prononcé, comme l’ouverture du roman de Céline.'],
+  ],
+  tags: ['Python', 'PyTorch', 'XTTS v2', 'Whisper', 'Traitement du signal', 'GPU'],
 };
 
 // Outils du bandeau défilant

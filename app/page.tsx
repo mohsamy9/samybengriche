@@ -59,28 +59,6 @@ export default function Home() {
           </ul>
         </section>
 
-        <section className="rocs" aria-labelledby="rocs">
-          <div className="wrap rocs-grid">
-            <div>
-              <h2 id="rocs" data-reveal>ROCS STUDIO</h2>
-              <p className="rocs-role">{ROCS.role} depuis {ROCS.since}</p>
-              <p>{ROCS.pitch}</p>
-              <dl>
-                {ROCS.points.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a className="pill pill-hot" href={ROCS.url} target="_blank" rel="noreferrer">Visiter rocs-studio.fr</a>
-            </div>
-            <a className="shot" data-reveal href={ROCS.url} target="_blank" rel="noreferrer">
-              <Image src="/img/rocs-studio.webp" alt="Page d’accueil du site de ROCS STUDIO : « L’image qui vous ressemble »" width={1280} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
-            </a>
-          </div>
-        </section>
-
         <section className="renault" aria-labelledby="ia">
           <div className="wrap">
             <div className="renault-head" data-reveal>
@@ -105,44 +83,6 @@ export default function Home() {
               <Codraft />
             </div>
           </div>
-        </section>
-
-        <section className="section" aria-labelledby="realisations">
-          <h2 id="realisations" data-reveal>Réalisations à la une</h2>
-          <article className="voice-stage" data-reveal aria-labelledby="guillemin">
-            <div className="voice-head">
-              <h3 id="guillemin">{GUILLEMIN.title}</h3>
-              <p>{GUILLEMIN.text}</p>
-            </div>
-            <Voice src={GUILLEMIN.audio} bars={110} />
-            <ol className="voice-steps">
-              {GUILLEMIN.pipeline.map(([a, b], i) => (
-                <li key={a} data-reveal style={{'--i': i} as React.CSSProperties}><strong>{a}</strong><span>{b}</span></li>
-              ))}
-            </ol>
-            <p className="voice-tech">{GUILLEMIN.tags.join(', ')}</p>
-          </article>
-          <article className="feat" data-reveal>
-            <Tilt>
-            <a className="shot" href={CHKOBA.url} target="_blank" rel="noreferrer">
-              <Image src="/img/projets/chkoba-game.webp" alt="Partie de Chkoba en cours : tapis vert, cartes sur la table et main du joueur" width={1280} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
-            </a>
-            </Tilt>
-            <div>
-              <h3>{CHKOBA.title}</h3>
-              <p>{CHKOBA.text}</p>
-              <ul className="bullets">
-                {CHKOBA.points.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-              <p className="tech">{CHKOBA.tags.join(', ')}</p>
-              <a className="pill pill-hot" href={CHKOBA.url} target="_blank" rel="noreferrer">Jouer une partie</a>
-            </div>
-          </article>
-        </section>
-
-        <section className="section" aria-labelledby="projets">
-          <h2 id="projets" data-reveal>Projets EPITA</h2>
-          <Projects />
         </section>
 
         <section className="section" aria-labelledby="parcours">
@@ -189,7 +129,86 @@ export default function Home() {
             </li>
           </ol>
           </div>
-          <h2 className="skills-title" id="competences" data-reveal>Compétences</h2>
+        </section>
+
+        <section className="rocs" aria-labelledby="rocs">
+          <div className="wrap rocs-grid">
+            <div>
+              <h2 id="rocs" data-reveal>ROCS STUDIO</h2>
+              <p className="rocs-role">{ROCS.role} depuis {ROCS.since}</p>
+              <p>{ROCS.pitch}</p>
+              <dl>
+                {ROCS.points.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a className="pill pill-hot" href={ROCS.url} target="_blank" rel="noreferrer">Visiter rocs-studio.fr</a>
+            </div>
+            <a className="shot" data-reveal href={ROCS.url} target="_blank" rel="noreferrer">
+              <Image src="/img/rocs-studio.webp" alt="Page d’accueil du site de ROCS STUDIO : « L’image qui vous ressemble »" width={1280} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
+            </a>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="realisations">
+          <div className="real-head" data-reveal>
+            <h2 id="realisations">Réalisations à la une</h2>
+            <p>Deux projets personnels conçus et menés de bout en bout, de l’idée à la mise en ligne.</p>
+          </div>
+
+          <article className="case" data-reveal aria-labelledby="chkoba">
+            <Tilt>
+              <a className="case-media" href={CHKOBA.url} target="_blank" rel="noreferrer" aria-label="Ouvrir Chkoba en ligne">
+                <Image src="/img/projets/chkoba-game.webp" alt="Partie de Chkoba en cours : tapis vert, cartes sur la table et main du joueur" width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
+                <span className="case-live">En ligne</span>
+              </a>
+            </Tilt>
+            <div className="case-body">
+              <p className="case-kicker">{CHKOBA.kicker}</p>
+              <h3 id="chkoba">{CHKOBA.title}</h3>
+              <p className="case-lede">{CHKOBA.text}</p>
+              <ul className="case-points">
+                {CHKOBA.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
+              </ul>
+              <ul className="case-tags">{CHKOBA.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <a className="pill pill-gold" href={CHKOBA.url} target="_blank" rel="noreferrer">Jouer une partie</a>
+            </div>
+          </article>
+
+          <article className="case case-reverse" data-reveal aria-labelledby="guillemin">
+            <div className="case-media voice-card">
+              <p className="voice-name">Henri Guillemin</p>
+              <p className="voice-dates">1903 à 1992, historien et conférencier</p>
+              <Voice src={GUILLEMIN.audio} bars={48} />
+              <p className="voice-caption">Extrait généré : l’incipit de <cite>Voyage au bout de la nuit</cite></p>
+            </div>
+            <div className="case-body">
+              <p className="case-kicker">{GUILLEMIN.kicker}</p>
+              <h3 id="guillemin">{GUILLEMIN.title}</h3>
+              <p className="case-lede">{GUILLEMIN.text}</p>
+              <ol className="case-steps" aria-label="Chaîne de traitement">
+                {GUILLEMIN.pipeline.map(([a, b], i) => (
+                  <li key={a}><span>{String(i + 1).padStart(2, '0')}</span><strong>{a}</strong><small>{b}</small></li>
+                ))}
+              </ol>
+              <ul className="case-points">
+                {GUILLEMIN.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
+              </ul>
+              <ul className="case-tags">{GUILLEMIN.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </article>
+        </section>
+
+        <section className="section" aria-labelledby="projets">
+          <h2 id="projets" data-reveal>Projets EPITA</h2>
+          <Projects />
+        </section>
+
+        <section className="section" aria-labelledby="competences">
+          <h2 id="competences" data-reveal>Compétences</h2>
           <dl className="skills">
             {SKILL_ROWS.map(([k, v]) => (
               <div key={k}>
