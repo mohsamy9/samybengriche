@@ -1,44 +1,46 @@
 'use client';
-// Cinq projets en images, les autres en liste compacte. Fiche en fenêtre.
+// Mosaïque : cinq projets d'abord, les autres se déroulent avec un bouton.
 import {useRef, useState} from 'react';
 import Image from 'next/image';
 import {projects, FEATURED_IDS, type Project} from '@/data/content';
 
-const top = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)!);
-const rest = projects.filter((p) => !FEATURED_IDS.includes(p.id));
+const sorted = [
+  ...FEATURED_IDS.map((id) => projects.find((p) => p.id === id)!),
+  ...projects.filter((p) => !FEATURED_IDS.includes(p.id)),
+];
+const FIRST = FEATURED_IDS.length;
 
 export default function Projects() {
+  const [all, setAll] = useState(false);
   const [open, setOpen] = useState<Project | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
+  const top = useRef<HTMLUListElement>(null);
   const show = (p: Project) => {
     setOpen(p);
     dlg.current?.showModal();
   };
+  const toggle = () => {
+    if (all) top.current?.scrollIntoView({block: 'start'});
+    setAll(!all);
+  };
+  const cell = (p: Project, i: number) => (
+    <li key={p.id} style={{'--i': i} as React.CSSProperties}>
+      <button type="button" onClick={() => show(p)}>
+        <Image src={p.img} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" />
+        <span className="bento-meta">
+          <strong>{p.title}</strong>
+          <span>{p.summary}</span>
+        </span>
+      </button>
+    </li>
+  );
   return (
     <>
-      <ul className="proj-top">
-        {top.map((p) => (
-          <li key={p.id}>
-            <button type="button" onClick={() => show(p)}>
-              <span className="proj-img">
-                <Image src={p.img} alt="" fill sizes="(max-width: 700px) 50vw, 20vw" />
-              </span>
-              <strong>{p.title}</strong>
-              <span>{p.summary}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <ul className="proj-rest">
-        {rest.map((p) => (
-          <li key={p.id}>
-            <button type="button" onClick={() => show(p)}>
-              <strong>{p.title}</strong>
-              <span>{p.tags}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ul className="bento" ref={top}>{sorted.slice(0, FIRST).map(cell)}</ul>
+      <ul className="bento bento-more" id="autres-projets" hidden={!all}>{sorted.slice(FIRST).map(cell)}</ul>
+      <button type="button" className="pill pill-ghost pill-lg bento-toggle" aria-expanded={all} aria-controls="autres-projets" onClick={toggle}>
+        {all ? 'Réduire la liste' : `Voir les ${sorted.length - FIRST} autres projets`}
+      </button>
       <dialog
         ref={dlg}
         className="sheet"
@@ -53,13 +55,10 @@ export default function Projects() {
             </div>
             <div className="sheet-body">
               <h3 id="sheet-title">{open.title}</h3>
-              <p>{open.summary}</p>
+              <p className="sheet-sum">{open.summary}</p>
               <dl>
                 {[...open.details, ['Technologies', open.tags]].map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
+                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
                 ))}
               </dl>
             </div>

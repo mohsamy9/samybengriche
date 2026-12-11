@@ -151,7 +151,7 @@ export const ROCS = {
   url: 'https://www.rocs-studio.fr/',
   role: 'Cofondateur et CTO',
   since: '2026',
-  pitch: 'Studio de production photo et vidéo à Paris, « de l’écriture à l’image finale ». Cofondé à cinq et mené en parallèle de mes études.',
+  pitch: 'Studio de production photo et vidéo à Paris, « de l’écriture à l’image finale ». Cofondé à cinq et mené en parallèle de mon activité.',
   points: [
     ['Lancement', 'Une dizaine de shootings réalisés pour des événements, des créateurs de contenu et des restaurants.'],
     ['Rôle de CTO', 'Choix et déploiement des outils numériques de production, site web du studio et intégration de l’IA générative dans la chaîne de production.'],
@@ -186,3 +186,8 @@ export const GUILLEMIN = {
   ],
   tags: ['Python', 'PyTorch', 'XTTS v2', 'Whisper', 'GPU'],
 };
+
+// Outils du bandeau défilant
+export const tools = (raw.tools as {name: string; icon: string | null}[])
+  .filter((t) => t.icon)
+  .map((t) => ({name: t.name, icon: '/' + t.icon}));

@@ -10,7 +10,7 @@ export default function Plain({children}: {children: React.ReactNode}) {
           <span className="brand-mark"><Image src="/img/logo.webp" alt="" width={40} height={40} /></span>
           <span className="brand-name">Samy Bengriche</span>
         </Link>
-        <Link className="btn btn-line" href="/">Retour au site</Link>
+        <Link className="pill pill-ghost" href="/">Retour au site</Link>
       </header>
       <main className="plain">{children}</main>
       <footer className="foot foot-plain">

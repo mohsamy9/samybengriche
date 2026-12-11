@@ -36,8 +36,8 @@ export default function Nav() {
       </a>
       <nav aria-label="Sections" id="menu">
         <ul>
-          {LINKS.map(([href, label]) => (
-            <li key={href}>
+          {LINKS.map(([href, label], i) => (
+            <li key={href} style={{'--i': i} as React.CSSProperties}>
               <a href={href} onClick={() => setOpen(false)}>
                 {label}
               </a>
@@ -45,7 +45,7 @@ export default function Nav() {
           ))}
         </ul>
       </nav>
-      <a className="btn nav-cta" href="#contact">
+      <a className="pill pill-hot nav-cta" href="#contact">
         Me contacter
       </a>
       <button

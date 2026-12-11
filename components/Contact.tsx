@@ -65,7 +65,7 @@ export default function Contact() {
       </label>
       {errors.consent && <span className="field-err">{errors.consent}</span>}
       <div className="form-foot">
-        <button className="btn" disabled={st.kind === 'sending'}>
+        <button className="pill pill-hot pill-lg" disabled={st.kind === 'sending'}>
           {st.kind === 'sending' ? 'Envoi…' : 'Envoyer le message'}
         </button>
         <p className={`form-status is-${st.kind}`} role="status" aria-live="polite">
