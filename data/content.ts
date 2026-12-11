@@ -64,9 +64,9 @@ export const STAGES = [
 export const JOBS = [
   {
     date: 'Depuis 2026',
-    title: 'Consultant IT et IA générative',
-    org: 'Indépendant, Paris et à distance',
-    text: 'Accompagnement d’entreprises dans le déploiement de l’IA générative : stratégie et cas d’usage, gouvernance, formation des équipes, pilotage de l’adoption et automatisation des processus.',
+    title: 'Cofondateur et CTO',
+    org: 'ROCS STUDIO, Paris',
+    text: 'Studio de production photo et vidéo cofondé à cinq. Je choisis et déploie nos outils numériques, du site web à l’IA générative intégrée dans la chaîne de production.',
     items: [] as string[],
   },
   {
@@ -83,7 +83,7 @@ export const JOBS = [
   },
   {
     date: '2025',
-    title: 'Ingénieur logiciel, product management',
+    title: 'Product Manager Salesforce',
     org: 'Saas.group, Crosstalent',
     text: '',
     items: [

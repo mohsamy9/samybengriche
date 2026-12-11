@@ -11,7 +11,7 @@ import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import {FIELDS, CERTS, JOBS, SKILL_ROWS, tools, ROCS, CHKOBA, GUILLEMIN, LINKEDIN, EMAIL, PHONE} from '@/data/content';
 
-const PLACES = ['Renault', 'Wavestone', 'ROCS STUDIO', 'Saas.group', 'EPITA', 'Groupe IONIS'];
+const PLACES = ['ROCS STUDIO', 'Renault', 'Wavestone', 'Saas.group', 'EPITA', 'Groupe IONIS'];
 
 export default function Home() {
   return (
@@ -25,12 +25,12 @@ export default function Home() {
           <div className="hero-inner">
             <h1 id="hero-title">
               <span className="hero-line"><span>Ingénieur,</span></span>{' '}
-              <span className="hero-line"><span>des réseaux</span></span>{' '}
+              <span className="hero-line"><span>du réseau</span></span>{' '}
               <span className="hero-line"><span>à l’IA</span></span>
             </h1>
             <div className="hero-foot">
               <p>
-                Samy Bengriche, ingénieur informatique diplômé de l’EPITA. Réseaux, sécurité, développement, et le
+                Samy Bengriche, ingénieur diplômé de l’EPITA. Cofondateur et CTO de ROCS STUDIO, j’ai piloté le
                 déploiement de l’IA générative chez Renault.
               </p>
               <div className="hero-actions">
@@ -59,6 +59,28 @@ export default function Home() {
           </ul>
         </section>
 
+        <section className="rocs" aria-labelledby="rocs">
+          <div className="wrap rocs-grid">
+            <div>
+              <h2 id="rocs" data-reveal>ROCS STUDIO</h2>
+              <p className="rocs-role">{ROCS.role} depuis {ROCS.since}</p>
+              <p>{ROCS.pitch}</p>
+              <dl>
+                {ROCS.points.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a className="pill pill-hot" href={ROCS.url} target="_blank" rel="noreferrer">Visiter rocs-studio.fr</a>
+            </div>
+            <a className="shot" data-reveal href={ROCS.url} target="_blank" rel="noreferrer">
+              <Image src="/img/rocs-studio.webp" alt="Page d’accueil du site de ROCS STUDIO : « L’image qui vous ressemble »" width={1280} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
+            </a>
+          </div>
+        </section>
+
         <section className="renault" aria-labelledby="ia">
           <div className="wrap">
             <div className="renault-head" data-reveal>
@@ -85,30 +107,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="rocs" aria-labelledby="rocs">
-          <div className="wrap rocs-grid">
-            <div>
-              <h2 id="rocs" data-reveal>ROCS STUDIO</h2>
-              <p className="rocs-role">{ROCS.role} depuis {ROCS.since}</p>
-              <p>{ROCS.pitch}</p>
-              <dl>
-                {ROCS.points.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a className="pill pill-hot" href={ROCS.url} target="_blank" rel="noreferrer">Visiter rocs-studio.fr</a>
-            </div>
-            <a className="shot" data-reveal href={ROCS.url} target="_blank" rel="noreferrer">
-              <Image src="/img/rocs-studio.webp" alt="Page d’accueil du site de ROCS STUDIO : « L’image qui vous ressemble »" width={1280} height={800} sizes="(max-width: 900px) 100vw, 55vw" />
-            </a>
-          </div>
-        </section>
-
         <section className="section" aria-labelledby="realisations">
           <h2 id="realisations" data-reveal>Réalisations à la une</h2>
+          <article className="voice-stage" data-reveal aria-labelledby="guillemin">
+            <div className="voice-head">
+              <h3 id="guillemin">{GUILLEMIN.title}</h3>
+              <p>{GUILLEMIN.text}</p>
+            </div>
+            <Voice src={GUILLEMIN.audio} bars={110} />
+            <ol className="voice-steps">
+              {GUILLEMIN.pipeline.map(([a, b], i) => (
+                <li key={a} data-reveal style={{'--i': i} as React.CSSProperties}><strong>{a}</strong><span>{b}</span></li>
+              ))}
+            </ol>
+            <p className="voice-tech">{GUILLEMIN.tags.join(', ')}</p>
+          </article>
           <article className="feat" data-reveal>
             <Tilt>
             <a className="shot" href={CHKOBA.url} target="_blank" rel="noreferrer">
@@ -125,21 +138,6 @@ export default function Home() {
               <a className="pill pill-hot" href={CHKOBA.url} target="_blank" rel="noreferrer">Jouer une partie</a>
             </div>
           </article>
-          <article className="feat feat-voice" data-reveal>
-            <div>
-              <h3>{GUILLEMIN.title}</h3>
-              <p>{GUILLEMIN.text}</p>
-              <p className="tech">{GUILLEMIN.tags.join(', ')}</p>
-            </div>
-            <div>
-              <Voice src={GUILLEMIN.audio} />
-              <ol className="pipeline">
-                {GUILLEMIN.pipeline.map(([a, b]) => (
-                  <li key={a}><strong>{a}</strong><span>{b}</span></li>
-                ))}
-              </ol>
-            </div>
-          </article>
         </section>
 
         <section className="section" aria-labelledby="projets">
@@ -153,7 +151,7 @@ export default function Home() {
           <figure data-reveal>
             <Image src="/img/montagne-900.webp" alt="Samy en randonnée, de dos, bras ouverts face à une vallée de montagne" width={900} height={674} sizes="(max-width: 900px) 100vw, 33vw" />
           </figure>
-          <ol className="timeline" tabIndex={0} aria-label="Parcours, du plus récent au plus ancien">
+          <ol className="timeline">
             {JOBS.map((j) => (
               <li key={j.title}>
                 <p className="tl-date">{j.date}</p>

@@ -4,8 +4,8 @@ import Image from 'next/image';
 
 const LINKS = [
   ['#profil', 'Profil'],
-  ['#ia', 'IA chez Renault'],
   ['#rocs', 'ROCS STUDIO'],
+  ['#ia', 'IA chez Renault'],
   ['#realisations', 'Réalisations'],
   ['#projets', 'Projets'],
   ['#parcours', 'Parcours'],

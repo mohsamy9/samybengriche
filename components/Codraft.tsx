@@ -13,7 +13,9 @@ export default function Codraft() {
   const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const total = CODRAFT_ORDER.reduce((n, {key}) => n + codraft[domain][key].length, 0);
-  const prompt = CODRAFT_ORDER.map(({key, label}) => `${label} : ${codraft[domain][key]}`).join('\n\n');
+  const c = codraft[domain];
+  const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+  const prompt = `${c.role} ${c.context} Ton objectif : ${low(c.objective)} Destinataire : ${low(c.destination)} ${c.action} Format attendu : ${low(c.format)} Ton : ${low(c.tone)}`;
 
   const play = () => setShown(matchMedia('(prefers-reduced-motion: reduce)').matches ? Infinity : 0);
   useEffect(() => {
@@ -50,13 +52,13 @@ export default function Codraft() {
         </div>
         <div className="lab-actions">
           <button type="button" className="lab-whole" aria-pressed={whole} onClick={() => setWhole((w) => !w)}>
-            {whole ? 'Revenir aux sept blocs' : 'Voir le prompt entier'}
+            {whole ? 'Voir les sept blocs' : 'Voir le prompt assemblé'}
           </button>
           <button type="button" className="lab-copy" onClick={copy}>{copied ? 'Copié' : 'Copier'}</button>
         </div>
       </div>
       {whole ? (
-        <p className="lab-prompt">{prompt}</p>
+        <p className="lab-prompt" aria-live="polite">{prompt}</p>
       ) : (
         <dl className="lab-lines">
           {CODRAFT_ORDER.map(({key, letter, label}) => {

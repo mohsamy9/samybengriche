@@ -29,7 +29,7 @@ void main(){
   vec3 l=normalize(vec3(-.55,.5,.75));
   float diff=clamp(dot(n,l),0.,1.);
   float spec=pow(clamp(dot(reflect(-l,n),vec3(0.,0.,1.)),0.,1.),22.);
-  vec3 blue=vec3(.015,.30,.90)*(.22+.95*diff)+vec3(.35,.6,1.)*spec*.4;
+  vec3 blue=vec3(.12,.11,.78)*(.22+.95*diff)+vec3(.55,.55,1.)*spec*.4;
   vec3 black=vec3(.02,.024,.034)*(.6+diff)+vec3(.25,.33,.5)*spec*.28;
   vec3 col=mix(black,blue,stripe);
   vec2 q=gl_FragCoord.xy/r;

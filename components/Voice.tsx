@@ -3,10 +3,9 @@
 // qui se remplissent pendant la lecture. Clic ou flèches pour se déplacer.
 import {useEffect, useRef, useState} from 'react';
 
-const BARS = 64;
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-export default function Voice({src}: {src: string}) {
+export default function Voice({src, bars: BARS = 64}: {src: string; bars?: number}) {
   const audio = useRef<HTMLAudioElement>(null);
   const [peaks, setPeaks] = useState<number[]>(() => Array.from({length: BARS}, (_, i) => 0.25 + 0.2 * Math.abs(Math.sin(i * 1.7))));
   const [playing, setPlaying] = useState(false);
@@ -34,7 +33,7 @@ export default function Voice({src}: {src: string}) {
     return () => {
       off = true;
     };
-  }, [src]);
+  }, [src, BARS]);
 
   useEffect(() => {
     const a = audio.current!;
