@@ -69,7 +69,7 @@ export default function Voice({src}: {src: string}) {
   const k = t / dur;
 
   return (
-    <div className={`voice${playing ? ' is-playing' : ''}`}>
+    <div className="voice">
       <audio ref={audio} src={src} preload="metadata" />
       <button className="voice-play" onClick={toggle} aria-label={playing ? 'Mettre en pause' : 'Écouter l’extrait'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +102,7 @@ export default function Voice({src}: {src: string}) {
           <span
             key={i}
             className={i / BARS < k ? 'is-past' : ''}
-            style={{'--h': p, '--d': `${(i % 8) * 60}ms`} as React.CSSProperties}
+            style={{'--h': p} as React.CSSProperties}
           />
         ))}
       </div>

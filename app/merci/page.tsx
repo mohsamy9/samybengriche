@@ -8,9 +8,9 @@ export default function Page() {
   return (
     <Plain>
       <section className="notice">
-        <h1>Message envoyé<span className="hot">.</span></h1>
+        <h1>Message envoyé</h1>
         <p>Merci, je vous réponds sous 48 heures.</p>
-        <Link className="pill pill-hot pill-lg" href="/">Retour à l’accueil</Link>
+        <Link className="btn" href="/">Retour à l’accueil</Link>
       </section>
     </Plain>
   );

@@ -4,35 +4,17 @@ import raw from './data.json';
 
 export type Project = {
   id: string;
-  cat?: Cat;
   title: string;
   summary: string;
   img: string;
   tags: string;
   details: [string, string][];
 };
-export type EcoItem = {cat: string; name: string; meta: string; icon: string | null};
-export type Tool = {name: string; icon: string | null};
 export type CodraftKey = 'context' | 'objective' | 'destination' | 'role' | 'action' | 'format' | 'tone';
 
-export type Cat = 'pilotage' | 'systemes' | 'dev';
-export const CATS: {key: Cat | 'all'; label: string}[] = [
-  {key: 'all', label: 'Tous'},
-  {key: 'pilotage', label: 'Pilotage et stratégie'},
-  {key: 'systemes', label: 'Systèmes et réseaux'},
-  {key: 'dev', label: 'Développement'},
-];
-const CAT_OF: Record<string, Cat> = {
-  '42sh': 'pilotage', tiger: 'pilotage', ero: 'pilotage', zoglu: 'pilotage', pms: 'pilotage',
-  httpd: 'systemes', malloc: 'systemes', myfind: 'systemes', printf: 'systemes',
-};
-export const projects = (raw.projects as Project[]).map((p) => ({
-  ...p,
-  img: '/' + p.img,
-  cat: CAT_OF[p.id] ?? 'dev',
-}));
-export const eco = (raw.eco as EcoItem[]).map((e) => ({...e, icon: e.icon && '/' + e.icon}));
-export const tools = (raw.tools as Tool[]).map((t) => ({...t, icon: t.icon && '/' + t.icon}));
+export const projects = (raw.projects as Project[]).map((p) => ({...p, img: '/' + p.img}));
+// Projets montrés en images, dans cet ordre ; les autres passent en liste
+export const FEATURED_IDS = ['zoglu', 'ping', 'pms', 'ero', '42sh'];
 export const codraft = raw.codraft as Record<'finance' | 'rh' | 'it', Record<CodraftKey, string>>;
 
 export const CODRAFT_ORDER: {key: CodraftKey; letter: string; label: string}[] = [
@@ -45,14 +27,6 @@ export const CODRAFT_ORDER: {key: CodraftKey; letter: string; label: string}[] =
   {key: 'tone', letter: 'T', label: 'Tonalité'},
 ];
 
-export const SKILLS = [
-  ['Assistants et copilotes', 'Choix, configuration et adoption de Microsoft 365 Copilot, ChatGPT Enterprise, Claude ou Gemini.'],
-  ['Prompt engineering', 'Guides par métier construits avec la méthode CODRAFT, bibliothèques de prompts, formations en français et en anglais.'],
-  ['Agents et automatisation', 'Des workflows qui relient un modèle à vos outils métier, avec n8n, Make ou LangChain.'],
-  ['Modèles ouverts et souveraineté', 'Mistral, Llama ou un déploiement local quand les données sont sensibles.'],
-  ['Gouvernance et conformité', 'Charte d’usage, protection des données, RGPD et AI Act.'],
-  ['Mesure de la valeur', 'Indicateurs d’adoption et de temps gagné, présentés aux décideurs.'],
-] as const;
 
 export const STAGES = [
   {
@@ -128,21 +102,42 @@ export const JOBS = [
       'Configuration de l’infrastructure réseau locale : Wi-Fi, postes de travail, contrôle d’accès',
     ],
   },
-  {
-    date: 'Formation',
-    title: 'Diplôme d’ingénieur',
-    org: 'EPITA, majeure réseaux, sécurité et télécommunications',
-    text: 'Certifications Cisco CCNA 1, 2 et 3',
-    items: [] as string[],
-  },
 ];
 
+// Les quatre volets du profil, au même niveau
+export const FIELDS = [
+  {
+    title: 'IA générative',
+    text: 'Déploiement de Microsoft 365 Copilot à grande échelle, formation des équipes, prompt engineering, gouvernance et suivi de l’adoption.',
+  },
+  {
+    title: 'Réseaux, télécoms et sécurité',
+    text: 'Architecture réseau, analyse de risques EBIOS RM, politique de sécurité (PSSI), homologation. Certifications Cisco CCNA 1, 2 et 3.',
+  },
+  {
+    title: 'Produit et développement',
+    text: 'Spécifications, priorisation du backlog et recette chez un éditeur SaaS. Projets en C, C++, Java, Python et JavaScript.',
+  },
+  {
+    title: 'Pilotage et entrepreneuriat',
+    text: 'Coordination d’équipes projet, comités de pilotage, conduite du changement. Cofondateur et CTO d’un studio de production.',
+  },
+] as const;
+
+export const CERTS = [
+  ['CCNA 1', 'Réseaux', 'https://www.credly.com/badges/642d79d5-5fc1-4b8b-9429-f02ad479b5db'],
+  ['CCNA 2', 'Routage', 'https://www.credly.com/badges/a67e4d8b-a920-4ff4-9cd8-b7f8f8821a82'],
+  ['CCNA 3', 'Réseaux d’entreprise et sécurité', 'https://www.credly.com/badges/92406dc4-2ab3-41dc-a926-23779228c003'],
+] as const;
+
 export const SKILL_ROWS = [
-  ['Conduite du changement', 'Gouvernance, communication, réseaux d’ambassadeurs, comités de pilotage'],
-  ['Data et pilotage', 'Power BI, Excel et VBA, SQL, Viva Insights, définition d’indicateurs'],
-  ['Environnement Microsoft', 'Microsoft 365, Azure, Viva Insights'],
-  ['Réseaux et sécurité', 'TCP/IP, OSPF, MPLS, VPN, pare-feu, GNS3'],
-  ['Développement', 'Python, Java, C et C++, JavaScript, SQL'],
+  ['Réseaux et télécoms', 'TCP/IP, OSPF, MPLS, VPN, Cisco, Wireshark, GNS3'],
+  ['Sécurité', 'EBIOS RM, PSSI, homologation, pare-feu, contrôle d’accès'],
+  ['Développement', 'Python, Java, C, C++, JavaScript, SQL, Bash'],
+  ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
+  ['IA générative', 'Microsoft 365 Copilot, ChatGPT, Claude, Gemini, Mistral, LangChain, n8n, Make'],
+  ['Data', 'Power BI, Excel et VBA, Viva Insights, définition d’indicateurs'],
+  ['Projet', 'Cadrage MOA et MOE, backlog, Salesforce, conduite du changement'],
   ['Langues', 'Français natif, anglais C1, espagnol B2'],
 ] as const;
 
@@ -150,14 +145,13 @@ export const LINKEDIN = 'https://www.linkedin.com/in/samy-bengriche-63324a268/';
 
 export const EMAIL = 'msbengriche@gmail.com';
 export const PHONE = '+33 6 15 21 03 00';
-export const GITHUB_USER = 'mohsamy9';
 export const SITE_URL = 'https://samybengriche.vercel.app';
 
 export const ROCS = {
   url: 'https://www.rocs-studio.fr/',
   role: 'Cofondateur et CTO',
   since: '2026',
-  pitch: 'Studio de production photo et vidéo à Paris, « de l’écriture à l’image finale ». Cofondé à cinq et mené en parallèle de mon activité.',
+  pitch: 'Studio de production photo et vidéo à Paris, « de l’écriture à l’image finale ». Cofondé à cinq et mené en parallèle de mes études.',
   points: [
     ['Lancement', 'Une dizaine de shootings réalisés pour des événements, des créateurs de contenu et des restaurants.'],
     ['Rôle de CTO', 'Choix et déploiement des outils numériques de production, site web du studio et intégration de l’IA générative dans la chaîne de production.'],
@@ -168,7 +162,6 @@ export const ROCS = {
 
 export const CHKOBA = {
   url: 'https://chkoba-online.vercel.app/',
-  kicker: 'Jeu multijoueur en ligne',
   title: 'Chkoba en ligne',
   text: 'La chkoba, jeu de cartes traditionnel, jouable entre amis depuis le navigateur : on crée une partie, on partage un numéro à cinq chiffres, et la partie commence.',
   points: [
@@ -181,7 +174,6 @@ export const CHKOBA = {
 };
 
 export const GUILLEMIN = {
-  kicker: 'Deep learning et synthèse vocale',
   title: 'La voix d’Henri Guillemin',
   text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences de l’historien Henri Guillemin (1903 à 1992), pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait est l’incipit de Voyage au bout de la nuit, entièrement généré par le modèle.',
   audio: '/audio/guillemin-tts.mp3',

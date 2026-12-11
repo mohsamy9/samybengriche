@@ -1,43 +1,40 @@
 'use client';
-// Projets d'école en mosaïque : filtre par famille, fiche détaillée en fenêtre.
+// Cinq projets en images, les autres en liste compacte. Fiche en fenêtre.
 import {useRef, useState} from 'react';
 import Image from 'next/image';
-import {projects, CATS, type Project} from '@/data/content';
+import {projects, FEATURED_IDS, type Project} from '@/data/content';
+
+const top = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)!);
+const rest = projects.filter((p) => !FEATURED_IDS.includes(p.id));
 
 export default function Projects() {
-  const [cat, setCat] = useState<string>('all');
   const [open, setOpen] = useState<Project | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
-  const list = projects.filter((p) => cat === 'all' || p.cat === cat);
-
   const show = (p: Project) => {
     setOpen(p);
     dlg.current?.showModal();
   };
-
   return (
     <>
-      <div className="filters" role="radiogroup" aria-label="Filtrer les projets">
-        {CATS.map((c) => {
-          const n = c.key === 'all' ? projects.length : projects.filter((p) => p.cat === c.key).length;
-          return (
-            <button key={c.key} role="radio" aria-checked={cat === c.key} onClick={() => setCat(c.key)}>
-              {c.label}
-              <span className="filters-n">{n}</span>
-            </button>
-          );
-        })}
-      </div>
-      <ul className="bento" aria-live="polite">
-        {list.map((p, i) => (
-          <li key={p.id} className={`bento-cell b${i % 7}`} style={{'--i': i} as React.CSSProperties}>
-            <button className="bento-btn" onClick={() => show(p)} data-cursor="Voir">
-              <Image src={p.img} alt="" fill sizes="(max-width: 760px) 100vw, 40vw" />
-              <span className="bento-meta">
-                <span className="bento-title">{p.title}</span>
-                <span className="bento-sum">{p.summary}</span>
-                <span className="bento-tags">{p.tags}</span>
+      <ul className="proj-top">
+        {top.map((p) => (
+          <li key={p.id}>
+            <button type="button" onClick={() => show(p)}>
+              <span className="proj-img">
+                <Image src={p.img} alt="" fill sizes="(max-width: 700px) 50vw, 20vw" />
               </span>
+              <strong>{p.title}</strong>
+              <span>{p.summary}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <ul className="proj-rest">
+        {rest.map((p) => (
+          <li key={p.id}>
+            <button type="button" onClick={() => show(p)}>
+              <strong>{p.title}</strong>
+              <span>{p.tags}</span>
             </button>
           </li>
         ))}
@@ -52,25 +49,21 @@ export default function Projects() {
         {open && (
           <div className="sheet-inner">
             <div className="sheet-media">
-              <Image src={open.img} alt={`Visuel du projet ${open.title}`} fill sizes="(max-width: 760px) 100vw, 640px" />
+              <Image src={open.img} alt={`Visuel du projet ${open.title}`} fill sizes="(max-width: 760px) 100vw, 480px" />
             </div>
             <div className="sheet-body">
               <h3 id="sheet-title">{open.title}</h3>
-              <p className="sheet-sum">{open.summary}</p>
+              <p>{open.summary}</p>
               <dl>
-                {open.details.map(([k, v]) => (
+                {[...open.details, ['Technologies', open.tags]].map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
                     <dd>{v}</dd>
                   </div>
                 ))}
-                <div>
-                  <dt>Technologies</dt>
-                  <dd>{open.tags}</dd>
-                </div>
               </dl>
             </div>
-            <button className="sheet-close" onClick={() => dlg.current?.close()} aria-label="Fermer">
+            <button type="button" className="sheet-close" onClick={() => dlg.current?.close()} aria-label="Fermer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>

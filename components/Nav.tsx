@@ -3,11 +3,12 @@ import {useEffect, useState} from 'react';
 import Image from 'next/image';
 
 const LINKS = [
-  ['#methode', 'Méthode'],
-  ['#realisations', 'Réalisations'],
+  ['#profil', 'Profil'],
+  ['#ia', 'IA chez Renault'],
   ['#rocs', 'ROCS STUDIO'],
-  ['#parcours', 'Parcours'],
+  ['#realisations', 'Réalisations'],
   ['#projets', 'Projets'],
+  ['#parcours', 'Parcours'],
 ];
 
 export default function Nav() {
@@ -35,8 +36,8 @@ export default function Nav() {
       </a>
       <nav aria-label="Sections" id="menu">
         <ul>
-          {LINKS.map(([href, label], i) => (
-            <li key={href} style={{'--i': i} as React.CSSProperties}>
+          {LINKS.map(([href, label]) => (
+            <li key={href}>
               <a href={href} onClick={() => setOpen(false)}>
                 {label}
               </a>
@@ -44,8 +45,8 @@ export default function Nav() {
           ))}
         </ul>
       </nav>
-      <a className="pill pill-hot nav-cta" href="#contact">
-        Parlons-en
+      <a className="btn nav-cta" href="#contact">
+        Me contacter
       </a>
       <button
         className="menu-btn"

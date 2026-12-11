@@ -53,7 +53,7 @@ export default function Contact() {
       {field('company', 'Entreprise (facultatif)', {autoComplete: 'organization'})}
       <div className={`field${errors.message ? ' has-error' : ''}`}>
         <textarea id="message" name="message" rows={4} placeholder=" " aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-err' : undefined} />
-        <label htmlFor="message">Votre projet</label>
+        <label htmlFor="message">Message</label>
         {errors.message && <span id="message-err" className="field-err">{errors.message}</span>}
       </div>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
@@ -65,7 +65,7 @@ export default function Contact() {
       </label>
       {errors.consent && <span className="field-err">{errors.consent}</span>}
       <div className="form-foot">
-        <button className="pill pill-hot pill-lg" disabled={st.kind === 'sending'}>
+        <button className="btn" disabled={st.kind === 'sending'}>
           {st.kind === 'sending' ? 'Envoi…' : 'Envoyer le message'}
         </button>
         <p className={`form-status is-${st.kind}`} role="status" aria-live="polite">

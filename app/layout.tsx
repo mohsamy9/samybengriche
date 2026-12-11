@@ -1,20 +1,18 @@
 import type {Metadata, Viewport} from 'next';
-import {Bricolage_Grotesque, Geist, Geist_Mono} from 'next/font/google';
+import {Archivo} from 'next/font/google';
 import {SITE_URL} from '@/data/content';
 import './globals.css';
 
-const display = Bricolage_Grotesque({subsets: ['latin'], variable: '--font-display', axes: ['opsz', 'wdth']});
-const body = Geist({subsets: ['latin'], variable: '--font-body'});
-const mono = Geist_Mono({subsets: ['latin'], variable: '--font-mono'});
+const archivo = Archivo({subsets: ['latin'], variable: '--font-archivo', axes: ['wdth']});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Samy Bengriche, consultant IA générative',
+  title: 'Samy Bengriche, ingénieur informatique',
   description:
-    'Consultant IT et IA générative indépendant à Paris. Déploiement d’outils d’IA auprès de 15 000 collaborateurs de Renault, cofondateur de ROCS STUDIO, ingénieur EPITA.',
+    'Ingénieur informatique, spécialisé en réseaux, télécoms et sécurité à l’EPITA. Déploiement de l’IA générative auprès de 15 000 utilisateurs de Renault, cofondateur de ROCS STUDIO.',
   openGraph: {
-    title: 'Samy Bengriche, consultant IA générative',
-    description: 'L’IA générative, du pilote à l’usage quotidien dans les grandes entreprises.',
+    title: 'Samy Bengriche, ingénieur informatique',
+    description: 'Réseaux, sécurité, IA générative et développement : parcours, réalisations et projets.',
     images: ['/img/og-image.jpg'],
     locale: 'fr_FR',
     type: 'website',
@@ -22,11 +20,11 @@ export const metadata: Metadata = {
   icons: {icon: '/favicon-32.png', apple: '/apple-touch-icon.png'},
 };
 
-export const viewport: Viewport = {themeColor: '#0b0b0c', colorScheme: 'dark'};
+export const viewport: Viewport = {themeColor: '#0d0c11', colorScheme: 'dark'};
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="fr" className={archivo.variable}>
       <body>{children}</body>
     </html>
   );
