@@ -193,7 +193,7 @@ export const PARIS = {
 export const GUILLEMIN = {
   kicker: 'Deep learning et synthèse vocale',
   title: 'Text-to-speech Henri Guillemin',
-  text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences d’Henri Guillemin, pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait audio est l’incipit de Voyage au bout de la nuit, entièrement généré par le modèle.',
+  text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences d’Henri Guillemin, pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait audio est tiré des premières pages de Voyage au bout de la nuit, entièrement généré par le modèle.',
   audio: '/audio/guillemin-tts.mp3',
   pipeline: [
     ['Archives audio', '10 h et plus de conférences'],

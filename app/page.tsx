@@ -202,7 +202,7 @@ export default function Home() {
               <p className="voice-name">Henri Guillemin</p>
               <p className="voice-dates">1903 à 1992, historien et conférencier</p>
               <Voice src={GUILLEMIN.audio} bars={48} />
-              <p className="voice-caption">Extrait généré : l’incipit de <cite>Voyage au bout de la nuit</cite></p>
+              <p className="voice-caption">Extrait généré : les premières pages de <cite>Voyage au bout de la nuit</cite></p>
             </div>
             <div className="case-body">
               <p className="case-kicker">{GUILLEMIN.kicker}</p>

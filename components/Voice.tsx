@@ -10,7 +10,7 @@ export default function Voice({src, bars: BARS = 64}: {src: string; bars?: numbe
   const [peaks, setPeaks] = useState<number[]>(() => Array.from({length: BARS}, (_, i) => 0.25 + 0.2 * Math.abs(Math.sin(i * 1.7))));
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
-  const [dur, setDur] = useState(85);
+  const [dur, setDur] = useState(66);
 
   useEffect(() => {
     let off = false;
@@ -38,7 +38,7 @@ export default function Voice({src, bars: BARS = 64}: {src: string; bars?: numbe
   useEffect(() => {
     const a = audio.current!;
     const up = () => setT(a.currentTime);
-    const meta = () => setDur(a.duration || 85);
+    const meta = () => setDur(a.duration || 66);
     const end = () => setPlaying(false);
     a.addEventListener('timeupdate', up);
     a.addEventListener('loadedmetadata', meta);
