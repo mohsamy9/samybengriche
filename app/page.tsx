@@ -9,7 +9,7 @@ import Codraft from '@/components/Codraft';
 import Voice from '@/components/Voice';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
-import {FIELDS, CERTS, JOBS, SKILL_ROWS, tools, ROCS, CHKOBA, GUILLEMIN, LINKEDIN, EMAIL, PHONE} from '@/data/content';
+import {FIELDS, CERTS, JOBS, SKILL_ROWS, tools, ROCS, CHKOBA, GUILLEMIN, PARIS, LINKEDIN, EMAIL, PHONE} from '@/data/content';
 
 const PLACES = ['ROCS STUDIO', 'Renault', 'Wavestone', 'Saas.group', 'EPITA', 'Groupe IONIS'];
 
@@ -24,14 +24,14 @@ export default function Home() {
           <Silk className="silk" dim={0.62} />
           <div className="hero-inner">
             <h1 id="hero-title">
-              <span className="hero-line"><span>Ingénieur,</span></span>{' '}
-              <span className="hero-line"><span>du réseau</span></span>{' '}
-              <span className="hero-line"><span>à l’IA</span></span>
+              <span className="hero-line"><span>Business</span></span>{' '}
+              <span className="hero-line"><span>Analyst</span></span>{' '}
+              <span className="hero-line"><span>et ingénieur</span></span>
             </h1>
             <div className="hero-foot">
               <p>
-                Samy Bengriche, ingénieur diplômé de l’EPITA. Cofondateur et CTO de ROCS STUDIO, j’ai piloté le
-                déploiement de l’IA générative chez Renault.
+                Samy Bengriche, ingénieur diplômé de l’EPITA. Je traduis les besoins des métiers en solutions
+                concrètes : Salesforce chez Crosstalent, IA générative chez Renault.
               </p>
               <div className="hero-actions">
                 <a className="pill pill-hot pill-lg" href="#contact">Me contacter</a>
@@ -48,7 +48,7 @@ export default function Home() {
         </div>
 
         <section className="section" aria-labelledby="profil">
-          <h2 id="profil" data-reveal>À l’aise de l’infrastructure jusqu’aux utilisateurs</h2>
+          <h2 id="profil" data-reveal>Le lien entre les métiers et la technique</h2>
           <ul className="fields">
             {FIELDS.map((f, i) => (
               <li key={f.title} data-reveal style={{'--i': i} as React.CSSProperties}>
@@ -156,7 +156,7 @@ export default function Home() {
         <section className="section" aria-labelledby="realisations">
           <div className="real-head" data-reveal>
             <h2 id="realisations">Réalisations à la une</h2>
-            <p>Deux projets personnels conçus et menés de bout en bout, de l’idée à la mise en ligne.</p>
+            <p>Trois projets personnels conçus et menés de bout en bout, de l’idée à la mise en ligne.</p>
           </div>
 
           <article className="case" data-reveal aria-labelledby="chkoba">
@@ -198,6 +198,25 @@ export default function Home() {
                 {GUILLEMIN.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
               </ul>
               <ul className="case-tags">{GUILLEMIN.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </article>
+
+          <article className="case" data-reveal aria-labelledby="paris">
+            <Tilt>
+              <a className="case-media" href={PARIS.url} target="_blank" rel="noreferrer" aria-label="Ouvrir Samy in Paris">
+                <Image src="/img/projets/samy-in-paris.webp" alt="Carte sombre de Paris avec les adresses repérées par des pastilles et les filtres par cuisine" width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
+                <span className="case-live case-live-right">En ligne</span>
+              </a>
+            </Tilt>
+            <div className="case-body">
+              <p className="case-kicker">{PARIS.kicker}</p>
+              <h3 id="paris">{PARIS.title}</h3>
+              <p className="case-lede">{PARIS.text}</p>
+              <ul className="case-points">
+                {PARIS.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
+              </ul>
+              <ul className="case-tags">{PARIS.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <a className="pill pill-gold" href={PARIS.url} target="_blank" rel="noreferrer">Explorer la carte</a>
             </div>
           </article>
         </section>

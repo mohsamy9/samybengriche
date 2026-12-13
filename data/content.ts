@@ -14,7 +14,7 @@ export type CodraftKey = 'context' | 'objective' | 'destination' | 'role' | 'act
 
 export const projects = (raw.projects as Project[]).map((p) => ({...p, img: '/' + p.img}));
 // Projets montrés en images, dans cet ordre ; les autres passent en liste
-export const FEATURED_IDS = ['zoglu', 'ping', 'pms', 'ero', '42sh'];
+export const FEATURED_IDS = ['zoglu', 'pms', 'ero', 'ping', '42sh'];
 export const codraft = raw.codraft as Record<'finance' | 'rh' | 'it', Record<CodraftKey, string>>;
 
 export const CODRAFT_ORDER: {key: CodraftKey; letter: string; label: string}[] = [
@@ -83,10 +83,11 @@ export const JOBS = [
   },
   {
     date: '2025',
-    title: 'Product Manager Salesforce',
+    title: 'Business Analyst Salesforce',
     org: 'Saas.group, Crosstalent',
     text: '',
     items: [
+      'Spécifications fonctionnelles, priorisation du backlog et recette des évolutions',
       'Nouvelle org Salesforce de démonstration, devenue la référence officielle pour les présentations commerciales et les intégrations client',
       'Automatisation des processus RH avec Flow Builder : onboarding, gestion des statuts, attribution des accès',
       'Documentation fonctionnelle et tableau de suivi pour la maintenance des livrables',
@@ -107,20 +108,20 @@ export const JOBS = [
 // Les quatre volets du profil, au même niveau
 export const FIELDS = [
   {
-    title: 'IA générative',
-    text: 'Déploiement de Microsoft 365 Copilot à grande échelle, formation des équipes, prompt engineering, gouvernance et suivi de l’adoption.',
+    title: 'Business analysis',
+    text: 'Recueil des besoins auprès des métiers, analyse des processus, spécifications fonctionnelles, priorisation du backlog, recette et conduite du changement.',
+  },
+  {
+    title: 'IA et automatisation',
+    text: 'Cas d’usage IA identifiés avec les directions métiers, déploiement de Microsoft 365 Copilot à grande échelle, processus automatisés avec Flow Builder et VBA.',
+  },
+  {
+    title: 'Développement et données',
+    text: 'Python, Java, C, C++, JavaScript et SQL, tableaux de bord Power BI. De quoi dialoguer avec les développeurs et construire moi-même une solution.',
   },
   {
     title: 'Réseaux, télécoms et sécurité',
     text: 'Architecture réseau, analyse de risques EBIOS RM, politique de sécurité (PSSI), homologation. Certifications Cisco CCNA 1, 2 et 3.',
-  },
-  {
-    title: 'Produit et développement',
-    text: 'Spécifications, priorisation du backlog et recette chez un éditeur SaaS. Projets en C, C++, Java, Python et JavaScript.',
-  },
-  {
-    title: 'Pilotage et entrepreneuriat',
-    text: 'Coordination d’équipes projet, comités de pilotage, conduite du changement. Cofondateur et CTO d’un studio de production.',
   },
 ] as const;
 
@@ -131,13 +132,14 @@ export const CERTS = [
 ] as const;
 
 export const SKILL_ROWS = [
+  ['Business analysis', 'Recueil des besoins, analyse de processus, spécifications, backlog, recette, documentation, Salesforce'],
   ['Réseaux et télécoms', 'TCP/IP, OSPF, MPLS, VPN, Cisco, Wireshark, GNS3'],
   ['Sécurité', 'EBIOS RM, PSSI, homologation, pare-feu, contrôle d’accès'],
   ['Développement', 'Python, Java, C, C++, JavaScript, SQL, Bash'],
   ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
   ['IA générative', 'Microsoft 365 Copilot, ChatGPT, Claude, Gemini, Mistral, LangChain, n8n, Make'],
   ['Data', 'Power BI, Excel et VBA, Viva Insights, définition d’indicateurs'],
-  ['Projet', 'Cadrage MOA et MOE, backlog, Salesforce, conduite du changement'],
+  ['Projet', 'Cadrage MOA et MOE, comités de pilotage, conduite du changement'],
   ['Langues', 'Français natif, anglais C1, espagnol B2'],
 ] as const;
 
@@ -172,6 +174,20 @@ export const CHKOBA = {
     ['Architecture légère', 'front-end en JavaScript sans framework, API serverless sur Vercel pour la gestion des salles et la synchronisation des joueurs.'],
   ],
   tags: ['JavaScript', 'Serverless', 'Vercel', 'LiveKit', 'Temps réel', 'UX'],
+};
+
+export const PARIS = {
+  url: 'https://samyinparis.vercel.app/',
+  kicker: 'Application cartographique',
+  title: 'Samy in Paris',
+  text: 'Un carnet d’adresses parisiennes sur une carte interactive. Le besoin de départ : trouver vite où manger, selon l’endroit, l’envie et le budget, avec des avis personnels et un statut halal indiqué seulement s’il est vérifié.',
+  points: [
+    ['Recherche par critères', 'type d’adresse, cuisine, budget, certification halal connue, statut testé ou à tester.'],
+    ['Trois façons d’explorer', 'la liste des adresses, les arrondissements, ou « Près de moi » à partir de la position GPS ou d’un point de la carte.'],
+    ['Données structurées', 'chaque fiche suit le même modèle : spécialité, prix, avis, statut halal, qui reste « inconnu » tant qu’il n’est pas vérifié.'],
+    ['Pensé pour le mobile', 'thèmes clair et sombre, tirage au sort d’une adresse avec « Surprise ».'],
+  ],
+  tags: ['React', 'TypeScript', 'Mapbox', 'Tailwind CSS', 'Vite', 'Géolocalisation'],
 };
 
 export const GUILLEMIN = {
