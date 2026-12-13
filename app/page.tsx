@@ -159,7 +159,26 @@ export default function Home() {
             <p>Trois projets personnels conçus et menés de bout en bout, de l’idée à la mise en ligne.</p>
           </div>
 
-          <article className="case" data-reveal aria-labelledby="chkoba">
+          <article className="case" data-reveal aria-labelledby="paris">
+            <Tilt>
+              <a className="case-media" href={PARIS.url} target="_blank" rel="noreferrer" aria-label="Ouvrir Samy in Paris">
+                <Image src="/img/projets/samy-in-paris.webp" alt="Carte sombre de Paris avec les adresses repérées par des pastilles et les filtres par cuisine" width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
+                <span className="case-live case-live-right">En ligne</span>
+              </a>
+            </Tilt>
+            <div className="case-body">
+              <p className="case-kicker">{PARIS.kicker}</p>
+              <h3 id="paris">{PARIS.title}</h3>
+              <p className="case-lede">{PARIS.text}</p>
+              <ul className="case-points">
+                {PARIS.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
+              </ul>
+              <ul className="case-tags">{PARIS.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <a className="pill pill-gold" href={PARIS.url} target="_blank" rel="noreferrer">Explorer la carte</a>
+            </div>
+          </article>
+
+          <article className="case case-reverse" data-reveal aria-labelledby="chkoba">
             <Tilt>
               <a className="case-media" href={CHKOBA.url} target="_blank" rel="noreferrer" aria-label="Ouvrir Chkoba en ligne">
                 <Image src="/img/projets/chkoba-game.webp" alt="Partie de Chkoba en cours : tapis vert, cartes sur la table et main du joueur" width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
@@ -178,7 +197,7 @@ export default function Home() {
             </div>
           </article>
 
-          <article className="case case-reverse" data-reveal aria-labelledby="guillemin">
+          <article className="case" data-reveal aria-labelledby="guillemin">
             <div className="case-media voice-card">
               <p className="voice-name">Henri Guillemin</p>
               <p className="voice-dates">1903 à 1992, historien et conférencier</p>
@@ -198,25 +217,6 @@ export default function Home() {
                 {GUILLEMIN.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
               </ul>
               <ul className="case-tags">{GUILLEMIN.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-          </article>
-
-          <article className="case" data-reveal aria-labelledby="paris">
-            <Tilt>
-              <a className="case-media" href={PARIS.url} target="_blank" rel="noreferrer" aria-label="Ouvrir Samy in Paris">
-                <Image src="/img/projets/samy-in-paris.webp" alt="Carte sombre de Paris avec les adresses repérées par des pastilles et les filtres par cuisine" width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
-                <span className="case-live case-live-right">En ligne</span>
-              </a>
-            </Tilt>
-            <div className="case-body">
-              <p className="case-kicker">{PARIS.kicker}</p>
-              <h3 id="paris">{PARIS.title}</h3>
-              <p className="case-lede">{PARIS.text}</p>
-              <ul className="case-points">
-                {PARIS.points.map(([k, v]) => <li key={k}><strong>{k} :</strong> {v}</li>)}
-              </ul>
-              <ul className="case-tags">{PARIS.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-              <a className="pill pill-gold" href={PARIS.url} target="_blank" rel="noreferrer">Explorer la carte</a>
             </div>
           </article>
         </section>

@@ -907,7 +907,7 @@ h3 { font: 700 24px/1.15 var(--font-d); letter-spacing: -0.015em; }
 .case { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; margin-top: clamp(36px, 4vw, 56px); padding: clamp(18px, 2.4vw, 32px); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--ink-2); }
 .case + .case { margin-top: 28px; }
 .case-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.case-reverse > .case-media { order: 2; }
+.case-reverse > .case-media, .case-reverse > .tilt { order: 2; }
 .case-media { position: relative; display: block; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); }
 .case-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.6s var(--ease); }
 a.case-media:hover img { transform: scale(1.03); }
@@ -948,7 +948,7 @@ a.case-media:hover img { transform: scale(1.03); }
 }
 @media (max-width: 960px) {
   .real-head, .case, .case-reverse { grid-template-columns: minmax(0, 1fr); }
-  .case-reverse > .case-media { order: 0; }
+  .case-reverse > .case-media, .case-reverse > .tilt { order: 0; }
   .voice-card { aspect-ratio: auto; }
 }
 @media (max-width: 600px) {

@@ -477,6 +477,10 @@
    "icon": "img/outils/cplusplus.svg"
   },
   {
+   "name": "C#",
+   "icon": "img/outils/csharp.svg"
+  },
+  {
    "name": "JavaScript",
    "icon": "img/outils/javascript.svg"
   },

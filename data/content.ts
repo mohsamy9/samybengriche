@@ -117,7 +117,7 @@ export const FIELDS = [
   },
   {
     title: 'Développement et données',
-    text: 'Python, Java, C, C++, JavaScript et SQL, tableaux de bord Power BI. De quoi dialoguer avec les développeurs et construire moi-même une solution.',
+    text: 'Python, Java, C, C++, C#, JavaScript et SQL, tableaux de bord Power BI. De quoi dialoguer avec les développeurs et construire moi-même une solution.',
   },
   {
     title: 'Réseaux, télécoms et sécurité',
@@ -135,7 +135,7 @@ export const SKILL_ROWS = [
   ['Business analysis', 'Recueil des besoins, analyse de processus, spécifications, backlog, recette, documentation, Salesforce'],
   ['Réseaux et télécoms', 'TCP/IP, OSPF, MPLS, VPN, Cisco, Wireshark, GNS3'],
   ['Sécurité', 'EBIOS RM, PSSI, homologation, pare-feu, contrôle d’accès'],
-  ['Développement', 'Python, Java, C, C++, JavaScript, SQL, Bash'],
+  ['Développement', 'Python, Java, C, C++, C#, JavaScript, SQL, Bash'],
   ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
   ['IA générative', 'Microsoft 365 Copilot, ChatGPT, Claude, Gemini, Mistral, LangChain, n8n, Make'],
   ['Data', 'Power BI, Excel et VBA, Viva Insights, définition d’indicateurs'],
