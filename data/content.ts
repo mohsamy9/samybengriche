@@ -162,7 +162,30 @@ export const ROCS = {
   offer: ['Film', 'Documentaire et branded', 'Événement', 'Photographie'],
 };
 
-export const CHKOBA = {
+// Réalisations : une entrée par carte, dans l'ordre d'affichage (REALISATIONS, plus bas)
+export type Realisation = {
+  id: string;
+  kicker: string;
+  title: string;
+  summary: string; // une phrase, sur la carte
+  text: string; // présentation complète, dans la fenêtre de détail
+  points: [string, string][];
+  tags: string[];
+  url?: string;
+  cta?: string;
+  code?: string;
+  image?: string;
+  alt?: string;
+  audio?: string;
+  pipeline?: [string, string][];
+};
+
+const CHKOBA: Realisation = {
+  id: 'chkoba',
+  summary: 'Le jeu de cartes traditionnel, jouable entre amis depuis le navigateur, avec chat et salon vocal.',
+  cta: 'Jouer une partie',
+  image: '/img/projets/chkoba-game.webp',
+  alt: 'Partie de Chkoba en cours : tapis vert, cartes sur la table et main du joueur',
   url: 'https://chkoba-online.vercel.app/',
   kicker: 'Jeu multijoueur en ligne',
   title: 'Chkoba en ligne',
@@ -176,7 +199,12 @@ export const CHKOBA = {
   tags: ['JavaScript', 'Serverless', 'Vercel', 'LiveKit', 'Temps réel', 'UX'],
 };
 
-export const PARIS = {
+const PARIS: Realisation = {
+  id: 'paris',
+  summary: 'Un carnet d’adresses parisiennes sur une carte interactive, pour trouver vite où manger.',
+  cta: 'Explorer la carte',
+  image: '/img/projets/samy-in-paris.webp',
+  alt: 'Carte sombre de Paris avec les adresses repérées par des pastilles et les filtres par cuisine',
   url: 'https://samyinparis.vercel.app/',
   kicker: 'Application cartographique',
   title: 'Samy in Paris',
@@ -190,7 +218,29 @@ export const PARIS = {
   tags: ['React', 'TypeScript', 'Mapbox', 'Tailwind CSS', 'Vite', 'Géolocalisation'],
 };
 
-export const GUILLEMIN = {
+const INVESTMENT: Realisation = {
+  id: 'investment-case',
+  url: 'https://investment-case-analyzer.vercel.app/',
+  code: 'https://github.com/mohsamy9/investment-case-analyzer',
+  cta: 'Tester les hypothèses',
+  image: '/img/projets/investment-case.webp',
+  alt: 'Tableau de bord d’un investissement : curseurs d’hypothèses, VAN, TRI et graphique des flux de trésorerie sur dix ans',
+  kicker: 'Analyse financière et aide à la décision',
+  title: 'Investment Case Analyzer',
+  summary: 'Un business case télécom sur dix ans, dont chaque hypothèse se teste en direct : VAN, TRI, risques.',
+  text: 'Un business case construit sous Excel pendant mes études, un opérateur télécom qui investit dans un commutateur à l’étranger, transformé en moteur de calcul et en tableau de bord. La question de départ : à quel point la décision d’investir dépend-elle des hypothèses ?',
+  points: [
+    ['Modèle fiable', 'les résultats du classeur d’origine sont reproduits au centime près et vérifiés par des tests automatisés. Le passage au code a révélé deux erreurs dans le fichier Excel.'],
+    ['Analyse de risque', 'sensibilité, seuils de rentabilité, scénarios et simulation de Monte Carlo sur 10 000 tirages.'],
+    ['Conclusion pour le décideur', 'le prix est le risque principal : 6 % sous le plan suffisent à annuler la VAN, contre environ 21 % pour le trafic.'],
+    ['Sans serveur', 'le moteur en C# s’exécute directement dans le navigateur grâce à WebAssembly.'],
+  ],
+  tags: ['Business case', 'Finance', 'C#', '.NET 8', 'WebAssembly', 'Monte Carlo', 'xUnit'],
+};
+
+const GUILLEMIN: Realisation = {
+  id: 'guillemin',
+  summary: 'La voix d’un historien recréée par fine-tuning, capable de lire n’importe quel texte.',
   kicker: 'Deep learning et synthèse vocale',
   title: 'Text-to-speech Henri Guillemin',
   text: 'Fine-tuning du modèle XTTS v2 sur plus de 10 heures de conférences d’Henri Guillemin, pour lui faire lire n’importe quel texte avec sa voix et sa diction. L’extrait audio est tiré des premières pages de Voyage au bout de la nuit, entièrement généré par le modèle.',
@@ -209,6 +259,8 @@ export const GUILLEMIN = {
   ],
   tags: ['Python', 'PyTorch', 'XTTS v2', 'Whisper', 'Traitement du signal', 'GPU'],
 };
+
+export const REALISATIONS = [PARIS, INVESTMENT, CHKOBA, GUILLEMIN];
 
 // Outils du bandeau défilant
 export const tools = (raw.tools as {name: string; icon: string | null}[])
