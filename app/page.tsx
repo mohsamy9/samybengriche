@@ -23,14 +23,15 @@ export default function Home() {
           <Silk className="silk" dim={0.62} />
           <div className="hero-inner">
             <h1 id="hero-title">
-              <span className="hero-line"><span>Business</span></span>{' '}
-              <span className="hero-line"><span>Analyst</span></span>{' '}
-              <span className="hero-line"><span>et ingénieur</span></span>
+              <span className="hero-line"><span>Ingénieur</span></span>{' '}
+              <span className="hero-line"><span>et Business</span></span>{' '}
+              <span className="hero-line"><span>Analyst</span></span>
             </h1>
             <div className="hero-foot">
               <p>
                 Samy Bengriche, ingénieur diplômé de l’EPITA. Je traduis les besoins des métiers en solutions
-                concrètes : Salesforce chez Crosstalent, IA générative chez Renault.
+                concrètes : IA générative déployée chez Renault, processus RH automatisés sur Salesforce chez
+                Crosstalent, outils numériques de ROCS STUDIO.
               </p>
               <div className="hero-actions">
                 <a className="pill pill-hot pill-lg" href="#contact">Me contacter</a>
@@ -47,7 +48,7 @@ export default function Home() {
         </div>
 
         <section className="section" aria-labelledby="profil">
-          <h2 id="profil" data-reveal>Le lien entre les métiers et la technique</h2>
+          <h2 id="profil" data-reveal>Technique et opérationnel</h2>
           <ul className="fields">
             {FIELDS.map((f, i) => (
               <li key={f.title} data-reveal style={{'--i': i} as React.CSSProperties}>
@@ -155,7 +156,7 @@ export default function Home() {
         <section className="section" aria-labelledby="realisations">
           <div className="real-head" data-reveal>
             <h2 id="realisations">Réalisations à la une</h2>
-            <p>Quatre projets personnels conçus et menés de bout en bout, de l’idée à la mise en ligne.</p>
+            <p>Six projets personnels conçus et menés de bout en bout, de l’idée à la mise en service.</p>
           </div>
           <Realisations />
         </section>

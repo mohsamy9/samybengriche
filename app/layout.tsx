@@ -8,12 +8,12 @@ const body = Geist({subsets: ['latin'], variable: '--font-body'});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Samy Bengriche, Business Analyst et ingénieur',
+  title: 'Samy Bengriche, ingénieur et Business Analyst',
   description:
-    'Business Analyst et ingénieur diplômé de l’EPITA. Recueil des besoins, spécifications, Salesforce, automatisation. Déploiement de l’IA générative auprès de 15 000 utilisateurs de Renault, cofondateur de ROCS STUDIO.',
+    'Ingénieur diplômé de l’EPITA et Business Analyst. Développement, réseaux, sécurité, automatisation, recueil des besoins et gestion de projet. Déploiement de l’IA générative auprès de 15 000 utilisateurs de Renault, cofondateur de ROCS STUDIO.',
   openGraph: {
-    title: 'Samy Bengriche, Business Analyst et ingénieur',
-    description: 'Business analysis, Salesforce, IA générative et développement : parcours, réalisations et projets.',
+    title: 'Samy Bengriche, ingénieur et Business Analyst',
+    description: 'Développement, réseaux, sécurité, IA générative et business analysis : parcours, réalisations et projets.',
     images: ['/img/og-image.jpg'],
     locale: 'fr_FR',
     type: 'website',

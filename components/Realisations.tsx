@@ -18,6 +18,11 @@ function Card({r}: {r: Realisation}) {
           </a>
         </Tilt>
       )}
+      {r.image && !r.url && (
+        <div className="work-media">
+          <Image src={r.image} alt={r.alt ?? ''} width={1280} height={800} sizes="(max-width: 960px) 100vw, 50vw" />
+        </div>
+      )}
       {r.audio && (
         <div className="work-media voice-card">
           <p className="voice-name">Henri Guillemin</p>

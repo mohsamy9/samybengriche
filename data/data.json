@@ -87,13 +87,13 @@
   {
    "id": "pms",
    "title": "PMS",
-   "summary": "Analyse des ressources financières et matérielles d’un port",
+   "summary": "Schéma directeur du système d’information d’un port sur quatre sites",
    "img": "img/projets/pms.webp",
-   "tags": "Analyse, Optimisation, Stratégie",
+   "tags": "Analyse des besoins, EBIOS RM, Gouvernance, Stratégie",
    "details": [
     [
      "Objectif",
-     "Analyser les ressources financières et matérielles d’un port pour en optimiser l’exploitation"
+     "Faire converger les systèmes d’information de quatre sites portuaires"
     ],
     [
      "Rôle",
@@ -101,7 +101,7 @@
     ],
     [
      "Réalisation",
-     "Étude approfondie des opérations portuaires, de la stratégie au schéma directeur numérique, et recommandations d’optimisation"
+     "Analyse de l’existant, cartographie des applications et des flux, comparaison avec les ports de Rotterdam, de Singapour et du Havre, analyse de risques EBIOS RM, puis feuille de route et gouvernance"
     ]
    ]
   },
@@ -249,6 +249,48 @@
     [
      "Réalisation",
      "Conception d’un scraper capable de collecter et structurer des données produit"
+    ]
+   ]
+  },
+  {
+   "id": "eplace",
+   "title": "E-place",
+   "summary": "Toile de pixels collaborative en temps réel",
+   "img": "img/projets/eplace.webp",
+   "tags": "JavaScript, Socket.IO, OpenID Connect, Vite",
+   "details": [
+    [
+     "Objectif",
+     "Développer l’interface d’une toile de pixels partagée, où chacun dessine en même temps que les autres"
+    ],
+    [
+     "Rôle",
+     "Développeur front-end"
+    ],
+    [
+     "Réalisation",
+     "Connexion par OpenID Connect, affichage de la toile et mise à jour des pixels en direct par WebSocket"
+    ]
+   ]
+  },
+  {
+   "id": "yakamon",
+   "title": "Yakamon",
+   "summary": "API REST d’un jeu de capture de créatures",
+   "img": "img/projets/yakamon.webp",
+   "tags": "Java, Quarkus, API REST, PostgreSQL",
+   "details": [
+    [
+     "Objectif",
+     "Développer le back-end d’un jeu de capture de créatures"
+    ],
+    [
+     "Rôle",
+     "Développeur back-end"
+    ],
+    [
+     "Réalisation",
+     "API REST en Java avec Quarkus, organisée en couches : déplacements sur la carte, capture, équipe, inventaire et évolution"
     ]
    ]
   },
@@ -506,10 +548,6 @@
   },
   {
    "name": "Excel et VBA",
-   "icon": null
-  },
-  {
-   "name": "Power BI",
    "icon": null
   },
   {

@@ -75,10 +75,11 @@ export const JOBS = [
     org: 'Wavestone, en mission chez Renault',
     text: '',
     items: [
-      'Pilotage du déploiement d’outils d’IA d’entreprise auprès de 15 000 utilisateurs de Renault, avec un taux d’adoption de 89 %',
-      'Plus de 50 sessions de formation à l’IA générative pour la finance, l’ingénierie, l’IT et le management, souvent devant plus de 100 participants, parfois en anglais',
+      'Pilotage du déploiement d’outils d’IA d’entreprise auprès de 15 000 utilisateurs de Renault, en six vagues, avec un taux d’adoption de 89 %',
+      'Plus de 50 sessions de formation à l’IA générative pour la finance, l’ingénierie, l’IT et le management, jusqu’à 100 participants, en français et en anglais',
       'Guides internes de prompt engineering et suivi de l’adoption par tableaux de bord',
-      'Pipelines de traitement automatisés en VBA et reporting mensuel Viva Insights présenté en comité de pilotage',
+      'Traitement automatisé en VBA de plus de 10 000 lignes d’exports Viva Insights, jusque-là fait à la main, et indicateurs présentés en comités de pilotage et de direction',
+      'En parallèle, étude stratégique sur les réseaux 5G privés pour les infrastructures routières',
     ],
   },
   {
@@ -87,9 +88,10 @@ export const JOBS = [
     org: 'Saas.group, Crosstalent',
     text: '',
     items: [
-      'Spécifications fonctionnelles, priorisation du backlog et recette des évolutions',
+      'Analyse des processus, user stories et priorisation du backlog, à l’interface entre les métiers et les développeurs',
       'Nouvelle org Salesforce de démonstration, devenue la référence officielle pour les présentations commerciales et les intégrations client',
-      'Automatisation des processus RH avec Flow Builder : onboarding, gestion des statuts, attribution des accès',
+      'Environ 30 processus RH automatisés avec Flow Builder et des composants Apex : onboarding, gestion des statuts, attribution des accès',
+      'Recette : cas de test, validation en sandbox et suivi des anomalies jusqu’à la mise en production',
       'Documentation fonctionnelle et tableau de suivi pour la maintenance des livrables',
     ],
   },
@@ -105,19 +107,23 @@ export const JOBS = [
   },
 ];
 
-// Les quatre volets du profil, au même niveau
+// Les cinq volets du profil, dans l'ordre d'affichage
 export const FIELDS = [
   {
     title: 'Business analysis',
-    text: 'Recueil des besoins auprès des métiers, analyse des processus, spécifications fonctionnelles, priorisation du backlog, recette et conduite du changement.',
+    text: 'Recueil des besoins auprès des métiers, analyse des processus, spécifications fonctionnelles, priorisation du backlog et recette.',
   },
   {
     title: 'IA et automatisation',
     text: 'Cas d’usage IA identifiés avec les directions métiers, déploiement de Microsoft 365 Copilot à grande échelle, processus automatisés avec Flow Builder et VBA.',
   },
   {
+    title: 'Gestion de projet',
+    text: 'Déploiement par vagues auprès de 15 000 utilisateurs, comités de pilotage, suivi d’indicateurs, formation des équipes et conduite du changement.',
+  },
+  {
     title: 'Développement et données',
-    text: 'Python, Java, C, C++, C#, JavaScript et SQL, tableaux de bord Power BI. De quoi dialoguer avec les développeurs et construire moi-même une solution.',
+    text: 'Python, Java, C, C++, C#, JavaScript et SQL. Des applications conçues, testées et mises en ligne de bout en bout.',
   },
   {
     title: 'Réseaux, télécoms et sécurité',
@@ -132,13 +138,13 @@ export const CERTS = [
 ] as const;
 
 export const SKILL_ROWS = [
-  ['Business analysis', 'Recueil des besoins, analyse de processus, spécifications, backlog, recette, documentation, Salesforce'],
+  ['Développement', 'Python, Java, C, C++, C# et .NET, JavaScript, SQL, Bash'],
+  ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
   ['Réseaux et télécoms', 'TCP/IP, OSPF, MPLS, VPN, Cisco, Wireshark, GNS3'],
   ['Sécurité', 'EBIOS RM, PSSI, homologation, pare-feu, contrôle d’accès'],
-  ['Développement', 'Python, Java, C, C++, C#, JavaScript, SQL, Bash'],
-  ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
   ['IA générative', 'Microsoft 365 Copilot, ChatGPT, Claude, Gemini, Mistral, LangChain, n8n, Make'],
-  ['Data', 'Power BI, Excel et VBA, Viva Insights, définition d’indicateurs'],
+  ['Data', 'Excel et VBA, Viva Insights, définition d’indicateurs, Power BI (bases)'],
+  ['Business analysis', 'Recueil des besoins, analyse de processus, spécifications, backlog, recette, documentation, Salesforce'],
   ['Projet', 'Cadrage MOA et MOE, comités de pilotage, conduite du changement'],
   ['Langues', 'Français natif, anglais C1, espagnol B2'],
 ] as const;
@@ -208,14 +214,15 @@ const PARIS: Realisation = {
   url: 'https://samyinparis.vercel.app/',
   kicker: 'Application cartographique',
   title: 'Samy in Paris',
-  text: 'Un carnet d’adresses parisiennes sur une carte interactive. Le besoin de départ : trouver vite où manger, selon l’endroit, l’envie et le budget, avec des avis personnels et un statut halal indiqué seulement s’il est vérifié.',
+  text: 'Un carnet d’adresses parisiennes sur une carte interactive. Le besoin de départ : trouver vite où manger, selon l’endroit, l’envie et le budget, avec des avis personnels et toutes les boutiques d’une même enseigne.',
   points: [
-    ['Recherche par critères', 'type d’adresse, cuisine, budget, certification halal connue, statut testé ou à tester.'],
+    ['Recherche par critères', 'type d’adresse, cuisine, budget et certification halal.'],
     ['Trois façons d’explorer', 'la liste des adresses, les arrondissements, ou « Près de moi » à partir de la position GPS ou d’un point de la carte.'],
-    ['Données structurées', 'chaque fiche suit le même modèle : spécialité, prix, avis, statut halal, qui reste « inconnu » tant qu’il n’est pas vérifié.'],
+    ['Carnet personnel', 'un compte par pseudo, sans email : favoris, adresses testées ou à tester, note sur 10 et avis, retrouvés sur tous ses appareils.'],
+    ['Classement par les utilisateurs', 'le total des likes est public, et les adresses peuvent être triées par popularité.'],
     ['Pensé pour le mobile', 'thèmes clair et sombre, tirage au sort d’une adresse avec « Surprise ».'],
   ],
-  tags: ['React', 'TypeScript', 'Mapbox', 'Tailwind CSS', 'Vite', 'Géolocalisation'],
+  tags: ['React', 'TypeScript', 'Mapbox', 'Redis', 'API serverless', 'Géolocalisation'],
 };
 
 const INVESTMENT: Realisation = {
@@ -260,7 +267,55 @@ const GUILLEMIN: Realisation = {
   tags: ['Python', 'PyTorch', 'XTTS v2', 'Whisper', 'Traitement du signal', 'GPU'],
 };
 
-export const REALISATIONS = [PARIS, INVESTMENT, CHKOBA, GUILLEMIN];
+const VEILLE: Realisation = {
+  id: 'veille-japon',
+  image: '/img/projets/veille-japon.webp',
+  alt: 'Page de consultation des offres, avec des annonces d’exemple : filtres, zones géographiques et note sur 10',
+  kicker: 'Automatisation et collecte de données',
+  title: 'Bot de veille d’offres au Japon',
+  summary: 'Un bot qui lit les sites carrières toutes les deux heures, note chaque offre sur 10 et envoie les meilleures sur Telegram.',
+  text: 'Les offres IT au Japon sont dispersées sur des dizaines de sites. Ce bot les collecte, écarte celles qui ne correspondent pas aux critères, note les autres et prévient sur Telegram dès qu’une nouvelle offre intéressante paraît.',
+  pipeline: [
+    ['Collecte', 'sites carrières, job boards, emails'],
+    ['Filtrage', 'lieu, métier, langue, expérience'],
+    ['Notation', 'sur 10, selon des critères réglables'],
+    ['Alerte', 'message Telegram'],
+    ['Consultation', 'page avec recherche et filtres'],
+  ],
+  points: [
+    ['Collecte à grande échelle', 'plus de 17 000 annonces passées au crible, avec un connecteur par logiciel de recrutement.'],
+    ['Robuste', 'une source en panne n’arrête pas les autres, et une alerte non envoyée est retentée au passage suivant.'],
+    ['Autonome', 'exécution planifiée sur GitHub Actions, avec une mémoire conservée entre les passages pour éviter les doublons.'],
+    ['Données protégées', 'la page de consultation est chiffrée et s’ouvre avec un mot de passe.'],
+  ],
+  tags: ['Python', 'SQLite', 'GitHub Actions', 'API Telegram', 'IMAP', 'Web scraping', 'pytest'],
+};
+
+const MATCHER: Realisation = {
+  id: 'trade-matcher',
+  image: '/img/projets/trade-matcher.webp',
+  alt: 'Résultat d’un rapprochement sur des données d’exemple : 31 opérations rapprochées sur 40, écarts par contrepartie et par champ',
+  kicker: 'Business analysis et développement',
+  title: 'Trade Confirmation Matcher',
+  summary: 'Un outil qui compare les confirmations de trades aux opérations enregistrées et ne montre que les écarts à traiter.',
+  text: 'Après chaque opération de change, la contrepartie envoie une confirmation qu’il faut comparer à ce que la banque a enregistré. J’ai d’abord cartographié ce processus et rédigé les user stories, puis construit l’outil moi-même, pour comprendre le métier des Operations.',
+  pipeline: [
+    ['Analyse', 'processus actuel et cible'],
+    ['Spécifications', '7 user stories et leurs critères'],
+    ['Réalisation', 'moteur en C#, API web'],
+    ['Tests', 'règles, tolérances, exports'],
+    ['Mise en ligne', 'conteneur et base PostgreSQL'],
+  ],
+  points: [
+    ['Rapprochement automatique', 'contrepartie, sens, devise, montant, taux et date de valeur sont comparés pour chaque opération.'],
+    ['Tolérances réglables', 'sur le montant, le taux et la date, pour ne pas signaler de simples arrondis.'],
+    ['Écarts expliqués', 'champ en cause, notre valeur et la leur, avec un rapport à télécharger en CSV.'],
+    ['Suivi', 'taux de rapprochement, écarts par contrepartie et historique des analyses pour l’audit.'],
+  ],
+  tags: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'xUnit', 'User stories'],
+};
+
+export const REALISATIONS = [MATCHER, INVESTMENT, PARIS, VEILLE, CHKOBA, GUILLEMIN];
 
 // Outils du bandeau défilant
 export const tools = (raw.tools as {name: string; icon: string | null}[])

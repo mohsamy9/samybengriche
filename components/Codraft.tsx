@@ -1,7 +1,7 @@
 'use client';
 // Labo CODRAFT : le prompt s'écrit bloc par bloc, puis se lit assemblé.
 import {useEffect, useRef, useState} from 'react';
-import {codraft, CODRAFT_ORDER} from '@/data/content';
+import {codraft, CODRAFT_ORDER, type CodraftKey} from '@/data/content';
 
 const DOMAINS = [['finance', 'Finance'], ['rh', 'RH'], ['it', 'IT']] as const;
 type D = (typeof DOMAINS)[number][0];
@@ -15,7 +15,17 @@ export default function Codraft() {
   const total = CODRAFT_ORDER.reduce((n, {key}) => n + codraft[domain][key].length, 0);
   const c = codraft[domain];
   const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-  const prompt = `${c.role} ${c.context} Ton objectif : ${low(c.objective)} Destinataire : ${low(c.destination)} ${c.action} Format attendu : ${low(c.format)} Ton : ${low(c.tone)}`;
+  // Le prompt assemblé garde la trace de chaque bloc, pour les souligner à l'affichage
+  const parts: [CodraftKey, string][] = [
+    ['role', c.role],
+    ['context', c.context],
+    ['objective', `Ton objectif : ${low(c.objective)}`],
+    ['destination', `Destinataire : ${low(c.destination)}`],
+    ['action', c.action],
+    ['format', `Format attendu : ${low(c.format)}`],
+    ['tone', `Ton : ${low(c.tone)}`],
+  ];
+  const prompt = parts.map(([, text]) => text).join(' ');
 
   const play = () => setShown(matchMedia('(prefers-reduced-motion: reduce)').matches ? Infinity : 0);
   useEffect(() => {
@@ -58,7 +68,14 @@ export default function Codraft() {
         </div>
       </div>
       {whole ? (
-        <p className="lab-prompt" aria-live="polite">{prompt}</p>
+        <p className="lab-prompt" aria-live="polite">
+          {parts.map(([key, text]) => (
+            <span key={key} className={`seg seg-${key}`}>
+              <b>{CODRAFT_ORDER.find((o) => o.key === key)!.label}</b>
+              <span>{text}</span>{' '}
+            </span>
+          ))}
+        </p>
       ) : (
         <dl className="lab-lines">
           {CODRAFT_ORDER.map(({key, letter, label}) => {
