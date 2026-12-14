@@ -1,9 +1,10 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 
-const fmt = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
+// L'espace insécable garde le nombre sur une seule ligne
+const fmt = (n: number, lang: string) => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US').replace(/\s/g, '\u00a0');
 
-export default function Counter({to, suffix = ''}: {to: number; suffix?: string}) {
+export default function Counter({to, suffix = '', lang}: {to: number; suffix?: string; lang: string}) {
   const ref = useRef<HTMLSpanElement>(null);
   const [v, setV] = useState(to);
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function Counter({to, suffix = ''}: {to: number; suffix?: string}
   }, [to]);
   return (
     <span ref={ref} className="counter">
-      {fmt(v)}
+      {fmt(v, lang)}
       {suffix}
     </span>
   );

@@ -1,23 +1,11 @@
+// Version française du site
 import raw from './data.json';
+import {LEGAL} from './legal';
+import type {Content, Job, Project, Realisation, Stage} from './types';
 
-// Contenu du site : ancien site de conseil + portfolio (ROCS STUDIO, réalisations)
+const codraft = raw.codraft as Content['codraft']['examples'];
 
-export type Project = {
-  id: string;
-  title: string;
-  summary: string;
-  img: string;
-  tags: string;
-  details: [string, string][];
-};
-export type CodraftKey = 'context' | 'objective' | 'destination' | 'role' | 'action' | 'format' | 'tone';
-
-export const projects = (raw.projects as Project[]).map((p) => ({...p, img: '/' + p.img}));
-// Projets montrés en images, dans cet ordre ; les autres passent en liste
-export const FEATURED_IDS = ['zoglu', 'pms', 'ero', 'ping', '42sh'];
-export const codraft = raw.codraft as Record<'finance' | 'rh' | 'it', Record<CodraftKey, string>>;
-
-export const CODRAFT_ORDER: {key: CodraftKey; letter: string; label: string}[] = [
+const CODRAFT_ORDER: Content['codraft']['order'] = [
   {key: 'context', letter: 'C', label: 'Contexte'},
   {key: 'objective', letter: 'O', label: 'Objectif'},
   {key: 'destination', letter: 'D', label: 'Destination'},
@@ -27,8 +15,7 @@ export const CODRAFT_ORDER: {key: CodraftKey; letter: string; label: string}[] =
   {key: 'tone', letter: 'T', label: 'Tonalité'},
 ];
 
-
-export const STAGES = [
+const STAGES: Stage[] = [
   {
     title: 'Diagnostic et stratégie',
     text: 'Maturité de l’organisation, besoins des directions métier, cas d’usage priorisés selon leur valeur et leur faisabilité.',
@@ -61,13 +48,13 @@ export const STAGES = [
   },
 ];
 
-export const JOBS = [
+const JOBS: Job[] = [
   {
     date: 'Depuis 2026',
     title: 'Cofondateur et CTO',
     org: 'ROCS STUDIO, Paris',
     text: 'Studio de production photo et vidéo cofondé à cinq. Je choisis et déploie nos outils numériques, du site web à l’IA générative intégrée dans la chaîne de production.',
-    items: [] as string[],
+    items: [],
   },
   {
     date: '2025 à 2026',
@@ -108,7 +95,7 @@ export const JOBS = [
 ];
 
 // Les cinq volets du profil, dans l'ordre d'affichage
-export const FIELDS = [
+const FIELDS = [
   {
     title: 'Business analysis',
     text: 'Recueil des besoins auprès des métiers, analyse des processus, spécifications fonctionnelles, priorisation du backlog et recette.',
@@ -129,15 +116,15 @@ export const FIELDS = [
     title: 'Réseaux, télécoms et sécurité',
     text: 'Architecture réseau, analyse de risques EBIOS RM, politique de sécurité (PSSI), homologation. Certifications Cisco CCNA 1, 2 et 3.',
   },
-] as const;
+];
 
-export const CERTS = [
+const CERTS: [string, string, string][] = [
   ['CCNA 1', 'Réseaux', 'https://www.credly.com/badges/642d79d5-5fc1-4b8b-9429-f02ad479b5db'],
   ['CCNA 2', 'Routage', 'https://www.credly.com/badges/a67e4d8b-a920-4ff4-9cd8-b7f8f8821a82'],
   ['CCNA 3', 'Réseaux d’entreprise et sécurité', 'https://www.credly.com/badges/92406dc4-2ab3-41dc-a926-23779228c003'],
-] as const;
+];
 
-export const SKILL_ROWS = [
+const SKILL_ROWS: [string, string][] = [
   ['Développement', 'Python, Java, C, C++, C# et .NET, JavaScript, SQL, Bash'],
   ['Systèmes et cloud', 'Linux, Docker, Git, Azure, AWS, PostgreSQL, MongoDB'],
   ['Réseaux et télécoms', 'TCP/IP, OSPF, MPLS, VPN, Cisco, Wireshark, GNS3'],
@@ -147,45 +134,19 @@ export const SKILL_ROWS = [
   ['Business analysis', 'Recueil des besoins, analyse de processus, spécifications, backlog, recette, documentation, Salesforce'],
   ['Projet', 'Cadrage MOA et MOE, comités de pilotage, conduite du changement'],
   ['Langues', 'Français natif, anglais C1, espagnol B2'],
-] as const;
+];
 
-export const LINKEDIN = 'https://www.linkedin.com/in/samy-bengriche-63324a268/';
-
-export const EMAIL = 'msbengriche@gmail.com';
-export const PHONE = '+33 6 15 21 03 00';
-export const SITE_URL = 'https://samybengriche.vercel.app';
-
-export const ROCS = {
-  url: 'https://www.rocs-studio.fr/',
-  role: 'Cofondateur et CTO',
-  since: '2026',
+const ROCS: Pick<Content['rocs'], 'role' | 'pitch' | 'points'> = {
+  role: 'Cofondateur et CTO depuis 2026',
   pitch: 'Studio de production photo et vidéo à Paris, « de l’écriture à l’image finale ». Cofondé à cinq et mené en parallèle de mon activité.',
   points: [
     ['Lancement', 'Une dizaine de shootings réalisés pour des événements, des créateurs de contenu et des restaurants.'],
     ['Rôle de CTO', 'Choix et déploiement des outils numériques de production, site web du studio et intégration de l’IA générative dans la chaîne de production.'],
     ['En marque blanche', 'Renfort des agences événementielles et de communication, avec une sélection livrée sous 24 à 48 h.'],
   ],
-  offer: ['Film', 'Documentaire et branded', 'Événement', 'Photographie'],
 };
 
 // Réalisations : une entrée par carte, dans l'ordre d'affichage (REALISATIONS, plus bas)
-export type Realisation = {
-  id: string;
-  kicker: string;
-  title: string;
-  summary: string; // une phrase, sur la carte
-  text: string; // présentation complète, dans la fenêtre de détail
-  points: [string, string][];
-  tags: string[];
-  url?: string;
-  cta?: string;
-  code?: string;
-  image?: string;
-  alt?: string;
-  audio?: string;
-  pipeline?: [string, string][];
-};
-
 const CHKOBA: Realisation = {
   id: 'chkoba',
   summary: 'Le jeu de cartes traditionnel, jouable entre amis depuis le navigateur, avec chat et salon vocal.',
@@ -274,21 +235,22 @@ const VEILLE: Realisation = {
   kicker: 'Automatisation et collecte de données',
   title: 'Bot de veille d’offres au Japon',
   summary: 'Un bot qui lit les sites carrières toutes les deux heures, note chaque offre sur 10 et envoie les meilleures sur Telegram.',
-  text: 'Les offres IT au Japon sont dispersées sur des dizaines de sites. Ce bot les collecte, écarte celles qui ne correspondent pas aux critères, note les autres et prévient sur Telegram dès qu’une nouvelle offre intéressante paraît.',
+  text: 'Chercher un poste à l’autre bout du monde, c’est surveiller des centaines de pages, en français, en anglais et en japonais. J’ai construit un bot qui le fait à ma place : toutes les deux heures, il parcourt plus de 130 sources, lit les nouvelles annonces, élimine celles qui ne me correspondent pas et ne me signale que les meilleures.',
   pipeline: [
-    ['Collecte', 'sites carrières, job boards, emails'],
-    ['Filtrage', 'lieu, métier, langue, expérience'],
-    ['Notation', 'sur 10, selon des critères réglables'],
-    ['Alerte', 'message Telegram'],
-    ['Consultation', 'page avec recherche et filtres'],
+    ['Collecte', 'plus de 130 sources'],
+    ['Lecture', 'langue, visa, expérience'],
+    ['Filtrage', '1 annonce gardée sur 80'],
+    ['Notation', 'sur 10, selon mes critères'],
+    ['Alerte', 'directement sur mon téléphone'],
   ],
   points: [
-    ['Collecte à grande échelle', 'plus de 17 000 annonces passées au crible, avec un connecteur par logiciel de recrutement.'],
-    ['Robuste', 'une source en panne n’arrête pas les autres, et une alerte non envoyée est retentée au passage suivant.'],
-    ['Autonome', 'exécution planifiée sur GitHub Actions, avec une mémoire conservée entre les passages pour éviter les doublons.'],
-    ['Données protégées', 'la page de consultation est chiffrée et s’ouvre avec un mot de passe.'],
+    ['Il lit vraiment les annonces', 'niveau de japonais exigé, visa, années d’expérience : l’information est extraite du texte, même quand le titre ne dit rien.'],
+    ['Il s’adapte à chaque site', 'une quinzaine de connecteurs pour les logiciels de recrutement des grands groupes, plus les job boards et les alertes par email.'],
+    ['Il ne dort jamais et n’oublie rien', 'il tourne seul dans le cloud, se souvient de chaque annonce et n’envoie jamais deux fois la même.'],
+    ['Il encaisse les pannes', 'un site qui tombe n’arrête pas les autres, et une alerte qui échoue repart au passage suivant.'],
+    ['Il garde mes données pour moi', 'les résultats sont consultables en ligne, sur une page chiffrée avec recherche et filtres.'],
   ],
-  tags: ['Python', 'SQLite', 'GitHub Actions', 'API Telegram', 'IMAP', 'Web scraping', 'pytest'],
+  tags: ['Python', 'SQLite', 'GitHub Actions', 'Web scraping', 'API REST', 'Chiffrement AES', 'pytest'],
 };
 
 const MATCHER: Realisation = {
@@ -317,9 +279,121 @@ const MATCHER: Realisation = {
   tags: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'WebAssembly', 'Docker', 'xUnit', 'User stories'],
 };
 
-export const REALISATIONS = [PARIS, VEILLE, GUILLEMIN, MATCHER, CHKOBA, INVESTMENT];
+const REALISATIONS = [PARIS, VEILLE, GUILLEMIN, MATCHER, CHKOBA, INVESTMENT];
 
-// Outils du bandeau défilant
-export const tools = (raw.tools as {name: string; icon: string | null}[])
-  .filter((t) => t.icon)
-  .map((t) => ({name: t.name, icon: '/' + t.icon}));
+const fr: Content = {
+  lang: 'fr',
+  home: '/fr',
+  meta: {
+    title: 'Samy Bengriche, ingénieur et Business Analyst',
+    description:
+      'Ingénieur diplômé de l’EPITA et Business Analyst. Développement, réseaux, sécurité, automatisation, recueil des besoins et gestion de projet. Déploiement de l’IA générative auprès de 15 000 utilisateurs de Renault, cofondateur de ROCS STUDIO.',
+    ogDescription: 'Développement, réseaux, sécurité, IA générative et business analysis : parcours, réalisations et projets.',
+    locale: 'fr_FR',
+  },
+  skip: 'Aller au contenu',
+  nav: {
+    links: [['#profile', 'Profil'], ['#ai', 'IA chez Renault'], ['#career', 'Parcours'], ['#rocs', 'ROCS STUDIO'], ['#work', 'Réalisations'], ['#projects', 'Projets']],
+    cta: 'Me contacter',
+    sections: 'Sections',
+    top: 'Samy Bengriche, retour en haut',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+    theme: 'Changer de thème, clair ou sombre',
+    other: {lang: 'en', href: '/', short: 'EN', label: 'View this site in English'},
+  },
+  hero: {
+    lines: ['Ingénieur', 'et Business', 'Analyst'],
+    text: 'Samy Bengriche, ingénieur diplômé de l’EPITA. Je traduis les besoins des métiers en solutions concrètes : IA générative déployée chez Renault, processus RH automatisés sur Salesforce chez Crosstalent, outils numériques de ROCS STUDIO.',
+    contact: 'Me contacter',
+    work: 'Voir les réalisations',
+  },
+  marquee: 'Mon parcours',
+  profile: {title: 'Technique et opérationnel', fields: FIELDS},
+  renault: {
+    title: 'L’IA générative déployée chez Renault',
+    text: 'Avec Wavestone, j’ai fait entrer les outils d’IA dans le quotidien des directions métiers : déploiement par vagues, formations en français et en anglais, suivi présenté en comité de pilotage.',
+    figures: ['utilisateurs concernés', 'taux d’adoption', 'sessions de formation animées'],
+    percent: ' %',
+    stepsTitle: 'Ma démarche en six étapes',
+    stages: STAGES,
+    deliverables: 'Livrables :',
+  },
+  codraft: {
+    title: 'La méthode CODRAFT',
+    text: 'Sept blocs pour écrire un prompt fiable et réutilisable. C’est la méthode que j’enseigne en formation : choisissez un métier et regardez le prompt se construire.',
+    order: CODRAFT_ORDER,
+    domains: [['finance', 'Finance'], ['rh', 'RH'], ['it', 'IT']],
+    examples: codraft,
+    lead: {objective: 'Ton objectif : ', destination: 'Destinataire : ', format: 'Format attendu : ', tone: 'Ton : '},
+    group: 'Exemple par métier',
+    whole: 'Voir le prompt assemblé',
+    blocks: 'Voir les sept blocs',
+    copy: 'Copier',
+    copied: 'Copié',
+  },
+  career: {
+    title: 'Parcours',
+    photo: 'Samy en randonnée, de dos, bras ouverts face à une vallée de montagne',
+    jobs: JOBS,
+    degree: {
+      date: 'Diplômé en 2025',
+      title: 'Diplôme d’ingénieur',
+      org: 'EPITA, majeure réseaux, télécoms et sécurité',
+      text: 'Architecture réseau, analyse de risques (EBIOS RM), PSSI et homologation de sécurité.',
+    },
+    certs: CERTS,
+    prep: {date: '2020 à 2022', title: 'Classe préparatoire PTSI/PT', org: 'Lycée Langevin-Wallon'},
+  },
+  rocs: {...ROCS, cta: 'Visiter rocs-studio.fr', alt: 'Page d’accueil du site de ROCS STUDIO : « L’image qui vous ressemble »'},
+  works: {
+    title: 'Réalisations à la une',
+    text: 'Six projets personnels conçus et menés de bout en bout, de l’idée à la mise en service.',
+    list: REALISATIONS,
+    ui: {open: 'Ouvrir', details: 'Détails', detailsOf: 'Détails de', steps: 'Étapes du projet', code: 'Code sur GitHub', close: 'Fermer', caption: 'Extrait généré : les premières pages de', book: 'Voyage au bout de la nuit', colon: ' :'},
+    voice: {play: 'Écouter l’extrait', pause: 'Mettre en pause', position: 'Position dans l’extrait', of: 'sur'},
+  },
+  school: {
+    title: 'Projets EPITA',
+    projects: (raw.projects as Project[]).map((p) => ({...p, img: '/' + p.img})),
+    ui: {more: 'Voir les {n} autres projets', less: 'Réduire la liste', tech: 'Technologies', visual: 'Visuel du projet', close: 'Fermer'},
+  },
+  skills: {title: 'Compétences', rows: SKILL_ROWS, tools: 'Outils'},
+  contact: {
+    title: 'Un poste, une mission, un projet ?',
+    text: 'Écrivez-moi, je réponds sous 48 heures.',
+    form: {
+      name: 'Nom',
+      email: 'E-mail',
+      company: 'Entreprise (facultatif)',
+      message: 'Message',
+      consent: 'J’accepte que mes informations servent à me recontacter',
+      privacy: 'confidentialité',
+      send: 'Envoyer le message',
+      sending: 'Envoi…',
+      ok: 'Message reçu. Je vous réponds sous 48 heures.',
+      check: 'Vérifiez les champs signalés',
+      fallback: 'Écrivez-moi directement à',
+      errors: {
+        name: 'Indiquez votre nom',
+        email: 'Adresse e-mail invalide',
+        message: 'Quelques mots de plus, s’il vous plaît',
+        consent: 'Votre accord est nécessaire pour vous répondre',
+      },
+      api: {
+        invalid: 'Requête invalide',
+        limited: 'Trop de messages, réessayez dans quelques minutes',
+        incomplete: 'Champs incomplets',
+        unavailable: 'Le service d’envoi ne répond pas',
+        unknown: 'Envoi impossible',
+      },
+    },
+  },
+  footer: {privacy: 'Confidentialité', privacyHref: '/fr/confidentialite', terms: 'CGU', termsHref: '/fr/cgu'},
+  plain: {back: 'Retour au site'},
+  notFound: {title: 'Cette page est introuvable', text: 'Elle a peut-être été déplacée ou supprimée.', back: 'Retour à l’accueil'},
+  thanks: {title: 'Message envoyé', text: 'Merci, je vous réponds sous 48 heures.', back: 'Retour à l’accueil'},
+  legal: {privacyTitle: 'Politique de confidentialité', termsTitle: 'Conditions générales d’utilisation', ...LEGAL},
+};
+
+export default fr;

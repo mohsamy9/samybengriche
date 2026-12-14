@@ -1,29 +1,26 @@
 'use client';
 // Labo CODRAFT : le prompt s'écrit bloc par bloc, puis se lit assemblé.
 import {useEffect, useRef, useState} from 'react';
-import {codraft, CODRAFT_ORDER, type CodraftKey} from '@/data/content';
+import type {CodraftKey, CodraftText, Domain} from '@/data/types';
 
-const DOMAINS = [['finance', 'Finance'], ['rh', 'RH'], ['it', 'IT']] as const;
-type D = (typeof DOMAINS)[number][0];
-
-export default function Codraft() {
-  const [domain, setDomain] = useState<D>('finance');
+export default function Codraft({t}: {t: CodraftText}) {
+  const [domain, setDomain] = useState<Domain>('finance');
   const [whole, setWhole] = useState(false);
   const [shown, setShown] = useState(Infinity);
   const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const total = CODRAFT_ORDER.reduce((n, {key}) => n + codraft[domain][key].length, 0);
-  const c = codraft[domain];
+  const total = t.order.reduce((n, {key}) => n + t.examples[domain][key].length, 0);
+  const c = t.examples[domain];
   const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   // Le prompt assemblé garde la trace de chaque bloc, pour les souligner à l'affichage
   const parts: [CodraftKey, string][] = [
     ['role', c.role],
     ['context', c.context],
-    ['objective', `Ton objectif : ${low(c.objective)}`],
-    ['destination', `Destinataire : ${low(c.destination)}`],
+    ['objective', t.lead.objective + low(c.objective)],
+    ['destination', t.lead.destination + low(c.destination)],
     ['action', c.action],
-    ['format', `Format attendu : ${low(c.format)}`],
-    ['tone', `Ton : ${low(c.tone)}`],
+    ['format', t.lead.format + low(c.format)],
+    ['tone', t.lead.tone + low(c.tone)],
   ];
   const prompt = parts.map(([, text]) => text).join(' ');
 
@@ -55,31 +52,31 @@ export default function Codraft() {
   return (
     <div className="lab" ref={box}>
       <div className="lab-bar">
-        <div role="group" aria-label="Exemple par métier" className="lab-tabs">
-          {DOMAINS.map(([k, label]) => (
+        <div role="group" aria-label={t.group} className="lab-tabs">
+          {t.domains.map(([k, label]) => (
             <button key={k} type="button" aria-pressed={domain === k} onClick={() => { setDomain(k); play(); }}>{label}</button>
           ))}
         </div>
         <div className="lab-actions">
           <button type="button" className="lab-whole" aria-pressed={whole} onClick={() => setWhole((w) => !w)}>
-            {whole ? 'Voir les sept blocs' : 'Voir le prompt assemblé'}
+            {whole ? t.blocks : t.whole}
           </button>
-          <button type="button" className="lab-copy" onClick={copy}>{copied ? 'Copié' : 'Copier'}</button>
+          <button type="button" className="lab-copy" onClick={copy}>{copied ? t.copied : t.copy}</button>
         </div>
       </div>
       {whole ? (
         <p className="lab-prompt" aria-live="polite">
           {parts.map(([key, text]) => (
             <span key={key} className={`seg seg-${key}`}>
-              <b>{CODRAFT_ORDER.find((o) => o.key === key)!.label}</b>
+              <b>{t.order.find((o) => o.key === key)!.label}</b>
               <span>{text}</span>{' '}
             </span>
           ))}
         </p>
       ) : (
         <dl className="lab-lines">
-          {CODRAFT_ORDER.map(({key, letter, label}) => {
-            const text = codraft[domain][key];
+          {t.order.map(({key, letter, label}) => {
+            const text = t.examples[domain][key];
             const n = Math.max(0, Math.min(text.length, left));
             left -= text.length;
             return (

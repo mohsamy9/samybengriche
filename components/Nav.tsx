@@ -1,17 +1,10 @@
 'use client';
 import {useEffect, useState} from 'react';
 import Image from 'next/image';
+import Switches from '@/components/Switches';
+import type {NavText} from '@/data/types';
 
-const LINKS = [
-  ['#profil', 'Profil'],
-  ['#ia', 'IA chez Renault'],
-  ['#parcours', 'Parcours'],
-  ['#rocs', 'ROCS STUDIO'],
-  ['#realisations', 'Réalisations'],
-  ['#projets', 'Projets'],
-];
-
-export default function Nav() {
+export default function Nav({t}: {t: NavText}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -28,15 +21,15 @@ export default function Nav() {
   }, [open]);
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
-      <a className="brand" href="#top" aria-label="Samy Bengriche, retour en haut">
+      <a className="brand" href="#top" aria-label={t.top}>
         <span className="brand-mark">
           <Image src="/img/logo.webp" alt="" width={40} height={40} priority />
         </span>
         <span className="brand-name">Samy Bengriche</span>
       </a>
-      <nav aria-label="Sections" id="menu">
+      <nav aria-label={t.sections} id="menu">
         <ul>
-          {LINKS.map(([href, label], i) => (
+          {t.links.map(([href, label], i) => (
             <li key={href} style={{'--i': i} as React.CSSProperties}>
               <a href={href} onClick={() => setOpen(false)}>
                 {label}
@@ -45,8 +38,9 @@ export default function Nav() {
           ))}
         </ul>
       </nav>
+      <Switches other={t.other} theme={t.theme} />
       <a className="pill pill-hot nav-cta" href="#contact">
-        Me contacter
+        {t.cta}
       </a>
       <button
         className="menu-btn"
@@ -54,7 +48,7 @@ export default function Nav() {
         aria-controls="menu"
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="sr-only">{open ? 'Fermer le menu' : 'Ouvrir le menu'}</span>
+        <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
         <span aria-hidden="true" className="menu-bars" />
       </button>
     </header>

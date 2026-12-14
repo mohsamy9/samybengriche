@@ -6,7 +6,7 @@ import {useEffect, useRef} from 'react';
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `
 precision highp float;
-uniform vec2 r,m;uniform float t,dim;
+uniform vec2 r,m;uniform float t,dim,lite,soft;
 float wave(vec2 u){
   float T=t*.32;
   float w=.11*sin(u.y*2.7+T+u.x*1.2)+.055*sin(u.y*5.1-T*1.4+u.x*2.9)+.03*sin(u.y*9.-T*.8-u.x*4.);
@@ -34,10 +34,18 @@ void main(){
   vec3 col=mix(black,blue,stripe);
   vec2 q=gl_FragCoord.xy/r;
   col*=1.-dim*(1.-smoothstep(.15,.8,q.x+q.y*.25));
+  if(lite>.5){
+    vec3 white=vec3(.94,.955,.985)*(.7+.36*diff)+vec3(1.)*spec*.12;
+    col=mix(white,vec3(0.,0.,1.)*(.5+.6*diff)+vec3(.55,.55,1.)*spec*.4,stripe);
+    // Le tissu pâlit sous le texte : à gauche sur écran large, en bas sur téléphone
+    float k=r.x>r.y?smoothstep(.5,1.02,q.x+q.y*.12):smoothstep(.62,.95,q.y);
+    if(soft>.5&&r.x<=r.y)k=0.;
+    col=mix(vec3(1.),col,.07+.93*k);
+  }
   gl_FragColor=vec4(col,1.);
 }`;
 
-export default function Silk({className, dim = 0.5}: {className?: string; dim?: number}) {
+export default function Silk({className, dim = 0.5, soft = false}: {className?: string; dim?: number; soft?: boolean}) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!;
@@ -61,6 +69,9 @@ export default function Silk({className, dim = 0.5}: {className?: string; dim?: 
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const [uR, uT, uM] = [u('r'), u('t'), u('m')];
     gl.uniform1f(u('dim'), dim);
+    gl.uniform1f(u('soft'), soft ? 1 : 0);
+    const theme = () => gl.uniform1f(u('lite'), document.documentElement.dataset.theme === 'light' ? 1 : 0);
+    theme();
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ptr = {x: -2, y: 0.5, tx: -2, ty: 0.5};
@@ -92,7 +103,15 @@ export default function Silk({className, dim = 0.5}: {className?: string; dim?: 
     };
     const ro = new ResizeObserver(size);
     ro.observe(c);
-    if (still) return () => ro.disconnect();
+    const mo = new MutationObserver(() => {
+      theme();
+      draw(performance.now());
+    });
+    mo.observe(document.documentElement, {attributeFilter: ['data-theme']});
+    if (still) return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting) raf = requestAnimationFrame(loop);
@@ -103,8 +122,9 @@ export default function Silk({className, dim = 0.5}: {className?: string; dim?: 
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      mo.disconnect();
       removeEventListener('pointermove', move);
     };
-  }, [dim]);
+  }, [dim, soft]);
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }

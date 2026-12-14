@@ -1,5 +1,6 @@
 // Reçoit le formulaire de contact, le valide, filtre les robots et le transmet
 // à Formspree, qui l'envoie par e-mail. L'adresse Formspree reste côté serveur.
+// Les erreurs sont des codes : le formulaire les affiche dans la langue de la page.
 import {NextResponse} from 'next/server';
 
 const FORMSPREE = process.env.FORMSPREE_ENDPOINT ?? 'https://formspree.io/f/mgaongkb';
@@ -20,18 +21,18 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({error: 'Requête invalide'}, {status: 400});
+    return NextResponse.json({error: 'invalid'}, {status: 400});
   }
   if (body._gotcha) return NextResponse.json({ok: true});
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
-  if (limited(ip)) return NextResponse.json({error: 'Trop de messages, réessayez dans quelques minutes'}, {status: 429});
+  if (limited(ip)) return NextResponse.json({error: 'limited'}, {status: 429});
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
   const company = clean(body.company, 160);
   const message = clean(body.message, 5000);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10 || !body.consent) {
-    return NextResponse.json({error: 'Champs incomplets'}, {status: 422});
+    return NextResponse.json({error: 'incomplete'}, {status: 422});
   }
 
   const r = await fetch(FORMSPREE, {
@@ -46,6 +47,6 @@ export async function POST(req: Request) {
       _subject: `Nouveau message de ${name}${company ? ` (${company})` : ''}`,
     }),
   }).catch(() => null);
-  if (!r || !r.ok) return NextResponse.json({error: 'Le service d’envoi ne répond pas'}, {status: 502});
+  if (!r || !r.ok) return NextResponse.json({error: 'unavailable'}, {status: 502});
   return NextResponse.json({ok: true});
 }

@@ -1,10 +1,12 @@
 'use client';
 // Formulaire envoyé à l'API du site (/api/contact), qui valide et transmet.
 import {useState} from 'react';
+import {EMAIL} from '@/data/contact';
+import type {ContactText} from '@/data/types';
 
 type State = {kind: 'idle' | 'sending' | 'ok' | 'error'; msg?: string};
 
-export default function Contact() {
+export default function Contact({t, privacyHref}: {t: ContactText; privacyHref: string}) {
   const [st, setSt] = useState<State>({kind: 'idle'});
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -13,13 +15,13 @@ export default function Contact() {
     const f = new FormData(e.currentTarget);
     const data = Object.fromEntries(f.entries()) as Record<string, string>;
     const err: Record<string, string> = {};
-    if (!data.name?.trim()) err.name = 'Indiquez votre nom';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) err.email = 'Adresse e-mail invalide';
-    if ((data.message ?? '').trim().length < 10) err.message = 'Quelques mots de plus, s’il vous plaît';
-    if (!data.consent) err.consent = 'Votre accord est nécessaire pour vous répondre';
+    if (!data.name?.trim()) err.name = t.errors.name;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) err.email = t.errors.email;
+    if ((data.message ?? '').trim().length < 10) err.message = t.errors.message;
+    if (!data.consent) err.consent = t.errors.consent;
     setErrors(err);
     if (Object.keys(err).length) {
-      setSt({kind: 'error', msg: 'Vérifiez les champs signalés'});
+      setSt({kind: 'error', msg: t.check});
       return;
     }
     setSt({kind: 'sending'});
@@ -30,11 +32,11 @@ export default function Contact() {
         body: JSON.stringify(data),
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || 'Envoi impossible');
+      if (!r.ok) throw new Error(t.api[j.error] ?? t.api.unknown);
       (e.target as HTMLFormElement).reset();
-      setSt({kind: 'ok', msg: 'Message reçu. Je vous réponds sous 48 heures.'});
+      setSt({kind: 'ok', msg: t.ok});
     } catch (x) {
-      setSt({kind: 'error', msg: `${(x as Error).message}. Écrivez-moi directement à msbengriche@gmail.com`});
+      setSt({kind: 'error', msg: `${x instanceof TypeError ? t.api.unknown : (x as Error).message}. ${t.fallback} ${EMAIL}`});
     }
   };
 
@@ -48,25 +50,25 @@ export default function Contact() {
 
   return (
     <form className="form" onSubmit={submit} noValidate>
-      {field('name', 'Nom', {autoComplete: 'name'})}
-      {field('email', 'E-mail', {type: 'email', autoComplete: 'email'})}
-      {field('company', 'Entreprise (facultatif)', {autoComplete: 'organization'})}
+      {field('name', t.name, {autoComplete: 'name'})}
+      {field('email', t.email, {type: 'email', autoComplete: 'email'})}
+      {field('company', t.company, {autoComplete: 'organization'})}
       <div className={`field${errors.message ? ' has-error' : ''}`}>
         <textarea id="message" name="message" rows={4} placeholder=" " aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-err' : undefined} />
-        <label htmlFor="message">Message</label>
+        <label htmlFor="message">{t.message}</label>
         {errors.message && <span id="message-err" className="field-err">{errors.message}</span>}
       </div>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
       <label className={`check${errors.consent ? ' has-error' : ''}`}>
         <input type="checkbox" name="consent" value="oui" />
         <span>
-          J’accepte que mes informations servent à me recontacter (<a href="/confidentialite">confidentialité</a>)
+          {t.consent} (<a href={privacyHref}>{t.privacy}</a>)
         </span>
       </label>
       {errors.consent && <span className="field-err">{errors.consent}</span>}
       <div className="form-foot">
         <button className="pill pill-hot pill-lg" disabled={st.kind === 'sending'}>
-          {st.kind === 'sending' ? 'Envoi…' : 'Envoyer le message'}
+          {st.kind === 'sending' ? t.sending : t.send}
         </button>
         <p className={`form-status is-${st.kind}`} role="status" aria-live="polite">
           {st.msg}
