@@ -232,9 +232,9 @@ const INVESTMENT: Realisation = {
   cta: 'Tester les hypothèses',
   image: '/img/projets/investment-case.webp',
   alt: 'Tableau de bord d’un investissement : curseurs d’hypothèses, VAN, TRI et graphique des flux de trésorerie sur dix ans',
-  kicker: 'Analyse financière et aide à la décision',
+  kicker: 'Simulation et aide à la décision',
   title: 'Investment Case Analyzer',
-  summary: 'Un business case télécom sur dix ans, dont chaque hypothèse se teste en direct : VAN, TRI, risques.',
+  summary: 'Un modèle Excel transformé en application web : chaque hypothèse se teste en direct, avec 10 000 scénarios simulés.',
   text: 'Un business case construit sous Excel pendant mes études, un opérateur télécom qui investit dans un commutateur à l’étranger, transformé en moteur de calcul et en tableau de bord. La question de départ : à quel point la décision d’investir dépend-elle des hypothèses ?',
   points: [
     ['Modèle fiable', 'les résultats du classeur d’origine sont reproduits au centime près et vérifiés par des tests automatisés. Le passage au code a révélé deux erreurs dans le fichier Excel.'],
@@ -242,7 +242,7 @@ const INVESTMENT: Realisation = {
     ['Conclusion pour le décideur', 'le prix est le risque principal : 6 % sous le plan suffisent à annuler la VAN, contre environ 21 % pour le trafic.'],
     ['Sans serveur', 'le moteur en C# s’exécute directement dans le navigateur grâce à WebAssembly.'],
   ],
-  tags: ['Business case', 'Finance', 'C#', '.NET 8', 'WebAssembly', 'Monte Carlo', 'xUnit'],
+  tags: ['C#', '.NET 8', 'WebAssembly', 'Simulation', 'Monte Carlo', 'xUnit'],
 };
 
 const GUILLEMIN: Realisation = {
@@ -293,18 +293,20 @@ const VEILLE: Realisation = {
 
 const MATCHER: Realisation = {
   id: 'trade-matcher',
+  url: 'https://trade-matcher-demo.vercel.app/',
+  cta: 'Essayer la démo',
   image: '/img/projets/trade-matcher.webp',
   alt: 'Résultat d’un rapprochement sur des données d’exemple : 31 opérations rapprochées sur 40, écarts par contrepartie et par champ',
   kicker: 'Business analysis et développement',
   title: 'Trade Confirmation Matcher',
-  summary: 'Un outil qui compare les confirmations de trades aux opérations enregistrées et ne montre que les écarts à traiter.',
+  summary: 'Un outil qui compare deux fichiers d’opérations, repère les écarts et les explique, de l’analyse du besoin à la mise en ligne.',
   text: 'Après chaque opération de change, la contrepartie envoie une confirmation qu’il faut comparer à ce que la banque a enregistré. J’ai d’abord cartographié ce processus et rédigé les user stories, puis construit l’outil moi-même, pour comprendre le métier des Operations.',
   pipeline: [
     ['Analyse', 'processus actuel et cible'],
     ['Spécifications', '7 user stories et leurs critères'],
     ['Réalisation', 'moteur en C#, API web'],
     ['Tests', 'règles, tolérances, exports'],
-    ['Mise en ligne', 'conteneur et base PostgreSQL'],
+    ['Mise en ligne', 'application et démo publique'],
   ],
   points: [
     ['Rapprochement automatique', 'contrepartie, sens, devise, montant, taux et date de valeur sont comparés pour chaque opération.'],
@@ -312,10 +314,10 @@ const MATCHER: Realisation = {
     ['Écarts expliqués', 'champ en cause, notre valeur et la leur, avec un rapport à télécharger en CSV.'],
     ['Suivi', 'taux de rapprochement, écarts par contrepartie et historique des analyses pour l’audit.'],
   ],
-  tags: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'xUnit', 'User stories'],
+  tags: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'WebAssembly', 'Docker', 'xUnit', 'User stories'],
 };
 
-export const REALISATIONS = [MATCHER, INVESTMENT, PARIS, VEILLE, CHKOBA, GUILLEMIN];
+export const REALISATIONS = [PARIS, VEILLE, GUILLEMIN, MATCHER, CHKOBA, INVESTMENT];
 
 // Outils du bandeau défilant
 export const tools = (raw.tools as {name: string; icon: string | null}[])
