@@ -1,6 +1,0 @@
-# Ce fichier fait échouer exprès l'ancien déploiement de GitHub Pages
-# (« pages build and deployment », construit avec Jekyll depuis la branche),
-# pour qu'il ne publie jamais à la place du workflow deploy.yml.
-# Le site est construit par .github/workflows/deploy.yml, qui n'utilise pas
-# Jekyll et ne lit pas ce fichier. Ne pas le corriger ni ajouter de .nojekyll.
-ancien_deploiement: [desactive
