@@ -334,7 +334,7 @@ const en: Content = {
   works: {
     title: 'Featured work',
     text: 'Six personal projects designed and delivered end to end, from idea to release.',
-    list: [PARIS, VEILLE, GUILLEMIN, MATCHER, CHKOBA, INVESTMENT],
+    list: [PARIS, GUILLEMIN, VEILLE, CHKOBA, MATCHER, INVESTMENT],
     ui: {open: 'Open', details: 'Details', detailsOf: 'Details of', steps: 'Project steps', code: 'Code on GitHub', close: 'Close', caption: 'Generated clip, in French: the opening pages of', book: 'Journey to the End of the Night', colon: ':'},
     voice: {play: 'Play the clip', pause: 'Pause', position: 'Position in the clip', of: 'of'},
   },

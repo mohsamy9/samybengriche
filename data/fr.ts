@@ -279,7 +279,7 @@ const MATCHER: Realisation = {
   tags: ['C#', '.NET 10', 'ASP.NET Core', 'PostgreSQL', 'WebAssembly', 'Docker', 'xUnit', 'User stories'],
 };
 
-const REALISATIONS = [PARIS, VEILLE, GUILLEMIN, MATCHER, CHKOBA, INVESTMENT];
+const REALISATIONS = [PARIS, GUILLEMIN, VEILLE, CHKOBA, MATCHER, INVESTMENT];
 
 const fr: Content = {
   lang: 'fr',
